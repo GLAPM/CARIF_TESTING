@@ -1,0 +1,2257 @@
+/* =====================================================================
+   CAR:IF - LUXURY AUTOMOTIVE SHOWROOM
+   Pixel-Perfect Stylesheet: Light & Dark Mode, Radar Arc, Animations
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* LIGHT THEME (DEFAULT) */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f7f9;
+  --bg-card: #f4f5f7;
+  --bg-card-hover: #eceef2;
+  --text-primary: #0a0a0c;
+  --text-secondary: #5a5f6d;
+  --text-muted: #8c92a4;
+  --border-subtle: #e5e7eb;
+  --pill-bg: #0a0a0c;
+  --pill-text: #ffffff;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  --arc-line: #e2e4e9;
+  --arc-tick: #9499a8;
+  --theme-transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease;
+}
+
+/* DARK THEME */
+body.dark {
+  --bg-primary: #0b0c10;
+  --bg-secondary: #12141c;
+  --bg-card: #171a25;
+  --bg-card-hover: #1f2333;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: #242938;
+  --pill-bg: #f8fafc;
+  --pill-text: #0b0c10;
+  --card-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  --arc-line: #272c3d;
+  --arc-tick: #535b75;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================================
+   SCROLL BEHAVIOR & LANDING SNAP (ONLY APPLIED ON .snap-landing PAGES)
+   ===================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+  overflow-x: clip;
+}
+
+html.snap-landing {
+  scroll-snap-type: y mandatory;
+}
+
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.sticky-nav.scrolled {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* SMART ADAPTIVE NAVBAR (Khi lướt vào Section nền đen/tối) */
+.sticky-nav.dark,
+.sticky-nav.nav-dark,
+.sticky-nav.dark.scrolled,
+.sticky-nav.nav-dark.scrolled,
+body.dark .sticky-nav,
+html.dark .sticky-nav {
+  background: #0B0C10 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+.sticky-nav.dark .lang-switch,
+.sticky-nav.nav-dark .lang-switch {
+  background: #171a25;
+  border-color: #242938;
+}
+
+.sticky-nav.dark .lang-btn,
+.sticky-nav.nav-dark .lang-btn {
+  color: #94a3b8;
+}
+
+.sticky-nav.dark .lang-btn.active,
+.sticky-nav.nav-dark .lang-btn.active {
+  background: #f8fafc;
+  color: #0b0c10;
+}
+
+.sticky-nav.dark #brandsChevronIcon,
+.sticky-nav.nav-dark #brandsChevronIcon {
+  stroke: #e2e8f0;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 74px;
+  min-height: calc(100vh - 74px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* DEDICATED IMMERSIVE FOOTER SECTION FIX */
+#footer.snap-section {
+  min-height: calc(100vh - 74px);
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  scroll-snap-align: end !important;
+  scroll-snap-stop: normal !important;
+  scroll-margin-top: 74px;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+
+#services.snap-section {
+  min-height: calc(100vh - 74px);
+  scroll-margin-top: 80px;
+  justify-content: center;
+}
+
+/* SIDE DOTS NAVIGATION (THANH ĐIỀU HƯỚNG BÊN PHẢI) */
+.side-nav-dots {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  z-index: 999;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+body.dark .side-nav-dots {
+  background: rgba(18, 20, 28, 0.55);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.side-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--text-muted);
+  opacity: 0.45;
+  transition: height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+  display: block;
+}
+
+.side-dot:hover {
+  opacity: 0.85;
+  transform: scale(1.3);
+}
+
+.side-dot.active {
+  opacity: 1;
+  background: var(--pill-bg);
+  height: 24px;
+  border-radius: 9999px;
+  transform: none;
+}
+
+@media (max-width: 1024px) {
+  .side-nav-dots {
+    display: none;
+  }
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  transition: var(--theme-transition);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* THEME TRANSITION HELPER */
+.theme-animate {
+  transition: var(--theme-transition);
+}
+
+/* CAPSULE PILL BUTTONS */
+.btn-pill-black {
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-pill-black:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btn-pill-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-pill-ghost:hover {
+  color: var(--text-secondary);
+}
+
+/* LANGUAGE SWITCHER */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  padding: 3px;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+}
+
+.lang-btn {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn.active {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+}
+
+/* ==========================================================================
+   THEME TOGGLE SWITCH (PRECISE MATCH TO USER MOCKUP)
+   - Dark Mode: Solid Dark Pill #28292c with Moon Icon on Left
+   - Light Mode: Light Gray Pill #d8dbe0 with 2px #28292c Border & Dark Circle Knob on Right
+   ========================================================================== */
+.luxury-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #d8dbe0;
+  border: 2px solid #28292c;
+  padding: 2px;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Dark Mode State */
+body.dark .luxury-theme-toggle {
+  background-color: #28292c;
+  border-color: #28292c;
+}
+
+/* Sliding Knob */
+.theme-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #28292c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(24px);
+  /* Light mode: Knob on the right */
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.3s ease;
+  position: relative;
+}
+
+body.dark .theme-toggle-knob {
+  transform: translateX(0px);
+  /* Dark mode: Knob slides to the left */
+  background-color: transparent;
+}
+
+/* Crescent Moon Icon inside Knob */
+.toggle-moon-svg {
+  width: 14px;
+  height: 14px;
+  color: #e8e8e8;
+  opacity: 0;
+  transform: scale(0.4) rotate(-15deg);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  display: block;
+  fill: currentColor;
+}
+
+body.dark .toggle-moon-svg {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.luxury-theme-toggle:hover {
+  opacity: 0.92;
+}
+
+.luxury-theme-toggle:focus-visible {
+  box-shadow: 0 0 0 2px rgba(53, 180, 248, 0.5);
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+}
+
+/* =====================================================================
+   ACCESSIBLE INTERACTIVE FOCUS & DISABLED STATES (GLOBAL)
+   ===================================================================== */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 1px;
+}
+
+body.dark a:focus-visible,
+body.dark button:focus-visible,
+body.dark summary:focus-visible,
+body.dark [role="button"]:focus-visible,
+body.dark [tabindex]:not([tabindex="-1"]):focus-visible,
+html.dark input:focus-visible,
+html.dark select:focus-visible,
+html.dark textarea:focus-visible {
+  outline-color: #60A5FA;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+.btn:disabled,
+.cta:disabled,
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  filter: grayscale(15%);
+}
+
+/* HERO SECTION CAR GLOW & DROP SHADOW (REFINED COMPACT SCALE) */
+.hero-car-img {
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.22));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .hero-car-img {
+    max-width: 900px;
+    max-height: 285px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-car-img {
+    max-width: 980px;
+    max-height: 310px;
+  }
+}
+
+body.dark .hero-car-img {
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.75));
+}
+
+.hero-car-img:hover {
+  transform: scale(1.035);
+}
+
+/* PARTNER LOGOS BAR */
+.partner-logo {
+  filter: grayscale(100%);
+  opacity: 0.35;
+  transition: all 0.3s ease;
+  height: 20px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+}
+
+body.dark .partner-logo {
+  filter: grayscale(100%) invert(1);
+  opacity: 0.4;
+}
+
+.partner-logo:hover {
+  opacity: 0.85;
+  filter: grayscale(0%);
+}
+
+/* RADAR ARC & LUXURY SHOWROOM STAGE (SECTION 5) */
+.radar-arc-container {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 380px;
+  margin: 0.5rem auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: visible;
+}
+
+.radar-arc-svg {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.radar-center-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+  padding: 0.5rem 0;
+}
+
+.radar-tab-btn {
+  color: #64748b;
+  cursor: pointer;
+}
+
+.radar-tab-btn:hover {
+  color: #0f172a;
+}
+
+body.dark .radar-tab-btn {
+  color: #94a3b8;
+}
+
+body.dark .radar-tab-btn:hover {
+  color: #f8fafc;
+}
+
+.radar-tab-btn.active {
+  background-color: #0b0c10 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .radar-tab-btn.active {
+  background-color: #ffffff !important;
+  color: #0b0c10 !important;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+}
+
+/* STEP CARD NUMBERS & HOVER */
+/* STEP CARD NUMBERS & HOVER (KÍNH MỜ ĐEN - DARK FROSTED GLASS TRÊN NỀN ĐƯỜNG ĐUA) */
+.step-card {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  padding: 1.4rem;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.step-card:hover {
+  background: rgba(0, 0, 0, 0.82);
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* TESTIMONIAL CARDS (KÍNH MỜ ĐEN - DARK FROSTED GLASS) */
+.testimonial-card {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  color: #ffffff;
+}
+
+.testimonial-card:hover {
+  background: rgba(0, 0, 0, 0.78);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-4px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CIRCLE ARROW BUTTONS */
+.btn-circle-nav {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-circle-nav:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.btn-circle-nav.ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-circle-nav.ghost:hover {
+  background: var(--bg-secondary);
+}
+
+/* TAB CAPSULES */
+.tab-capsule {
+  padding: 0.4rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-capsule:hover {
+  color: var(--text-primary);
+}
+
+.tab-capsule.active {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border-color: var(--pill-bg);
+}
+
+/* FULL-BLEED CINEMATIC VIDEO (TRÀN VIỀN 100% SECTION) */
+.video-full-bleed-container {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 74px);
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-full-bleed-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* CINEMATIC VIDEO SHOWCASE */
+.video-showcase-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 580px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+body.dark .video-showcase-container {
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.7);
+  border-color: #272c3d;
+}
+
+.video-showcase-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.35);
+}
+
+.video-showcase-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* FLEET SHOWCASE CARD: ELEGANT DARK GLASS BENTO (ALWAYS VISIBLE & HIGH CONTRAST) */
+.fleet-card {
+  position: relative;
+  min-height: 380px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(14, 16, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  cursor: pointer;
+}
+
+.fleet-card:hover,
+#fleet .fleet-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(18, 22, 34, 0.92) !important;
+}
+
+.fleet-card-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fleet-card:hover .fleet-card-img {
+  transform: scale(1.06);
+}
+
+.fleet-card-info,
+#fleet .fleet-card-info {
+  position: relative;
+  width: 100%;
+  padding: 1.25rem 1.5rem 1.4rem;
+  background: rgba(10, 12, 18, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  z-index: 5;
+}
+
+body.dark .fleet-card-info,
+html.dark .fleet-card-info,
+body.dark #fleet .fleet-card-info,
+html.dark #fleet .fleet-card-info {
+  background: rgba(8, 10, 16, 0.95) !important;
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.fleet-card-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+body.dark .fleet-card-badge {
+  background: rgba(18, 20, 28, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* DEDICATED IMMERSIVE FOOTER SECTION */
+.footer-link-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 0.9rem;
+  display: inline-block;
+  min-width: 75px;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.8125rem;
+  transition: all 0.25s ease;
+  display: block;
+  margin-bottom: 0.45rem;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.social-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.social-circle-btn:hover {
+  background: #ffffff;
+  color: #0d1b13;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-size: 10px;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.02em;
+  transition: all 0.2s ease;
+}
+
+body.dark .payment-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* TOP PICKS CARD */
+.top-pick-card {
+  border-radius: 22px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-pick-card:hover {
+  transform: translateY(-4px);
+}
+
+.top-pick-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.top-pick-card:hover img {
+  transform: scale(1.05);
+}
+
+/* CUSTOM SMOOTH SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   PAGE PRELOADER: MINIMALIST CAR:IF BRAND LOADING SCREEN
+   ========================================================================== */
+.page-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: #ffffff;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+  user-select: none;
+  overflow: hidden;
+}
+
+.page-preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-container {
+  width: 100%;
+  max-width: 580px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-logo-wrapper {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-logo {
+  width: 330px;
+  max-width: 82vw;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.preloader-bar-wrapper {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.preloader-percent-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.preloader-percent-text {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1;
+}
+
+.preloader-bar-box {
+  width: 100%;
+  height: 28px;
+  background-color: #ffffff;
+  border: 1.5px solid #1a1a1a;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #35b4f8;
+  /* Exact CAR:IF cyan blue */
+  transition: width 0.08s linear;
+}
+
+/* Dark Mode Preloader */
+body.dark .page-preloader {
+  background-color: #0b0c10;
+  color: #ffffff;
+}
+
+body.dark .preloader-bar-box {
+  background-color: #0b0c10;
+  border-color: #ffffff;
+}
+
+body.dark .preloader-percent-text {
+  color: #ffffff;
+}
+
+/* =====================================================================
+   MEGA DROPDOWN: 2 LUXURY BRANDS (PORSCHE & MERCEDES-BENZ)
+   ===================================================================== */
+.brands-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  z-index: 999;
+}
+
+body.dark .brands-mega-menu,
+html.dark .brands-mega-menu {
+  background: #0B0C10;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75);
+}
+
+.sticky-nav.mega-menu-open,
+.sticky-nav:has(.brands-mega-menu.is-active) {
+  background: #ffffff !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.dark .sticky-nav.mega-menu-open,
+body.dark .sticky-nav:has(.brands-mega-menu.is-active),
+html.dark .sticky-nav.mega-menu-open,
+html.dark .sticky-nav:has(.brands-mega-menu.is-active) {
+  background: #0B0C10 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.brands-mega-menu.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+#brandsDropdownTrigger.active-trigger {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 9999px;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+body.dark #brandsDropdownTrigger.active-trigger,
+html.dark #brandsDropdownTrigger.active-trigger {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* 2-Column Split Grid with Crisp Vertical Divider */
+.brands-mega-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .brands-mega-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.brands-mega-col,
+.brand-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem 2.25rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+
+  .brands-mega-col,
+  .brand-link {
+    padding: 3.75rem 3rem 2.75rem;
+  }
+}
+
+.brands-mega-col:first-child {
+  border-bottom: 2px solid #000000;
+}
+
+@media (min-width: 768px) {
+  .brands-mega-col:first-child {
+    border-bottom: none;
+    border-right: 2px solid #000000;
+  }
+}
+
+body.dark .brands-mega-col:first-child,
+html.dark .brands-mega-col:first-child {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.brands-mega-col:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+body.dark .brands-mega-col:hover,
+html.dark .brands-mega-col:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Horizontal Accent Bar Under Brand Logos */
+.brands-mega-bar {
+  width: 220px;
+  height: 3px;
+  background-color: #000000;
+  border-radius: 9999px;
+  margin-top: 1.5rem;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .brands-mega-bar {
+    width: 280px;
+  }
+}
+
+body.dark .brands-mega-bar,
+html.dark .brands-mega-bar {
+  background-color: #ffffff;
+}
+
+.brands-mega-col:hover .brands-mega-bar {
+  width: 320px;
+}
+
+@media (min-width: 640px) {
+  .brands-mega-col:hover .brands-mega-bar {
+    width: 360px;
+  }
+}
+
+.brands-mega-col.porsche-col:hover .brands-mega-bar {
+  background-color: #d50000;
+  /* Porsche Guards Red */
+}
+
+.brands-mega-col.bmw-col:hover .brands-mega-bar {
+  background-color: #0066B1;
+  /* BMW Bavarian Blue */
+}
+
+.brands-mega-col.mercedes-col:hover .brands-mega-bar {
+  background-color: #00adef;
+  /* Mercedes-Benz Cyan / Electric Blue */
+}
+
+/* MEGA MENU WORDMARKS: 100% RELIABLE CONTRAST FOR LIGHT & DARK MODES */
+/* MEGA MENU WORDMARKS & CONTRAST FIX (100% RELIABLE FOR BOTH LIGHT & DARK THEMES) */
+.brands-mega-col img[alt="PORSCHE"],
+.brands-mega-col img[alt="BMW"] {
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+body.dark .brands-mega-col img[alt="PORSCHE"],
+html.dark .brands-mega-col img[alt="PORSCHE"],
+body.dark .brands-mega-col img[alt="BMW"],
+html.dark .brands-mega-col img[alt="BMW"] {
+  filter: invert(1) brightness(1.2) !important;
+}
+
+/* =====================================================================
+   GSAP HORIZONTAL SCROLLYTELLING: PORSCHE 911 DAKAR 35.000 KM EXPEDITION
+   ===================================================================== */
+/* =========================================================================
+   CINEMATIC FULLSCREEN SCROLLYTELLING: PORSCHE 911 DAKAR (35.000 KM)
+   ========================================================================= */
+.dakar-scrolly-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #070809;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Horizontal Track Container (5 Panels = 500vw) */
+.dakar-horizontal-track {
+  display: flex;
+  flex-wrap: nowrap;
+  height: 100%;
+  width: 500%;
+  position: relative;
+  z-index: 10;
+  will-change: transform;
+}
+
+/* Individual Fullscreen Story Panel (100vw x 100vh) */
+.dakar-story-panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6.5rem 2rem 4rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .dakar-story-panel {
+    padding: 7.5rem 4rem 4.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .dakar-story-panel {
+    padding: 7.5rem 6.5rem 4.5rem;
+  }
+}
+
+@media (max-height: 750px) {
+  .dakar-story-panel {
+    padding: 5.25rem 2rem 2.5rem;
+  }
+}
+
+/* 1. Background Layer (Full Viewport: 100vw x 100vh) */
+.dakar-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dakar-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dakar-story-panel.active-panel .dakar-bg-layer img {
+  transform: scale(1.0);
+}
+
+/* 2. Dark Overlay Layer (0.65 - 0.75 darkness to submerge image & pop typography) */
+.dakar-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(100deg,
+      rgba(7, 8, 10, 0.88) 0%,
+      rgba(7, 8, 10, 0.74) 42%,
+      rgba(7, 8, 10, 0.55) 100%);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  pointer-events: none;
+}
+
+/* Subtle top & bottom cinematic dark vignette */
+.dakar-overlay-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.75) 100%);
+  pointer-events: none;
+}
+
+/* 3. Content Layer (z-index: 3) */
+.dakar-content-layer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 860px;
+}
+
+/* Top Tag (Above White Line) */
+.dakar-top-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+}
+
+.dakar-top-tag .dakar-tag-accent {
+  color: #e50914;
+  font-weight: 900;
+}
+
+.dakar-top-tag .dakar-tag-badge {
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(229, 9, 20, 0.18);
+  border: 1px solid rgba(229, 9, 20, 0.45);
+  font-size: 0.68rem;
+  color: #ff5252;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+
+/* Animated White Line: 2px height, develops width from 0% to 100% */
+.dakar-white-line-wrap {
+  width: 100%;
+  max-width: 620px;
+  margin: 1.15rem 0 1.6rem;
+  position: relative;
+}
+
+.dakar-white-line {
+  height: 2px;
+  width: 0%;
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.8), 0 0 4px #ffffff;
+  transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.dakar-story-panel.active-panel .dakar-white-line {
+  width: 100%;
+}
+
+.dakar-story-panel.active-panel .dakar-top-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bottom Cluster (Below White Line) */
+.dakar-bottom-cluster {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.dakar-story-panel.active-panel .dakar-bottom-cluster {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dakar-title {
+  font-size: 2.25rem;
+  line-height: 1.08;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+}
+
+@media (min-width: 640px) {
+  .dakar-title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dakar-title {
+    font-size: 4rem;
+  }
+}
+
+@media (max-height: 750px) {
+  .dakar-title {
+    font-size: 2.25rem;
+  }
+}
+
+.dakar-desc {
+  margin-top: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  max-width: 650px;
+  font-weight: 400;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 768px) {
+  .dakar-desc {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-height: 750px) {
+  .dakar-desc {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+}
+
+/* Specs Row Bento Chips */
+.dakar-specs-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  max-width: 680px;
+}
+
+@media (min-width: 640px) {
+  .dakar-specs-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-height: 750px) {
+  .dakar-specs-row {
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+}
+
+.dakar-spec-item {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(18, 20, 24, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-height: 750px) {
+  .dakar-spec-item {
+    padding: 0.45rem 0.65rem;
+  }
+}
+
+.dakar-spec-label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+.dakar-spec-val {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Coordinates Footer */
+.dakar-coords-text {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.85;
+}
+
+@media (max-height: 750px) {
+  .dakar-coords-text {
+    margin-top: 0.85rem;
+  }
+}
+
+/* HUD Top Header Overlay */
+.dakar-hud-bar {
+  position: absolute;
+  top: 5.25rem;
+  left: 0;
+  width: 100%;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+  .dakar-hud-bar {
+    padding: 0 3.5rem;
+  }
+}
+
+/* Milestone Jump Nav Button */
+.dakar-nav-pill {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.dakar-nav-pill:hover,
+.dakar-nav-pill.active {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(229, 9, 20, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Bottom Progress Track */
+.dakar-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 50;
+}
+
+.dakar-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #e50914;
+  box-shadow: 0 0 16px #e50914, 0 0 8px #ffffff;
+  transition: width 0.08s linear;
+}
+
+
+/* =====================================================================
+   MATRIX DIGITAL NUMBER SCRAMBLE EFFECT FOR STATS COUNTERS
+   ===================================================================== */
+.matrix-stat-counter {
+  display: inline-block;
+  min-width: 3.5ch;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  font-feature-settings: 'tnum';
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.matrix-stat-counter:hover {
+  transform: scale(1.06);
+}
+
+.matrix-lead-char {
+  color: #34d399 !important;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.95), 0 0 20px rgba(52, 211, 153, 0.6);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-weight: 800;
+  display: inline-block;
+  animation: matrixLeadPulse 0.12s infinite alternate;
+}
+
+.matrix-trail-char {
+  color: #10b981 !important;
+  opacity: 0.8;
+  text-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.matrix-locked-char {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  font-weight: 800;
+  display: inline-block;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+@keyframes matrixLeadPulse {
+  0% {
+    opacity: 0.85;
+    filter: brightness(1);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+/* =====================================================================
+   TYPEWRITER TYPING EFFECT (FREEDOM_DESC)
+   ===================================================================== */
+#typewriterFreedomDesc {
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+
+.typewriter-text {
+  display: inline;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 16px rgba(52, 211, 153, 0.8);
+  vertical-align: -0.15em;
+  margin-left: 3px;
+  animation: typewriterBlink 0.75s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.5s ease;
+}
+
+.typewriter-cursor.typewriter-cursor-fade {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes typewriterBlink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================================
+   HERO AMBIENT LIGHTING BLUR ORBS (DUAL-TONE ORANGE & CYAN BLUE)
+   ===================================================================== */
+.hero-car-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+  will-change: transform, opacity;
+}
+
+/* 1. Warm Sunset Orange / Amber Glow (Left / Rear Wing area) */
+.hero-glow-orange {
+  width: 320px;
+  height: 240px;
+  left: 12%;
+  top: 8%;
+  background: radial-gradient(circle at center, rgba(249, 115, 22, 0.32) 0%, rgba(234, 88, 12, 0.18) 42%, rgba(249, 115, 22, 0) 75%);
+  filter: blur(75px);
+  animation: heroGlowPulseOrange 8s ease-in-out infinite alternate;
+}
+
+/* 2. Electric Cyan / Sky Blue Glow (Right / Front Aero & Headlights area) */
+.hero-glow-blue {
+  width: 350px;
+  height: 250px;
+  right: 10%;
+  bottom: 2%;
+  background: radial-gradient(circle at center, rgba(14, 165, 233, 0.34) 0%, rgba(37, 99, 235, 0.20) 42%, rgba(14, 165, 233, 0) 75%);
+  filter: blur(85px);
+  animation: heroGlowPulseBlue 8s ease-in-out 1s infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .hero-glow-orange {
+    width: 400px;
+    height: 290px;
+    left: 16%;
+    top: 5%;
+    filter: blur(95px);
+  }
+
+  .hero-glow-blue {
+    width: 440px;
+    height: 310px;
+    right: 14%;
+    bottom: -2%;
+    filter: blur(105px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-glow-orange {
+    width: 460px;
+    height: 340px;
+    left: 18%;
+    top: 3%;
+    filter: blur(115px);
+  }
+
+  .hero-glow-blue {
+    width: 500px;
+    height: 360px;
+    right: 16%;
+    bottom: -4%;
+    filter: blur(125px);
+  }
+}
+
+/* High-contrast neon luminescence in Dark Mode */
+body.dark .hero-glow-orange {
+  background: radial-gradient(circle at center, rgba(251, 146, 60, 0.50) 0%, rgba(234, 88, 12, 0.30) 45%, rgba(0, 0, 0, 0) 75%);
+  mix-blend-mode: screen;
+}
+
+body.dark .hero-glow-blue {
+  background: radial-gradient(circle at center, rgba(56, 189, 248, 0.52) 0%, rgba(37, 99, 235, 0.32) 45%, rgba(0, 0, 0, 0) 75%);
+  mix-blend-mode: screen;
+}
+
+@keyframes heroGlowPulseOrange {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(-15px, 12px, 0) scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(10px, -8px, 0) scale(0.96);
+    opacity: 0.88;
+  }
+}
+
+@keyframes heroGlowPulseBlue {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translate3d(15px, -12px, 0) scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(-10px, 8px, 0) scale(0.95);
+    opacity: 0.88;
+  }
+}
+
+/* SCENIC FLEET CARDS FROSTED GLASS ON MOUNTAIN LAKE BACKGROUND */
+#fleet .fleet-card {
+  background: rgba(14, 16, 23, 0.72) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#fleet .fleet-card:hover {
+  background: rgba(20, 24, 35, 0.86) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5) !important;
+  transform: translateY(-8px) scale(1.015);
+}
+
+#fleet .fleet-card-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* =====================================================================
+   MODEL DEDICATED SUB-NAV & VIBRANT NEON ACTIVE GLOW
+   ===================================================================== */
+:root {
+  --brand-neon: #00F0FF;
+  --brand-neon-rgb: 0, 240, 255;
+}
+
+body.brand-porsche {
+  --brand-neon: #FF1E44;
+  --brand-neon-rgb: 255, 30, 68;
+}
+
+body.brand-mercedes {
+  --brand-neon: #00E5FF;
+  --brand-neon-rgb: 0, 229, 255;
+}
+
+.car-subnav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+  border-radius: 9999px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+@media (max-width: 640px) {
+  .car-subnav-link {
+    padding: 5px 10px;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+}
+
+body.dark .car-subnav-link,
+html.dark .car-subnav-link {
+  color: #94a3b8;
+}
+
+.car-subnav-link:hover {
+  color: #0f172a;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.dark .car-subnav-link:hover,
+html.dark .car-subnav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* THE NEON EFFECT WHEN SCROLLED TO AREA ("tới đâu thì neon ở khu vực đó") */
+.car-subnav-link.active {
+  color: var(--brand-neon, #00F0FF) !important;
+  background: rgba(var(--brand-neon-rgb, 0, 240, 255), 0.12) !important;
+  border-color: rgba(var(--brand-neon-rgb, 0, 240, 255), 0.45) !important;
+  box-shadow: 0 0 12px rgba(var(--brand-neon-rgb, 0, 240, 255), 0.35),
+    inset 0 0 8px rgba(var(--brand-neon-rgb, 0, 240, 255), 0.15) !important;
+  text-shadow: 0 0 8px rgba(var(--brand-neon-rgb, 0, 240, 255), 0.85),
+    0 0 18px rgba(var(--brand-neon-rgb, 0, 240, 255), 0.5) !important;
+  font-weight: 800 !important;
+}
+
+.car-subnav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  width: 60%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.car-subnav-link.active::after {
+  background: var(--brand-neon, #00F0FF);
+  box-shadow: 0 0 8px var(--brand-neon, #00F0FF),
+    0 0 16px var(--brand-neon, #00F0FF),
+    0 0 28px rgba(var(--brand-neon-rgb, 0, 240, 255), 0.95);
+}
+
+
+
+
+/* =========================================================================
+   CAR:IF BULLETPROOF LOGO & WORDMARK THEME CONTRAST ENGINE (LIGHT / DARK)
+   ========================================================================= */
+
+/* 1. Header Sticky Nav Backgrounds */
+body:not(.dark) .sticky-nav {
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+body.dark .sticky-nav,
+html.dark .sticky-nav {
+  background: #0B0C10 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 2. CARIF Brand Logo (Light Mode = Dark Logo, Dark Mode = White Logo) */
+body:not(.dark) .sticky-nav img[src*="Logo Web.png"],
+html:not(.dark) .sticky-nav img[src*="Logo Web.png"],
+body:not(.dark) .preloader-logo-wrapper img[src*="Logo Web.png"],
+body:not(.dark) footer img[src*="Logo Web.png"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body:not(.dark) .sticky-nav img[src*="Logo Web Dark"],
+html:not(.dark) .sticky-nav img[src*="Logo Web Dark"],
+body:not(.dark) .preloader-logo-wrapper img[src*="Logo Web Dark"],
+body:not(.dark) footer img[src*="Logo Web Dark"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+body.dark .sticky-nav img[src*="Logo Web.png"],
+html.dark .sticky-nav img[src*="Logo Web.png"],
+body.dark .preloader-logo-wrapper img[src*="Logo Web.png"],
+body.dark footer img[src*="Logo Web.png"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+body.dark .sticky-nav img[src*="Logo Web Dark"],
+html.dark .sticky-nav img[src*="Logo Web Dark"],
+body.dark .preloader-logo-wrapper img[src*="Logo Web Dark"],
+body.dark footer img[src*="Logo Web Dark"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* 3. BMW & Porsche Wordmarks Contrast in Mega Menu & Everywhere */
+body:not(.dark) img[src*="bmw_text_brand"],
+html:not(.dark) img[src*="bmw_text_brand"],
+body:not(.dark) .brands-mega-col img[alt="BMW"] {
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+body:not(.dark) img[src*="porsche_text_brand"],
+html:not(.dark) img[src*="porsche_text_brand"],
+body:not(.dark) .brands-mega-col img[alt="PORSCHE"] {
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+body.dark img[src*="bmw_text_brand"],
+html.dark img[src*="bmw_text_brand"],
+body.dark .brands-mega-col img[alt="BMW"],
+html.dark .brands-mega-col img[alt="BMW"] {
+  filter: invert(1) brightness(1.2) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+body.dark img[src*="porsche_text_brand"],
+html.dark img[src*="porsche_text_brand"],
+body.dark .brands-mega-col img[alt="PORSCHE"],
+html.dark .brands-mega-col img[alt="PORSCHE"] {
+  filter: invert(1) brightness(1.2) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
+
+
+/* =====================================================================
+   LUXURY MULTI-MEGA DROPDOWN MENUS (BRANDS, ABOUT, SERVICES, CONSULTATION)
+   ===================================================================== */
+.nav-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.85);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  z-index: 999;
+}
+
+body.dark .nav-mega-menu,
+html.dark .nav-mega-menu {
+  background: #0B0C10;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75);
+}
+
+.sticky-nav:has(.nav-mega-menu.is-active) {
+  background: #ffffff !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.dark .sticky-nav:has(.nav-mega-menu.is-active),
+html.dark .sticky-nav:has(.nav-mega-menu.is-active) {
+  background: #0B0C10 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.nav-mega-menu.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+.nav-dropdown-trigger.active-trigger {
+  background: #000000;
+  color: #ffffff !important;
+  border-radius: 9999px;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+body.dark .nav-dropdown-trigger.active-trigger,
+html.dark .nav-dropdown-trigger.active-trigger {
+  background: #ffffff;
+  color: #000000 !important;
+}
+
+.mega-card-item {
+  transition: all 0.25s ease;
+}
+
+.mega-card-item:hover {
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================================
+   From Uiverse.io by alexmaracinaru - https://uiverse.io/alexmaracinaru/empty-moose-12
+   MIT License, Copyright (c) alexmaracinaru (Alex Maracinaru)
+   Adapted for CAR:IF Luxury Showroom Navigation Menu & CTA Elements
+   ========================================================================= */
+
+.cta {
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #171717;
+  transition: all 0.25s ease;
+}
+
+body.dark .cta,
+html.dark .cta,
+.dark .cta {
+  color: #f8fafc;
+}
+
+.cta span {
+  padding-bottom: 7px;
+  letter-spacing: 4px;
+  font-size: 14px;
+  padding-right: 15px;
+  text-transform: uppercase;
+}
+
+.cta svg,
+.cta svg#arrow-horizontal,
+.cta svg.cta-arrow {
+  transform: translateX(-8px);
+  transition: all 0.3s ease;
+  fill: currentColor;
+}
+
+.cta:hover svg,
+.cta:hover svg#arrow-horizontal,
+.cta:hover svg.cta-arrow {
+  transform: translateX(0);
+}
+
+.cta:active svg,
+.cta:active svg#arrow-horizontal,
+.cta:active svg.cta-arrow {
+  transform: scale(0.9);
+}
+
+.hover-underline-animation {
+  position: relative;
+  color: black;
+  padding-bottom: 20px;
+}
+
+body.dark .hover-underline-animation,
+html.dark .hover-underline-animation,
+.dark .hover-underline-animation {
+  color: #ffffff;
+}
+
+.hover-underline-animation:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #000000;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+body.dark .hover-underline-animation:after,
+html.dark .hover-underline-animation:after,
+.dark .hover-underline-animation:after {
+  background-color: #ffffff;
+}
+
+.cta:hover .hover-underline-animation:after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* =========================================================================
+   SCOPED NAVBAR MENU INTEGRATION (.nav-cta)
+   Refined for navbar layout, luxury font tracking, and responsive alignment
+   ========================================================================= */
+.nav-cta {
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 6px 2px;
+  color: #52525b;
+  /* neutral-600 */
+  transition: color 0.25s ease, transform 0.2s ease;
+  font-weight: 500;
+}
+
+.sticky-nav.dark .nav-cta,
+.sticky-nav.nav-dark .nav-cta,
+body.dark .nav-cta,
+html.dark .nav-cta,
+.dark .nav-cta {
+  color: #cbd5e1;
+  /* neutral-300 */
+}
+
+.nav-cta:hover,
+.nav-cta.active,
+.nav-cta.active-trigger {
+  color: #000000 !important;
+}
+
+.sticky-nav.dark .nav-cta:hover,
+.sticky-nav.nav-dark .nav-cta:hover,
+.sticky-nav.dark .nav-cta.active,
+.sticky-nav.nav-dark .nav-cta.active,
+.sticky-nav.dark .nav-cta.active-trigger,
+.sticky-nav.nav-dark .nav-cta.active-trigger,
+body.dark .nav-cta:hover,
+body.dark .nav-cta.active,
+body.dark .nav-cta.active-trigger,
+html.dark .nav-cta:hover,
+html.dark .nav-cta.active,
+html.dark .nav-cta.active-trigger {
+  color: #ffffff !important;
+}
+
+.nav-cta span.hover-underline-animation {
+  padding-bottom: 4px;
+  letter-spacing: 1.8px;
+  font-size: 13px;
+  padding-right: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.nav-cta svg.cta-arrow {
+  transform: translateX(-6px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  fill: currentColor;
+  opacity: 0.55;
+  width: 20px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.nav-cta:hover svg.cta-arrow,
+.nav-cta.active svg.cta-arrow,
+.nav-cta.active-trigger svg.cta-arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
+.nav-cta:active svg.cta-arrow {
+  transform: scale(0.9);
+}
+
+.nav-cta .hover-underline-animation:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #000000;
+  transform-origin: bottom right;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-nav.dark .nav-cta .hover-underline-animation:after,
+.sticky-nav.nav-dark .nav-cta .hover-underline-animation:after,
+body.dark .nav-cta .hover-underline-animation:after,
+html.dark .nav-cta .hover-underline-animation:after,
+.dark .nav-cta .hover-underline-animation:after {
+  background-color: #ffffff;
+}
+
+.nav-cta:hover .hover-underline-animation:after,
+.nav-cta.active .hover-underline-animation:after,
+.nav-cta.active-trigger .hover-underline-animation:after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Ensure active dropdown trigger doesn't conflict with pill style when using nav-cta */
+.nav-cta.nav-dropdown-trigger.active-trigger {
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}

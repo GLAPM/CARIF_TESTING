@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập VIP | CAR:IF Exclusive Porsche &amp; BMW Showroom</title>
+  <link rel="icon" type="image/png" href="./assets/images/logo/Logo Web.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Google Identity Services (OAuth 2.0) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif']
+          },
+          colors: {
+            carif: {
+              obsidian: '#0B0D10',
+              matteDark: '#14171E',
+              matteEnd: '#1C1F26',
+              porsche: '#C41525',
+              bmw: '#0066B1'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=8.0">
+
+  <style>
+    .login-input {
+      background-color: #FAFAFA;
+      border: 1px solid #E5E7EB;
+      color: #0B0D10;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.dark .login-input {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .login-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #0B0D10;
+      box-shadow: 0 0 0 3px rgba(11, 13, 16, 0.08);
+    }
+
+    body.dark .login-input:focus {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-[#0B0C10] text-neutral-900 dark:text-neutral-100 min-h-screen lg:h-screen lg:overflow-hidden font-sans selection:bg-neutral-900 selection:text-white transition-colors duration-300">
+
+  <!-- =====================================================================
+       SPLIT-SCREEN LOGIN LAYOUT (RIGHT: FORM, LEFT: FULL-BLEED CAR IMAGE)
+       ===================================================================== -->
+  <div class="min-h-screen lg:h-screen lg:overflow-hidden w-full flex flex-col lg:flex-row bg-white dark:bg-[#0B0C10]">
+    <div class="w-full lg:w-1/2 lg:order-2 min-h-screen lg:h-screen lg:overflow-y-auto flex flex-col justify-between px-6 py-4 sm:px-8 sm:py-5 xl:px-12 xl:py-6 bg-white dark:bg-[#0B0C10] transition-colors relative z-10">
+
+      <!-- 1. TOP HEADER BAR -->
+      <header class="w-full max-w-[440px] mx-auto flex items-center justify-between pb-2">
+        <a href="index.html" class="flex items-center gap-2 group" title="Về trang chủ CAR:IF">
+          <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-8 sm:h-9 w-auto object-contain block dark:hidden">
+          <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF" class="h-8 sm:h-9 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+        </a>
+
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="text-xs font-semibold text-neutral-600 hover:text-black dark:text-neutral-400 dark:hover:text-white transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span id="loginNavHome" class="hidden sm:inline">Showroom</span>
+          </a>
+
+          <!-- Language Switch -->
+          <div class="lang-switch text-xs">
+            <button id="btnLangEn" type="button" class="lang-btn">EN</button>
+            <button id="btnLangVi" type="button" class="lang-btn active">VI</button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="themeSwitchBtn" class="luxury-theme-toggle" type="button" aria-label="Toggle Theme" title="Chuyển chế độ sáng/tối">
+            <span class="theme-toggle-knob">
+              <svg class="toggle-moon-svg" viewBox="0 0 24 24">
+                <path d="M 12 3 A 9 9 0 0 0 12 21 A 7 7 0 0 1 12 3 Z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2. CENTER LOGIN FORM BODY -->
+      <main class="w-full max-w-[440px] mx-auto my-auto py-2">
+
+        <!-- Heading -->
+        <div class="mb-3.5">
+          <h1 id="loginHeading" class="text-2xl sm:text-[32px] font-display font-bold text-neutral-900 dark:text-white tracking-[-0.03em] leading-tight">
+            Chào Mừng Trở Lại
+          </h1>
+          <p id="loginSubheading" class="text-xs sm:text-[13px] text-neutral-500 dark:text-neutral-400 mt-1">
+            Đăng nhập để quản lý bộ sưu tập xe VIP và lịch hẹn lái thử.
+          </p>
+        </div>
+
+        <!-- Quick Demo Role Chips (4 Roles MySQL 8.0 CE - Pass: 123456) -->
+        <div class="mb-3.5 p-2 rounded-xl bg-neutral-100/80 dark:bg-white/5 border border-neutral-200 dark:border-white/10 space-y-1 text-[11px] font-semibold">
+          <div id="loginDemoLabel" class="text-neutral-500 dark:text-neutral-400 uppercase tracking-wider text-[9.5px] px-1 font-bold">
+            Tài khoản Demo RBAC (Pass: 123456):
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="quickFillAccount('admin.soc@carif.vn', '123456')"
+              class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-200 border border-neutral-200/70 dark:border-white/10 shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-700 cursor-pointer text-left truncate transition">
+              👑 Super Admin
+            </button>
+            <button type="button" onclick="quickFillAccount('sales@carif.vn', '123456')"
+              class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-200 border border-neutral-200/70 dark:border-white/10 shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-700 cursor-pointer text-left truncate transition">
+              💼 Chuyên Viên Sales
+            </button>
+            <button type="button" onclick="quickFillAccount('warehouse@carif.vn', '123456')"
+              class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-200 border border-neutral-200/70 dark:border-white/10 shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-700 cursor-pointer text-left truncate transition">
+              📦 Quản Lý Kho VIN
+            </button>
+            <button type="button" onclick="quickFillAccount('customer@carif.vn', '123456')"
+              class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-200 border border-neutral-200/70 dark:border-white/10 shadow-2xs hover:bg-neutral-50 dark:hover:bg-neutral-700 cursor-pointer text-left truncate transition">
+              🏎️ Khách VIP (Customer)
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Alert / SOC Notice -->
+        <div id="socLockAlert" class="hidden mb-3 p-3 rounded-xl border text-xs leading-relaxed"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3">
+
+          <!-- Email -->
+          <div>
+            <label id="loginEmailLabel" for="loginIdentifier" class="block text-xs font-semibold text-neutral-800 dark:text-neutral-300 mb-1">
+              Email
+            </label>
+            <input type="text" id="loginIdentifier" required placeholder="customer@carif.vn"
+              class="login-input w-full px-3.5 py-2.5 rounded-xl text-sm placeholder-neutral-400">
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label id="loginPassLabel" for="loginPassword" class="block text-xs font-semibold text-neutral-800 dark:text-neutral-300 mb-1">
+              Mật Khẩu
+            </label>
+            <div class="relative">
+              <input type="password" id="loginPassword" required placeholder="••••••••"
+                class="login-input w-full pl-3.5 pr-11 py-2.5 rounded-xl text-sm placeholder-neutral-400">
+              <button type="button" onclick="togglePasswordEye('loginPassword', this)"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-black dark:hover:text-white transition cursor-pointer"
+                aria-label="Toggle Password Visibility">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between pt-0.5 text-xs">
+            <label class="flex items-center gap-2 text-neutral-700 dark:text-neutral-400 cursor-pointer select-none">
+              <input type="checkbox" id="rememberMe" checked
+                class="w-4 h-4 rounded border-neutral-300 dark:border-neutral-700 text-black dark:text-white cursor-pointer">
+              <span id="loginRememberLabel">Ghi nhớ đăng nhập</span>
+            </label>
+            <button type="button" onclick="openForgotModal()" id="loginForgotLink"
+              class="font-semibold text-neutral-800 dark:text-neutral-300 hover:text-black dark:hover:text-white transition cursor-pointer">
+              Quên mật khẩu?
+            </button>
+          </div>
+
+          <!-- Primary CTA: Black Luxury Button -->
+          <button type="submit" id="submitBtn"
+            class="w-full py-3 px-6 rounded-xl bg-[#0B0D10] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+            <span id="btnText">Log In</span>
+          </button>
+
+          <!-- Divider -->
+          <div class="flex items-center justify-center gap-3 py-1">
+            <div class="border-t border-neutral-200 dark:border-white/10 flex-1"></div>
+            <span id="loginOrDivider" class="text-xs text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap">
+              hoặc đăng nhập với
+            </span>
+            <div class="border-t border-neutral-200 dark:border-white/10 flex-1"></div>
+          </div>
+
+          <!-- Single Centered Real Google OAuth Button -->
+          <div id="googleSignInContainer" class="flex justify-center items-center min-h-[42px]"></div>
+
+        </form>
+
+        <!-- Register Link -->
+        <div class="mt-4 text-center text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+          <span id="loginNoAccount">Chưa có tài khoản VIP?</span>
+          <a href="signup.html" id="loginRegisterLink" class="font-bold text-neutral-900 dark:text-white hover:underline ml-1">
+            Đăng ký ngay.
+          </a>
+        </div>
+
+      </main>
+
+      <!-- 3. FOOTER COPYRIGHT -->
+      <footer class="w-full max-w-[440px] mx-auto text-center text-[11px] text-neutral-400 dark:text-neutral-600 pt-1">
+        © 2026 CAR:IF Showroom. All Rights Reserved.
+      </footer>
+
+    </div>
+
+    <!-- CỘT TRÁI TRÊN DESKTOP (ORDER-1): FULL-BLEED CAR SHOWCASE IMAGE -->
+    <div class="hidden lg:block lg:w-1/2 lg:order-1 h-screen sticky top-0 overflow-hidden bg-[#0B0D10]">
+      <img src="./assets/images/login_bmw_m4_gt3.jpg" alt="CAR:IF BMW M4 GT3"
+        class="w-full h-full object-cover object-center select-none">
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal (Gmail 6-Digit OTP Reset) -->
+  <div id="forgotModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 rounded-2xl p-6 max-w-md w-full space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-sm text-neutral-900 dark:text-white">Khôi Phục Mật Khẩu Qua Gmail OTP</h3>
+          <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Mã xác thực 6 chữ số có hiệu lực trong 3 phút</p>
+        </div>
+        <button type="button" onclick="closeForgotModal()" class="text-neutral-400 hover:text-black dark:hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="forgotEmail" class="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Email tài khoản</label>
+          <div class="flex items-center gap-2">
+            <input type="email" id="forgotEmail" placeholder="your.email@gmail.com"
+              class="login-input flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-xs">
+            <button type="button" id="btnForgotSendOtp" onclick="sendForgotOtp()"
+              class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#0B0D10] text-white dark:bg-white dark:text-black cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+              Gửi mã OTP
+            </button>
+          </div>
+          <p id="forgotCountdownText" class="hidden mt-1 text-[11px] font-mono text-amber-600 dark:text-amber-400"></p>
+        </div>
+
+        <div id="forgotResetFields" class="hidden space-y-3 pt-1 border-t border-neutral-200 dark:border-white/10">
+          <div>
+            <label for="forgotOtpCode" class="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Mã OTP 6 chữ số</label>
+            <input type="text" id="forgotOtpCode" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="• • • • • •"
+              class="login-input w-full px-3.5 py-2.5 rounded-xl text-center font-mono text-sm font-bold tracking-[0.4em]">
+          </div>
+          <div>
+            <label for="forgotNewPassword" class="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+            <div class="relative">
+              <input type="password" id="forgotNewPassword" placeholder="Nhập mật khẩu mới"
+                class="login-input w-full pl-3.5 pr-10 py-2.5 rounded-xl text-xs">
+              <button type="button" onclick="togglePasswordEye('forgotNewPassword', this)"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="forgotConfirmPassword" class="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Xác nhận mật khẩu mới</label>
+            <input type="password" id="forgotConfirmPassword" placeholder="Nhập lại mật khẩu mới"
+              class="login-input w-full px-3.5 py-2.5 rounded-xl text-xs">
+          </div>
+        </div>
+      </div>
+
+      <div id="forgotStatusAlert" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium leading-relaxed"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeForgotModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-neutral-200 dark:border-white/10 cursor-pointer">Hủy</button>
+        <button type="button" id="btnForgotResetSubmit" onclick="submitForgotPasswordReset()"
+          class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50">
+          Đặt Lại Mật Khẩu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Session Manager -->
+  <script src="./assets/js/auth.js"></script>
+
+  <!-- Page Scripts: Theme, i18n, Password Login & Google OAuth -->
+  <script>
+    // 1. Theme Switch (Light Mode Default)
+    const themeSwitchBtn = document.getElementById('themeSwitchBtn');
+    let currentTheme = localStorage.getItem('carif_login_theme') || 'light';
+
+    function applyTheme(theme) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      localStorage.setItem('carif_login_theme', currentTheme);
+      if (currentTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.remove('dark');
+      }
+    }
+    applyTheme(currentTheme);
+
+    if (themeSwitchBtn) {
+      themeSwitchBtn.addEventListener('click', function () {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        if (typeof renderGoogleOAuthButton === 'function') {
+          renderGoogleOAuthButton();
+        }
+      });
+    }
+
+    // 2. Language Switch (EN / VI)
+    const btnLangEn = document.getElementById('btnLangEn');
+    const btnLangVi = document.getElementById('btnLangVi');
+    let currentLang = localStorage.getItem('dream_drive_lang') || 'vi';
+
+    const LOGIN_I18N = {
+      vi: {
+        title: 'Đăng Nhập VIP | CAR:IF Exclusive Porsche & BMW Showroom',
+        heading: 'Chào Mừng Trở Lại',
+        sub: 'Đăng nhập để quản lý bộ sưu tập xe VIP và lịch hẹn lái thử.',
+        demo: 'Tài khoản Demo RBAC (Pass: 123456):',
+        emailLbl: 'Email',
+        passLbl: 'Mật Khẩu',
+        remember: 'Ghi nhớ đăng nhập',
+        forgot: 'Quên mật khẩu?',
+        submit: 'Log In',
+        divider: 'hoặc đăng nhập với',
+        noAcc: 'Chưa có tài khoản VIP?',
+        regLink: 'Đăng ký ngay.'
+      },
+      en: {
+        title: 'VIP Sign In | CAR:IF Exclusive Porsche & BMW Showroom',
+        heading: 'Welcome Back',
+        sub: 'Sign in to manage your VIP garage allocations and track-day reservations.',
+        demo: 'Demo RBAC Accounts (Pass: 123456):',
+        emailLbl: 'Email Address',
+        passLbl: 'Password',
+        remember: 'Remember Me',
+        forgot: 'Forgot Password?',
+        submit: 'Log In',
+        divider: 'or continue with',
+        noAcc: "Don't have a VIP account?",
+        regLink: 'Register Now.'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'vi';
+      localStorage.setItem('dream_drive_lang', currentLang);
+      const t = LOGIN_I18N[currentLang];
+      document.title = t.title;
+      const map = {
+        loginHeading: t.heading,
+        loginSubheading: t.sub,
+        loginDemoLabel: t.demo,
+        loginEmailLabel: t.emailLbl,
+        loginPassLabel: t.passLbl,
+        loginRememberLabel: t.remember,
+        loginForgotLink: t.forgot,
+        btnText: t.submit,
+        loginOrDivider: t.divider,
+        loginNoAccount: t.noAcc,
+        loginRegisterLink: t.regLink
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+      if (btnLangEn && btnLangVi) {
+        btnLangVi.classList.toggle('active', currentLang === 'vi');
+        btnLangEn.classList.toggle('active', currentLang === 'en');
+      }
+    }
+    setLanguage(currentLang);
+    if (btnLangEn && btnLangVi) {
+      btnLangEn.addEventListener('click', function () { setLanguage('en'); });
+      btnLangVi.addEventListener('click', function () { setLanguage('vi'); });
+    }
+
+    // 3. Form Helpers
+    function quickFillAccount(email, pass) {
+      const emailInput = document.getElementById('loginIdentifier');
+      const passInput = document.getElementById('loginPassword');
+      if (emailInput) emailInput.value = email;
+      if (passInput) passInput.value = pass;
+      hideNotice();
+    }
+
+    function togglePasswordEye(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML =
+          '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" ' +
+          'd="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>' +
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" ' +
+          'd="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7' +
+          '-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML =
+          '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" ' +
+          'd="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7' +
+          'a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878' +
+          'l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>';
+      }
+    }
+
+    function showNotice(type, htmlMsg) {
+      const box = document.getElementById('socLockAlert');
+      if (!box) return;
+      const styles = {
+        info: 'mb-4 p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-700 dark:text-sky-300 text-xs leading-relaxed',
+        success: 'mb-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs leading-relaxed',
+        warn: 'mb-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs leading-relaxed',
+        error: 'mb-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300 text-xs leading-relaxed'
+      };
+      box.className = styles[type] || styles.info;
+      box.innerHTML = htmlMsg;
+      box.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      const box = document.getElementById('socLockAlert');
+      if (box) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }
+    }
+
+    let forgotOtpTimer = null;
+
+    function setForgotStatus(type, msg) {
+      const statusEl = document.getElementById('forgotStatusAlert');
+      if (!statusEl) return;
+      if (!msg) {
+        statusEl.className = 'hidden rounded-xl px-3.5 py-2.5 text-xs font-medium leading-relaxed';
+        statusEl.textContent = '';
+        return;
+      }
+      const clsMap = {
+        success: 'rounded-xl px-3.5 py-2.5 text-xs font-medium leading-relaxed bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400',
+        error: 'rounded-xl px-3.5 py-2.5 text-xs font-medium leading-relaxed bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400',
+        info: 'rounded-xl px-3.5 py-2.5 text-xs font-medium leading-relaxed bg-sky-500/10 border border-sky-500/30 text-sky-700 dark:text-sky-300'
+      };
+      statusEl.className = clsMap[type] || clsMap.info;
+      statusEl.textContent = msg;
+    }
+
+    function openForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      const emailEl = document.getElementById('forgotEmail');
+      const loginEmail = document.getElementById('loginIdentifier');
+      const resetFields = document.getElementById('forgotResetFields');
+      const submitBtn = document.getElementById('btnForgotResetSubmit');
+
+      setForgotStatus('', '');
+      if (emailEl && loginEmail && loginEmail.value.includes('@') && !emailEl.value) {
+        emailEl.value = loginEmail.value.trim();
+      }
+      if (resetFields) resetFields.classList.add('hidden');
+      if (submitBtn) submitBtn.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function startForgotOtpCountdown(seconds = 60) {
+      const btn = document.getElementById('btnForgotSendOtp');
+      const hint = document.getElementById('forgotCountdownText');
+      if (forgotOtpTimer) clearInterval(forgotOtpTimer);
+
+      let remaining = seconds;
+      if (btn) btn.disabled = true;
+      if (hint) hint.classList.remove('hidden');
+
+      const tick = () => {
+        if (btn) btn.textContent = `Gửi lại (${remaining}s)`;
+        if (hint) hint.textContent = `Có thể gửi lại mã mới sau ${remaining}s • Mã hiệu lực 3 phút`;
+      };
+      tick();
+
+      forgotOtpTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(forgotOtpTimer);
+          forgotOtpTimer = null;
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Gửi lại OTP';
+          }
+          if (hint) hint.textContent = 'Bạn có thể gửi lại mã OTP mới nếu chưa nhận được email.';
+        } else {
+          tick();
+        }
+      }, 1000);
+    }
+
+    async function sendForgotOtp() {
+      const emailEl = document.getElementById('forgotEmail');
+      const sendBtn = document.getElementById('btnForgotSendOtp');
+      const resetFields = document.getElementById('forgotResetFields');
+      const submitBtn = document.getElementById('btnForgotResetSubmit');
+      const otpInput = document.getElementById('forgotOtpCode');
+
+      const emailVal = emailEl ? emailEl.value.trim().toLowerCase() : '';
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        setForgotStatus('error', 'Vui lòng nhập địa chỉ email hợp lệ trước khi gửi OTP.');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Đang gửi...';
+      }
+      setForgotStatus('info', 'Đang kết nối Gmail SMTP để gửi mã OTP 6 chữ số...');
+
+      try {
+        const res = await window.CarifAuth.sendEmailOtp(emailVal, 'RESET_PASSWORD');
+        setForgotStatus('success', res.message || `Mã OTP 6 chữ số đã được gửi tới ${emailVal}.`);
+        if (resetFields) resetFields.classList.remove('hidden');
+        if (submitBtn) submitBtn.classList.remove('hidden');
+        if (otpInput) {
+          otpInput.value = '';
+          otpInput.focus();
+        }
+        startForgotOtpCountdown(res.resendCooldownSeconds || 60);
+      } catch (err) {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Gửi mã OTP';
+        }
+        setForgotStatus('error', (err && err.message) || 'Không thể gửi mã OTP tới email này.');
+      }
+    }
+
+    async function submitForgotPasswordReset() {
+      const email = document.getElementById('forgotEmail')?.value.trim().toLowerCase() || '';
+      const otp = document.getElementById('forgotOtpCode')?.value.trim() || '';
+      const newPassword = document.getElementById('forgotNewPassword')?.value || '';
+      const confirmPassword = document.getElementById('forgotConfirmPassword')?.value || '';
+      const submitBtn = document.getElementById('btnForgotResetSubmit');
+
+      if (!/^\d{6}$/.test(otp)) {
+        setForgotStatus('error', 'Vui lòng nhập đúng mã OTP gồm 6 chữ số nhận được từ Gmail.');
+        return;
+      }
+      if (newPassword.length < 6) {
+        setForgotStatus('error', 'Mật khẩu mới phải có tối thiểu 6 ký tự.');
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        setForgotStatus('error', 'Mật khẩu xác nhận không khớp.');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang lưu MySQL...';
+      }
+      setForgotStatus('info', 'Đang xác thực mã OTP và cập nhật mật khẩu mới...');
+
+      try {
+        const res = await window.CarifAuth.resetPasswordWithOtp(email, otp, newPassword);
+        setForgotStatus('success', res.message || 'Đặt lại mật khẩu thành công! Bạn có thể đăng nhập ngay.');
+        const loginInput = document.getElementById('loginIdentifier');
+        if (loginInput) loginInput.value = email;
+        if (window.CarifAuth && typeof window.CarifAuth.toast === 'function') {
+          window.CarifAuth.toast('Đặt lại mật khẩu qua Gmail OTP thành công!');
+        }
+        setTimeout(() => {
+          closeForgotModal();
+          showNotice('success', '<strong>✓ Khôi phục mật khẩu thành công!</strong> Vui lòng đăng nhập bằng mật khẩu mới.');
+        }, 1200);
+      } catch (err) {
+        setForgotStatus('error', (err && err.message) || 'Không thể đặt lại mật khẩu.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Đặt Lại Mật Khẩu';
+        }
+      }
+    }
+
+    // Check signup redirect badge
+    window.addEventListener('DOMContentLoaded', function () {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('registered') === 'true') {
+          const email = params.get('email');
+          const input = document.getElementById('loginIdentifier');
+          if (input && email) {
+            input.value = decodeURIComponent(email);
+            showNotice('success',
+              '<strong>🎉 Đăng ký thành công!</strong> Tài khoản <strong>' +
+              decodeURIComponent(email) + '</strong> đã sẵn sàng. Vui lòng nhập mật khẩu.');
+          }
+        }
+      } catch (e) {}
+    });
+
+    // 5. Email / Password Login Submit via ./assets/js/auth.js
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const rawInput = document.getElementById('loginIdentifier').value.trim();
+      const rawPassword = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('submitBtn');
+      const text = document.getElementById('btnText');
+
+      hideNotice();
+      btn.disabled = true;
+      text.textContent = 'Đang xác thực MySQL...';
+      btn.classList.add('opacity-80');
+
+      try {
+        const result = await window.CarifAuth.login(rawInput, rawPassword);
+        text.textContent = 'Thành công! ✓';
+        btn.classList.remove('opacity-80');
+        btn.classList.add('bg-emerald-600', 'text-white');
+        setTimeout(function () {
+          window.location.href = result.redirectUrl || 'index.html';
+        }, 350);
+      } catch (err) {
+        btn.disabled = false;
+        text.textContent = (LOGIN_I18N[currentLang] && LOGIN_I18N[currentLang].submit) || 'Log In';
+        btn.classList.remove('opacity-80');
+
+        if (err && err.locked) {
+          showNotice('error',
+            '<strong>🚨 TÀI KHOẢN ĐÃ BỊ KHÓA (HTTP 423):</strong> ' + err.message +
+            '<br>Vui lòng liên hệ Super Admin tại tab SOC SIEM để mở khóa.');
+          return;
+        }
+        if (err && err.status === 401) {
+          const countInfo = err.failedAttempts
+            ? ' (' + err.failedAttempts + '/' + (err.maxAllowed || 5) + ')'
+            : '';
+          showNotice('warn',
+            '<strong>⚠️ SAI MẬT KHẨU HOẶC EMAIL' + countInfo + ':</strong> ' + err.message);
+          return;
+        }
+        showNotice('error',
+          '<strong>❌ LỖI ĐĂNG NHẬP:</strong> ' +
+          (err.message || 'Không thể kết nối máy chủ đăng nhập. Vui lòng thử lại.'));
+      }
+    }
+
+    // 6. Google Identity Services (Single Real OAuth 2.0 Button)
+    const GOOGLE_CLIENT_ID =
+      (window.CarifAuth && window.CarifAuth.GOOGLE_CLIENT_ID) ||
+      '759764568177-o1viicfkcfmjup70b3lgoc77qe7fmijm.apps.googleusercontent.com';
+    let googleOAuthInitialized = false;
+
+    function renderGoogleOAuthButton() {
+      const container = document.getElementById('googleSignInContainer');
+      if (!container || !window.google || !google.accounts || !google.accounts.id) {
+        return;
+      }
+      container.innerHTML = '';
+      google.accounts.id.renderButton(container, {
+        theme: currentTheme === 'dark' ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'pill',
+        text: 'signin_with',
+        width: 320
+      });
+    }
+
+    function initGoogleOAuth() {
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        return false;
+      }
+      if (!googleOAuthInitialized) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        googleOAuthInitialized = true;
+      }
+      renderGoogleOAuthButton();
+      return true;
+    }
+    window.addEventListener('load', initGoogleOAuth);
+
+    async function handleGoogleCredential(response) {
+      const credential = response && response.credential;
+      if (!credential) {
+        showNotice('error', 'Không nhận được Google ID Token hợp lệ.');
+        return;
+      }
+
+      showNotice('info', 'Đang xác thực tài khoản Google với CAR:IF MySQL...');
+      try {
+        const result = await window.CarifAuth.loginWithGoogle(credential);
+        showNotice('success', 'Đăng nhập Google thành công! Đang chuyển hướng...');
+        setTimeout(function () {
+          window.location.href = result.redirectUrl || 'index.html';
+        }, 350);
+      } catch (err) {
+        if (err && err.locked) {
+          showNotice('error', '<strong>🚨 TÀI KHOẢN ĐÃ BỊ KHÓA (HTTP 423):</strong> ' + err.message);
+        } else {
+          showNotice('error', '<strong>❌ LỖI GOOGLE OAUTH:</strong> ' +
+            (err.message || 'Không thể kết nối máy chủ để đăng nhập Google.'));
+        }
+      }
+    }
+  </script>
+
+</body>
+
+</html>

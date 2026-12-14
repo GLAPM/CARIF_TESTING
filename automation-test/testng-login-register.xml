@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CARIF_Login_Register_Suite" verbose="2">
+    <test name="Login_Register_Chrome">
+        <classes>
+            <class name="com.carif.automation.LoginRegisterTest"/>
+        </classes>
+    </test>
+    <test name="Inventory_CRUD_Chrome">
+        <classes>
+            <class name="com.carif.automation.InventoryCrudTest"/>
+        </classes>
+    </test>
+</suite>

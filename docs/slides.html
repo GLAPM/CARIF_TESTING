@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Báo Cáo Phân Tích Thiết Kế Hệ Thống CAR:IF | 14/11</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cyberDark: '#0B0C10',
+            cardBg: '#161B22',
+            cardInner: '#0D1117',
+            cyanNeon: '#00E5FF',
+            crimsonNeon: '#FF1E44',
+            goldNeon: '#F59E0B',
+            emeraldNeon: '#10B981',
+            purpleNeon: '#A855F7',
+            slateText: '#94A3B8'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07080B;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .slide.active {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: scale(1);
+    }
+
+    .glass-card {
+      background: rgba(22, 27, 34, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 229, 255, 0.3);
+    }
+
+    .neon-border-cyan {
+      border-color: rgba(0, 229, 255, 0.4);
+      box-shadow: 0 0 25px rgba(0, 229, 255, 0.08);
+    }
+
+    .neon-border-crimson {
+      border-color: rgba(255, 30, 68, 0.4);
+      box-shadow: 0 0 25px rgba(255, 30, 68, 0.08);
+    }
+
+    .neon-border-gold {
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.08);
+    }
+
+    .neon-border-emerald {
+      border-color: rgba(16, 185, 129, 0.4);
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.08);
+    }
+
+    /* Print styles for exporting to PDF */
+    @media print {
+      body {
+        overflow: visible !important;
+        background: #0B0C10 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        padding: 2.5rem !important;
+      }
+      #slide-viewport {
+        height: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between selection:bg-cyanNeon selection:text-black">
+
+  <!-- TOP HEADER / PROGRESS BAR -->
+  <header class="no-print h-14 bg-cardBg/90 border-b border-white/10 px-6 flex items-center justify-between z-50">
+    <div class="flex items-center gap-4">
+      <a href="../frontend/index.html" class="flex items-center gap-2 group text-white font-bold tracking-wider">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyanNeon group-hover:scale-125 transition-transform shadow-[0_0_8px_#00E5FF]"></span>
+        <span>CAR<span class="text-cyanNeon">:</span>IF</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-slate-300 font-normal">Slide Báo Cáo</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs text-slate-400 font-mono hidden md:inline">Hội đồng PTTKHTTT • Thứ 7 (14/11)</span>
+    </div>
+
+    <!-- Center Slide Counter -->
+    <div class="flex items-center gap-3">
+      <button onclick="prevSlide()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+      <div class="font-mono text-sm font-semibold tracking-wider text-cyanNeon">
+        <span id="current-slide-num">01</span> / <span id="total-slide-num">14</span>
+      </div>
+      <button onclick="nextSlide()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white transition">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Grid overview button -->
+      <button onclick="toggleGridModal()" title="Xem tất cả Slide (Phím G)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-table-cells-large"></i>
+        <span class="hidden sm:inline">Tổng quan (G)</span>
+      </button>
+      
+      <!-- Notes toggle -->
+      <button onclick="toggleNotes()" title="Bật/Tắt Kịch bản thuyết trình (Phím N)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-note-sticky text-goldNeon"></i>
+        <span class="hidden sm:inline">Kịch bản (N)</span>
+      </button>
+
+      <!-- Download PPTX -->
+      <a href="SLIDE_PHAN_TICH_THIET_KE_CARIF.pptx" download="SLIDE_PHAN_TICH_THIET_KE_CARIF.pptx" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-xs text-white font-semibold flex items-center gap-1.5 shadow-lg shadow-rose-900/30 transition">
+        <i class="fa-solid fa-file-powerpoint"></i>
+        <span>Tải PPTX</span>
+      </a>
+
+      <!-- Print / PDF -->
+      <button onclick="window.print()" title="Xuất PDF" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-print"></i>
+        <span class="hidden lg:inline">In/PDF</span>
+      </button>
+
+      <!-- Fullscreen -->
+      <button onclick="toggleFullscreen()" title="Toàn màn hình (F11)" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-expand text-xs"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="no-print w-full h-1 bg-white/5">
+    <div id="slide-progress" class="h-full bg-gradient-to-r from-cyanNeon via-blue-500 to-crimsonNeon transition-all duration-300" style="width: 7.14%;"></div>
+  </div>
+
+  <!-- MAIN SLIDES VIEWPORT -->
+  <main id="slide-viewport" class="flex-1 w-full relative overflow-y-auto overflow-x-hidden p-4 md:p-8 flex flex-col items-center">
+
+    <!-- ========================================== -->
+    <!-- SLIDE 1: TRANG BÌA (TITLE) -->
+    <!-- ========================================== -->
+    <section class="slide active w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="1" data-notes="Kính chào Quý Thầy Cô và các bạn. Hôm nay nhóm em xin trình bày Báo cáo Phân tích & Thiết kế Hệ thống Thông tin Nền tảng Siêu Xe Trực Tuyến CAR:IF. Đồ án tập trung số hóa toàn diện quy trình trải nghiệm, đặt cọc giữ xe số VIN độc bản và điều phối lái thử VIP cho 2 thương hiệu đỉnh cao: Porsche và BMW.">
+      <div class="pt-2">
+        <div class="w-20 h-1 bg-cyanNeon rounded-full mb-4 shadow-[0_0_12px_#00E5FF]"></div>
+        <p class="text-cyanNeon font-mono text-xs md:text-sm tracking-widest uppercase font-semibold mb-2">ĐỒ ÁN PHÂN TÍCH & THIẾT KẾ HỆ THỐNG THÔNG TIN</p>
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          NỀN TẢNG SHOWROOM & TRẢI NGHIỆM<br>
+          <span class="bg-gradient-to-r from-cyanNeon via-sky-400 to-white bg-clip-text text-transparent">SIÊU XE TRỰC TUYẾN — CAR:IF</span>
+        </h1>
+        <p class="text-slate-400 text-sm md:text-base max-w-3xl leading-relaxed">
+          Chuyên trang số hóa phân phối xe sang (Porsche & BMW) • Chuẩn hóa Cơ sở dữ liệu 3NF • Mô hình hóa tiến trình UML IEEE 830 • Giao diện Cyber Luxury đột phá.
+        </p>
+      </div>
+
+      <!-- 4 Pillars Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-cyanNeon hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center font-bold text-sm">01</span>
+            <h3 class="font-bold text-white text-base">USE CASE</h3>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Phân rã 4 Tác nhân chính (Guest, VIP, Sales, Admin) với 24 chức năng và ma trận đặc tả IEEE chi tiết.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emeraldNeon hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center font-bold text-sm">02</span>
+            <h3 class="font-bold text-white text-base">ERD (3NF)</h3>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Mô hình 10 thực thể chuẩn hóa 3NF, tách biệt dòng xe mẫu và quản lý kho số khung VIN vật lý độc bản.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-crimsonNeon hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-lg bg-crimsonNeon/10 text-crimsonNeon flex items-center justify-center font-bold text-sm">03</span>
+            <h3 class="font-bold text-white text-base">ACTIVITY</h3>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Sơ đồ hoạt động 4 làn bơi (Swimlanes): Luồng cọc giữ kho 15 phút & Điều phối lái thử VIP 3 hình thức.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-goldNeon hover:-translate-y-1 transition-all">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-8 h-8 rounded-lg bg-goldNeon/10 text-goldNeon flex items-center justify-center font-bold text-sm">04</span>
+            <h3 class="font-bold text-white text-base">UI DESIGN</h3>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Video 4K Hero Cinematic, Menu kép bám dính Unified Sticky Header và cảm biến Neon ScrollSpy.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-500 font-mono">
+        <div>Hội Đồng Chấm Báo Cáo: Buổi Bảo Vệ Thứ 7 (14/11)</div>
+        <div class="flex gap-4">
+          <span>Nhóm Thực Hiện: Đồ Án CAR:IF</span>
+          <span>•</span>
+          <span class="text-cyanNeon">Trạng Thái: Sẵn Sàng 100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 2: BỐI CẢNH & MỤC TIÊU DỰ ÁN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="2" data-notes="Slide này giải thích 'Tại sao cần hệ thống này?'. Điểm nghẽn lớn nhất của các showroom xe sang hiện nay là chỉ cho khách xem ảnh tĩnh, không biết chiếc xe số khung nào còn ở kho nào, và dễ bị bán trùng nếu 2 khách cùng muốn cọc. CAR:IF giải quyết triệt để bằng cơ chế quản lý xe theo số VIN và khóa kho 15 phút.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">TỔNG QUAN DỰ ÁN</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Bối Cảnh Thị Trường & Mục Tiêu Hệ Thống</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">02</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Problem Box -->
+          <div class="glass-card rounded-2xl p-6 border border-crimsonNeon/40 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-32 h-32 bg-crimsonNeon/10 rounded-full blur-2xl"></div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-crimsonNeon/20 text-crimsonNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Thách Thức Bán Lẻ Xe Sang Truyền Thống</h3>
+                <p class="text-xs text-crimsonNeon/80 font-mono">Điểm nghẽn cần giải quyết</p>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-xs md:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-xmark text-crimsonNeon mt-1 text-xs"></i>
+                <span><strong>Trải nghiệm trực tuyến đơn điệu:</strong> Đa phần website hiện nay chỉ là catalogue ảnh 2D tĩnh, thiếu cảm xúc âm thanh động cơ và video đường đua.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-xmark text-crimsonNeon mt-1 text-xs"></i>
+                <span><strong>Không quản lý được xe vật lý độc bản:</strong> Khách chỉ chọn mẫu lý thuyết chung chung, không biết xe thực tế số khung (VIN) nào đang có tại chi nhánh nào.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-xmark text-crimsonNeon mt-1 text-xs"></i>
+                <span><strong>Nguy cơ bán trùng xe (Double Booking):</strong> Chưa có cơ chế khóa kho ảo thời gian thực khi nhiều khách cùng cọc một xe độc bản.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-xmark text-crimsonNeon mt-1 text-xs"></i>
+                <span><strong>Quy trình lái thử thủ công:</strong> Thiếu phân loại lái tại Showroom, Giao xe tận tư dinh hay Trải nghiệm đường đua riêng Track Day.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Solution Box -->
+          <div class="glass-card rounded-2xl p-6 border border-cyanNeon/40 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-32 h-32 bg-cyanNeon/10 rounded-full blur-2xl"></div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-cyanNeon/20 text-cyanNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Giải Pháp Đột Phá Của Hệ Thống CAR:IF</h3>
+                <p class="text-xs text-cyanNeon/80 font-mono">Giá trị công nghệ đem lại</p>
+              </div>
+            </div>
+            <ul class="space-y-3.5 text-xs md:text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-cyanNeon mt-1 text-xs"></i>
+                <span><strong>Showroom 3D & Video 4K Cinematic:</strong> Tích hợp video đường đua full màn hình, điểm chạm khí động học Hotspots Radar và đổi màu sơn xe thời gian thực.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-cyanNeon mt-1 text-xs"></i>
+                <span><strong>Quản lý kho xe vật lý theo số VIN chuẩn 3NF:</strong> Tách biệt bảng cars (dòng xe mẫu) và car_inventory (xe thực tế), quản lý vị trí chính xác tại Hà Nội, TP.HCM, Đà Nẵng.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-cyanNeon mt-1 text-xs"></i>
+                <span><strong>Cơ chế Khóa kho tạm thời 15 phút:</strong> Khóa xe trong lúc khách quét Napas VietQR / Visa, tự động rollback trạng thái nếu hủy giao dịch.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-cyanNeon mt-1 text-xs"></i>
+                <span><strong>Đăng ký Lái thử VIP 3 cấp độ:</strong> Showroom Flagship, Giao xe tận nhà hoặc Đường đua riêng có chuyên viên kỹ thuật lái kèm.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-cardInner/60 rounded-xl p-3 border border-white/5 flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>Tiêu chuẩn thiết kế: Hệ thống định hướng khách hàng thượng lưu (High-Net-Worth Individuals)</span>
+        <span class="text-cyanNeon">2 Hãng độc quyền: Porsche & BMW</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 3: KIẾN TRÚC HỆ THỐNG ĐA TẦNG -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="3" data-notes="Đây là mô hình kiến trúc đa tầng (Multi-tier Architecture) của CAR:IF. Chúng ta chia làm 4 tầng rõ rệt: Tầng giao diện Frontend tối ưu hiệu năng 60fps; Tầng nghiệp vụ xử lý logic và an ninh 2FA; Tầng cơ sở dữ liệu MySQL chuẩn 3NF; và Tầng tích hợp dịch vụ thanh toán Napas/Visa và SMS OTP.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">MÔ HÌNH HỆ THỐNG</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Kiến Trúc Đa Tầng Của Nền Tảng CAR:IF</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">03</span>
+        </div>
+
+        <div class="space-y-3.5 mt-6">
+          <!-- Tier 1 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-cyanNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyanNeon/10 text-cyanNeon uppercase font-semibold">Tầng 1 • Presentation</span>
+              <h4 class="text-white font-bold text-base mt-1">TẦNG TRÌNH DIỄN (FRONTEND)</h4>
+              <p class="text-xs text-slate-400">HTML5 • Tailwind CSS • Vanilla JS</p>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• <strong>Video Hero 4K Cinematic:</strong> Tự động phát lặp lại với nút bật âm thanh động cơ độc quyền.</div>
+              <div>• <strong>Unified Dual Sticky Header:</strong> Menu kép bám dính khi cuộn trang, tích hợp cảm biến Neon ScrollSpy.</div>
+              <div>• <strong>Bộ lọc đa chiều:</strong> Tra cứu theo thương hiệu (Porsche, BMW), phân khúc xe và giá niêm yết.</div>
+            </div>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-sky-400 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-sky-400/10 text-sky-400 uppercase font-semibold">Tầng 2 • Application</span>
+              <h4 class="text-white font-bold text-base mt-1">TẦNG XỬ LÝ NGHIỆP VỤ (LOGIC)</h4>
+              <p class="text-xs text-slate-400">RESTful API Services • Business Controllers</p>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• <strong>Quản lý danh mục xe & Hotspots:</strong> Điều phối dữ liệu cấu hình 3D, đổi màu sơn xe.</div>
+              <div>• <strong>Điều phối lịch Lái thử VIP:</strong> Kiểm tra khung giờ trống, phân bổ kỹ thuật viên theo chi nhánh.</div>
+              <div>• <strong>Xử lý giao dịch cọc 15p:</strong> Khóa kho tạm thời, kết nối Webhook thanh toán và xuất hóa đơn PDF.</div>
+              <div>• <strong>Giám sát an ninh SOC:</strong> Ghi log truy cập, địa chỉ IP và truy vết hành vi bất thường.</div>
+            </div>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-emeraldNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emeraldNeon/10 text-emeraldNeon uppercase font-semibold">Tầng 3 • Database</span>
+              <h4 class="text-white font-bold text-base mt-1">TẦNG CƠ SỞ DỮ LIỆU (CSDL 3NF)</h4>
+              <p class="text-xs text-slate-400">MySQL 8.0 Enterprise • Chuẩn hóa 3NF</p>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• <strong>10 thực thể chuẩn hóa:</strong> users, cars, car_colors, car_gallery, car_hotspots...</div>
+              <div>• <strong>Tách biệt kho độc bản:</strong> car_inventory (lưu số khung vin_number), bookings (đơn cọc xe).</div>
+              <div>• <strong>Ràng buộc toàn vẹn:</strong> Khóa chính AI, Khóa ngoại ON DELETE RESTRICT bảo vệ lịch sử giao dịch.</div>
+            </div>
+          </div>
+
+          <!-- Tier 4 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-purpleNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-purpleNeon/10 text-purpleNeon uppercase font-semibold">Tầng 4 • Integrations</span>
+              <h4 class="text-white font-bold text-base mt-1">TẦNG TÍCH HỢP NGOÀI (EXTERNAL)</h4>
+              <p class="text-xs text-slate-400">Payment Gateway • SMS/Email API</p>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• <strong>Cổng Napas VietQR 24/7 & Visa/Mastercard:</strong> Thanh toán cọc trực tuyến không tiền mặt.</div>
+              <div>• <strong>Dịch vụ SMS OTP 2 lớp (2FA):</strong> Bảo vệ tài khoản và gửi mã xác nhận lịch hẹn lái thử.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Mô hình Decoupled Architecture: Đảm bảo khả năng mở rộng khi lượng truy cập tăng vọt</span>
+        <span class="text-emeraldNeon">Zero Data Redundancy</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 4: SƠ ĐỒ USE CASE TỔNG THỂ -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="4" data-notes="Đây là Sơ đồ Use Case tổng thể của hệ thống. Hệ thống có 4 tác nhân chính: Khách vãng lai, Khách hàng VIP, Chuyên viên Sales, và Quản trị viên SOC. VIP Client kế thừa toàn bộ quyền của Khách vãng lai. Các quan hệ include và extend được chuẩn hóa theo chuẩn IEEE: ví dụ Đặt cọc include Thanh toán và Xuất biên lai, extend Áp dụng voucher.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">1. USE CASE DIAGRAM</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Sơ Đồ Use Case Tổng Thể Hệ Thống CAR:IF</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">04</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+          <!-- Left: Diagram preview / image -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-4 border border-white/10 flex flex-col items-center justify-center bg-cardInner/70 relative">
+            <img src="Usecase.png" alt="Use Case Diagram" class="max-h-[380px] w-auto object-contain rounded-lg border border-white/10 shadow-2xl" onerror="this.onerror=null; this.src='Usecase.png';">
+            <div class="w-full flex justify-between items-center mt-3 pt-2 border-t border-white/10 text-xs text-slate-400 font-mono">
+              <span>Sơ đồ Use Case chuẩn PlantUML & IEEE</span>
+              <a href="diagrams.html" target="_blank" class="text-cyanNeon hover:underline flex items-center gap-1">
+                <span>Xem bản phóng to</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Breakdown info -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-cyanNeon/40 space-y-4">
+            <div class="flex items-center gap-2 text-cyanNeon font-bold text-sm">
+              <i class="fa-solid fa-sitemap"></i>
+              <span>CẤU TRÚC PHÂN RÃ HỆ THỐNG</span>
+            </div>
+
+            <div class="space-y-3 text-xs leading-relaxed">
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">4 Tác Nhân Chính (Actors):</span>
+                <p class="text-slate-400 mt-0.5">Khách vãng lai (Guest), Khách hàng VIP (VIP Client), Chuyên viên Sales, Quản trị viên & SOC.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">Kế thừa Tác nhân (Actor Inheritance):</span>
+                <p class="text-slate-400 mt-0.5"><code class="text-cyanNeon font-mono">VIP Client —|&gt; Guest User</code>: Khách VIP kế thừa 100% quyền tra cứu và trải nghiệm 3D của Khách vãng lai.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">5 Phân hệ Chức năng Cốt lõi:</span>
+                <ol class="list-decimal list-inside text-slate-400 mt-1 space-y-0.5">
+                  <li>Trưng bày & Cấu hình xe 3D tương tác</li>
+                  <li>Tài khoản & Xác thực danh tính 2FA</li>
+                  <li>Lái thử VIP & Đặt cọc giữ số khung VIN</li>
+                  <li>Điều phối bán hàng & Quản lý Leads CRM</li>
+                  <li>Quản trị kho xe vật lý & Giám sát SOC</li>
+                </ol>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">Quan hệ chuẩn UML:</span>
+                <p class="text-slate-400 mt-0.5"><strong>&laquo;include&raquo;:</strong> Đăng nhập include 2FA; Đặt cọc include Thanh toán & Xuất biên lai PDF.<br><strong>&laquo;extend&raquo;:</strong> Đặt cọc extend Áp dụng Voucher; SOC extend Truy vết IP.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Tuân thủ chuẩn IEEE 830-1998 về đặc tả yêu cầu phần mềm</span>
+        <span class="text-cyanNeon">24 Use Cases Hoàn Chỉnh</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 5: PHÂN RÃ USE CASE THEO TỪNG ACTOR -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="5" data-notes="Để hội đồng dễ theo dõi, nhóm đã phân rã Use Case theo 4 tác nhân chuyên biệt. Khách vãng lai xem xe và đổi màu sơn; Khách VIP có quyền đặt cọc số VIN và đăng ký lái thử 3 cấp độ; Chuyên viên Sales nhận leads và điều phối chuyên viên kỹ thuật; Super Admin quản lý kho VIN và giám sát bảo mật SOC.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">1. USE CASE DIAGRAM</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Phân Rã Use Case Theo 4 Tác Nhân (Actor-Centric)</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">05</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <!-- Actor 1: Guest -->
+          <div class="glass-card rounded-xl p-4 border-t-4 border-t-cyanNeon">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-user text-cyanNeon"></i>
+                <span>KHÁCH VÃNG LAI (GUEST USER)</span>
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyanNeon/10 text-cyanNeon">Public</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li>• <strong>UC01:</strong> Tra cứu & Lọc danh mục đội xe sang (Porsche / BMW)</li>
+              <li>• <strong>UC02:</strong> Trải nghiệm Scrollytelling 3D & Xem Video 4K Cinematic</li>
+              <li>• <strong>UC03:</strong> Đổi màu sơn ngoại thất thời gian thực (Real-time Color Swatches)</li>
+              <li>• <strong>UC04:</strong> Gửi form yêu cầu tư vấn & Dự toán giá lăn bánh</li>
+              <li>• <strong>UC05:</strong> Đăng ký tài khoản thành viên VIP</li>
+              <li>• <strong>UC06:</strong> Đăng nhập hệ thống (<em>&laquo;include&raquo;</em> UC07: Xác thực 2FA OTP)</li>
+            </ul>
+          </div>
+
+          <!-- Actor 2: VIP Client -->
+          <div class="glass-card rounded-xl p-4 border-t-4 border-t-crimsonNeon">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-crown text-crimsonNeon"></i>
+                <span>KHÁCH HÀNG VIP (VIP CLIENT)</span>
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-crimsonNeon/10 text-crimsonNeon">Kế thừa Guest</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li>• <strong>UC08:</strong> Quản lý hồ sơ cá nhân VIP & Lưu cấu hình xe yêu thích</li>
+              <li>• <strong>UC09:</strong> Đăng ký Lái thử VIP (<em>&laquo;include&raquo;</em> UC10: Chọn Showroom / Nhà / Track)</li>
+              <li>• <strong>UC11:</strong> Đặt cọc giữ xe số khung VIN độc bản (Khóa kho tạm 15 phút)</li>
+              <li>• <strong>UC12:</strong> Áp dụng Voucher đặc quyền hội viên (<em>&laquo;extend&raquo;</em> UC11)</li>
+              <li>• <strong>UC13:</strong> Thanh toán cọc trực tuyến Napas VietQR / Visa</li>
+              <li>• <strong>UC14 & UC15:</strong> Nhận biên nhận điện tử PDF & Tra cứu tiến độ đơn hàng</li>
+            </ul>
+          </div>
+
+          <!-- Actor 3: Sales Rep -->
+          <div class="glass-card rounded-xl p-4 border-t-4 border-t-goldNeon">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-goldNeon"></i>
+                <span>CHUYÊN VIÊN SALES (SALES REP)</span>
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-goldNeon/10 text-goldNeon">Business</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li>• <strong>UC16:</strong> Tiếp nhận & Phân bổ thông tin tư vấn từ bảng CRM leads</li>
+              <li>• <strong>UC17:</strong> Phê duyệt lịch hẹn lái thử VIP và kiểm tra giấy phép lái xe</li>
+              <li>• <strong>UC18:</strong> Phân bổ xe lái thử khả dụng và Chuyên viên kỹ thuật đi cùng</li>
+              <li>• <strong>UC19:</strong> Cập nhật tiến độ chuẩn bị xe, rửa xe khử khuẩn y khoa</li>
+              <li>• <strong>UC15:</strong> Tra cứu & Đối soát trạng thái giao dịch cọc theo số VIN</li>
+            </ul>
+          </div>
+
+          <!-- Actor 4: Super Admin & SOC -->
+          <div class="glass-card rounded-xl p-4 border-t-4 border-t-purpleNeon">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-user-shield text-purpleNeon"></i>
+                <span>QUẢN TRỊ VIÊN & AN NINH (SUPER ADMIN / SOC)</span>
+              </h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purpleNeon/10 text-purpleNeon">System Root</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              <li>• <strong>UC20:</strong> Quản lý danh mục dòng xe mẫu (cars) & Thông số Bento</li>
+              <li>• <strong>UC21:</strong> Quản lý kho xe vật lý theo số khung VIN (car_inventory)</li>
+              <li>• <strong>UC22:</strong> Theo dõi báo cáo doanh thu, tỷ lệ chốt cọc & Đơn hàng</li>
+              <li>• <strong>UC23:</strong> Giám sát nhật ký an ninh hệ thống thời gian thực (soc_audit_logs)</li>
+              <li>• <strong>UC24:</strong> Truy vết IP khả nghi, khóa tài khoản vi phạm (<em>&laquo;extend&raquo;</em> UC23)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Mô hình phân quyền RBAC (Role-Based Access Control) chặt chẽ</span>
+        <span class="text-goldNeon">4 Vai trò riêng biệt</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 6: ĐẶC TẢ CHI TIẾT 2 USE CASE TRỌNG TÂM -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="6" data-notes="Slide này trình bày đặc tả chi tiết 2 Use Case quan trọng nhất theo chuẩn IEEE 830: UC09 Đăng ký Lái thử VIP và UC11 Đặt cọc giữ số khung VIN độc bản. Điểm mấu chốt là Tiền điều kiện, Hậu điều kiện, Luồng chính và Luồng ngoại lệ xử lý quá hạn 15 phút hoặc trùng lịch hẹn.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">1. USE CASE SPECIFICATIONS</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Đặc Tả Chi Tiết 2 Use Case Trọng Tâm (Chuẩn IEEE 830)</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">06</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
+          <!-- Spec UC09 -->
+          <div class="glass-card rounded-xl p-5 border border-cyanNeon/40 space-y-3">
+            <div class="border-b border-white/10 pb-2">
+              <span class="text-xs font-mono text-cyanNeon font-semibold">USE CASE SPECIFICATION 01</span>
+              <h3 class="text-base font-bold text-white">UC09: ĐĂNG KÝ LÁI THỬ VIP (BOOK VIP TEST DRIVE)</h3>
+            </div>
+            <div class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <div><strong class="text-white">Tác nhân:</strong> Khách hàng VIP (VIP Client).</div>
+              <div><strong class="text-white">Tiền điều kiện:</strong> Đã đăng nhập tài khoản VIP; Mẫu xe còn xe lái thử khả dụng trong kho car_inventory.</div>
+              <div><strong class="text-white">Hậu điều kiện:</strong> Lưu bản ghi vào bảng test_drive_bookings (PENDING), sinh mã booking_code gửi qua SMS/Email.</div>
+              <div class="bg-cardInner/70 p-2.5 rounded-lg border border-white/5 space-y-1">
+                <span class="text-cyanNeon font-semibold">Luồng sự kiện chính (Main Flow):</span>
+                <ol class="list-decimal list-inside space-y-0.5 text-slate-400">
+                  <li>Khách nhấn "Lái thử VIP" trên trang chi tiết xe.</li>
+                  <li>Chọn hình thức: Tại Showroom, Giao tận nhà, hoặc Đường đua riêng Track Day.</li>
+                  <li>Chọn ngày, giờ và nhập số GPLX (bắt buộc B2 trở lên).</li>
+                  <li>Hệ thống kiểm tra khung giờ trống và tự động sinh mã TD-YYYYMMDD-XXXX.</li>
+                  <li>Bắn thông báo cho Sales chi nhánh để gọi điện xác nhận trong 15 phút.</li>
+                </ol>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                <strong class="text-crimsonNeon">Ngoại lệ:</strong> Trùng lịch hẹn -> Hệ thống gợi ý khung giờ kế tiếp (+30p). Chưa có GPLX -> Yêu cầu cập nhật hồ sơ trước khi gửi đơn.
+              </div>
+            </div>
+          </div>
+
+          <!-- Spec UC11 -->
+          <div class="glass-card rounded-xl p-5 border border-emeraldNeon/40 space-y-3">
+            <div class="border-b border-white/10 pb-2">
+              <span class="text-xs font-mono text-emeraldNeon font-semibold">USE CASE SPECIFICATION 02</span>
+              <h3 class="text-base font-bold text-white">UC11: ĐẶT CỌC GIỮ SỐ KHUNG VIN (RESERVATION)</h3>
+            </div>
+            <div class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <div><strong class="text-white">Tác nhân:</strong> Khách hàng VIP, Cổng thanh toán (Napas / Visa).</div>
+              <div><strong class="text-white">Tiền điều kiện:</strong> Chiếc xe vật lý trong bảng car_inventory đang ở trạng thái IN_STOCK.</div>
+              <div><strong class="text-white">Hậu điều kiện:</strong> Trạng thái xe thành RESERVED; Giao dịch lưu vào bảng bookings (SUCCESS); Xuất biên lai PDF.</div>
+              <div class="bg-cardInner/70 p-2.5 rounded-lg border border-white/5 space-y-1">
+                <span class="text-emeraldNeon font-semibold">Luồng sự kiện chính (Main Flow):</span>
+                <ol class="list-decimal list-inside space-y-0.5 text-slate-400">
+                  <li>Khách chọn màu xe và nhấn "Đặt Cọc Ngay".</li>
+                  <li>Hệ thống hiển thị danh sách xe vật lý theo số VIN tại các chi nhánh.</li>
+                  <li>Khách chọn số VIN, chọn mức cọc (10% hoặc 100%).</li>
+                  <li>Khóa tạm thời xe trong kho 15 phút, chuyển sang Cổng Napas VietQR / Visa.</li>
+                  <li>Nhận IPN thành công -> Chính thức RESERVED xe và xuất biên lai PDF có mã xác thực.</li>
+                </ol>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                <strong class="text-crimsonNeon">Ngoại lệ:</strong> Quá hạn 15 phút hoặc khách hủy giao dịch -> Tự động Rollback trạng thái xe về IN_STOCK cho khách hàng khác.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Đặc tả logic chặt chẽ: Ngăn ngừa hoàn toàn nguy cơ tranh chấp và bán trùng xe</span>
+        <span class="text-emeraldNeon">Transaction Integrity Guaranteed</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 7: SƠ ĐỒ THỰC THỂ LIÊN KẾT (ERD - 3NF) -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="7" data-notes="Đây là Sơ đồ Thực thể liên kết ERD đạt chuẩn hóa 3NF. Thiết kế mấu chốt ở đây là việc tách riêng bảng cars và car_inventory. Bảng cars chỉ lưu thông số kỹ thuật chung của dòng xe như động cơ, mã lực, hộp số. Bảng car_inventory lưu từng chiếc xe vật lý trong kho với số khung VIN duy nhất, số km lăn bánh và vị trí chi nhánh. Điều này giúp loại bỏ 100% dư thừa dữ liệu.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">2. ERD (ENTITY-RELATIONSHIP DIAGRAM)</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Sơ Đồ Thực Thể CSDL Chuẩn Hóa 3NF (MySQL)</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">07</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+          <!-- Left: ERD Diagram preview -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-4 border border-white/10 flex flex-col items-center justify-center bg-cardInner/70 relative">
+            <img src="SƠ ĐỒ THỰC THỂ LIÊN KẾT (ERD - ENTITY RELATIONSHIP DIAGRAM).png" alt="ERD Diagram" class="max-h-[380px] w-auto object-contain rounded-lg border border-white/10 shadow-2xl" onerror="this.onerror=null; this.src='SƠ ĐỒ THỰC THỂ LIÊN KẾT (ERD - ENTITY RELATIONSHIP DIAGRAM).png';">
+            <div class="w-full flex justify-between items-center mt-3 pt-2 border-t border-white/10 text-xs text-slate-400 font-mono">
+              <span>Mô hình dữ liệu quan hệ 10 thực thể (Relational Schema)</span>
+              <a href="diagrams.html#erd" target="_blank" class="text-cyanNeon hover:underline flex items-center gap-1">
+                <span>Xem sơ đồ Mermaid tương tác</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 3NF Key architectural decisions -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 border border-cyanNeon/40 space-y-4">
+            <div class="flex items-center gap-2 text-cyanNeon font-bold text-sm">
+              <i class="fa-solid fa-database"></i>
+              <span>ĐIỂM NỔI BẬT THIẾT KẾ CSDL 3NF</span>
+            </div>
+
+            <div class="space-y-3 text-xs leading-relaxed">
+              <div class="bg-cardInner/80 p-3 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">1. Tách biệt Dòng xe & Xe vật lý:</span>
+                <p class="text-slate-400 mt-1">Bảng <code class="text-cyanNeon font-mono">cars</code> định nghĩa thông số dòng mẫu (911 GT3 RS, AMG G 63). Bảng <code class="text-emeraldNeon font-mono">car_inventory</code> quản lý từng chiếc xe độc bản với số khung <code class="text-amber-400 font-mono">vin_number</code> duy nhất và chi nhánh lưu kho.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-3 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">2. Loại bỏ dư thừa dữ liệu (3NF):</span>
+                <p class="text-slate-400 mt-1">Một dòng xe có 50 chiếc trong kho với các màu sơn và chi nhánh khác nhau cũng không bao giờ bị lặp lại các thông số kỹ thuật nặng như công suất, mô-men xoắn, tỷ số nén.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-3 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">3. Kiểm soát giao dịch cọc minh bạch:</span>
+                <p class="text-slate-400 mt-1">Bảng <code class="text-purpleNeon font-mono">bookings</code> liên kết với cả <code class="text-white font-mono">users</code> và <code class="text-white font-mono">cars</code>, lưu vết chính xác số VIN được giữ chỗ, mức cọc 10%, mã voucher và URL biên lai PDF điện tử.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-3 rounded-lg border border-white/5">
+                <span class="text-white font-semibold">4. Ràng buộc toàn vẹn quan hệ (FK Constraints):</span>
+                <p class="text-slate-400 mt-1"><code class="text-rose-400 font-mono">ON DELETE RESTRICT</code> trên car_inventory bảo vệ lịch sử hóa đơn bán xe; <code class="text-slate-300 font-mono">ON DELETE CASCADE</code> trên car_colors, car_gallery khi xóa mẫu xe.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Chuẩn hóa 3NF: 1NF (Nguyên tố hóa) -> 2NF (Phụ thuộc toàn phần) -> 3NF (Không bắc cầu)</span>
+        <span class="text-emeraldNeon">10 Thực Thể Chuẩn Mực</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 8: TỪ ĐIỂN DỮ LIỆU & RÀNG BUỘC TOÀN VẸN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="8" data-notes="Slide này là Từ điển dữ liệu tóm tắt các bảng trọng tâm của hệ thống. Nhóm đã định nghĩa rõ Khóa chính PK, Khóa ngoại FK và các ràng buộc nghiệp vụ quan trọng như chỉ chấp nhận 2 thương hiệu Porsche hoặc BMW, mã đơn cọc booking_code là UNIQUE, và nhật ký an ninh soc_audit_logs ghi vết IP address.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">2. DATA DICTIONARY</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Từ Điển Dữ Liệu & Ràng Buộc Nghiệp Vụ CSDL</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">08</span>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border border-white/10 mt-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-cardInner border-b border-white/10 font-mono text-cyanNeon">
+                  <th class="py-3 px-4 font-bold">Tên Bảng</th>
+                  <th class="py-3 px-4 font-bold">Khóa Chính (PK)</th>
+                  <th class="py-3 px-4 font-bold">Khóa Ngoại (FK)</th>
+                  <th class="py-3 px-4 font-bold">Ràng Buộc Nghiệp Vụ Quan Trọng (Business Rules)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/5 text-slate-300">
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-white">cars</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-slate-500">None</td>
+                  <td class="py-2.5 px-4">Định nghĩa dòng xe mẫu. Cột <code class="text-goldNeon font-mono">brand</code> chỉ nhận <code class="text-white font-mono">'Porsche'</code> hoặc <code class="text-white font-mono">'BMW'</code>. <code class="text-cyanNeon font-mono">slug</code> là UNIQUE.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-emeraldNeon">car_inventory</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-white">car_id -> cars(id)</td>
+                  <td class="py-2.5 px-4">Quản lý xe vật lý độc bản. <code class="text-amber-400 font-mono">vin_number</code> là UNIQUE (17 ký tự chuẩn ISO). Trạng thái: <code class="text-cyanNeon font-mono">IN_STOCK, RESERVED, DELIVERED</code>.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-white">car_colors</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-white">car_id -> cars(id)</td>
+                  <td class="py-2.5 px-4">Danh mục màu sơn ngoại thất, mã HEX, tên màu chính hãng và URL ảnh xe tương ứng phục vụ đổi màu 3D.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-white">bookings</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-white">car_id, user_id</td>
+                  <td class="py-2.5 px-4">Quản lý giao dịch cọc 10% hoặc trả thẳng. <code class="text-amber-400 font-mono">booking_code</code> là UNIQUE (BK-YYYYMMDD-XXXX). Lưu URL biên nhận PDF.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-white">test_drive_bookings</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-white">car_id -> cars(id)</td>
+                  <td class="py-2.5 px-4">Lịch hẹn lái thử VIP. Bắt buộc có GPLX <code class="text-goldNeon font-mono">driver_license_no</code>. Phân loại địa điểm: Showroom, Nhà riêng, hoặc Track Day.</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="py-2.5 px-4 font-mono font-bold text-purpleNeon">soc_audit_logs</td>
+                  <td class="py-2.5 px-4 font-mono text-cyanNeon">id (BIGINT, AI)</td>
+                  <td class="py-2.5 px-4 font-mono text-slate-500">None</td>
+                  <td class="py-2.5 px-4">Ghi nhật ký an ninh hệ thống: Lưu mọi hành động cọc xe, sửa giá, đổi trạng thái kho kèm địa chỉ IP và User-Agent để truy vết.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Engine: InnoDB • Character Set: utf8mb4 • Collation: utf8mb4_unicode_ci</span>
+        <span class="text-cyanNeon">Ràng Buộc Chặt Chẽ 100%</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 9: ACTIVITY DIAGRAM - ĐẶT CỌC XE TRỰC TUYẾN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="9" data-notes="Slide này là Sơ đồ hoạt động (Activity Diagram) của luồng Đặt cọc xe trực tuyến với mô hình 4 làn bơi (Swimlanes): Khách hàng, Hệ thống Web CAR:IF, Cổng thanh toán Napas/Visa, và Bộ phận Sales CRM. Điểm đặc sắc là cơ chế khóa xe 15 phút và tự động rollback nếu thanh toán thất bại.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">3. ACTIVITY DIAGRAM</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Sơ Đồ Hoạt Động: Luồng Đặt Cọc Xe Trực Tuyến & Khóa Kho 15p</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">09</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-4">
+          <!-- Left: Diagram preview -->
+          <div class="lg:col-span-6 glass-card rounded-2xl p-4 border border-white/10 flex flex-col items-center justify-center bg-cardInner/70 relative">
+            <img src="SƠ ĐỒ HOẠT ĐỘNG (ACTIVITY DIAGRAM) - LUỒNG ĐẶT CỌC XE TRỰC TUYẾN.png" alt="Activity Diagram" class="max-h-[380px] w-auto object-contain rounded-lg border border-white/10 shadow-2xl" onerror="this.onerror=null; this.src='SƠ ĐỒ HOẠT ĐỘNG (ACTIVITY DIAGRAM) - LUỒNG ĐẶT CỌC XE TRỰC TUYẾN.png';">
+            <div class="w-full flex justify-between items-center mt-3 pt-2 border-t border-white/10 text-xs text-slate-400 font-mono">
+              <span>Sơ đồ tiến trình hoạt động chuẩn UML Swimlanes</span>
+              <a href="diagrams.html#activity" target="_blank" class="text-cyanNeon hover:underline flex items-center gap-1">
+                <span>Xem sơ đồ Mermaid tương tác</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 4 Swimlanes detailed breakdown -->
+          <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-cyanNeon/40 space-y-3">
+            <div class="flex items-center gap-2 text-cyanNeon font-bold text-sm">
+              <i class="fa-solid fa-water"></i>
+              <span>QUY TRÌNH 4 LÀN BƠI (SWIMLANES PARTITIONS)</span>
+            </div>
+
+            <div class="space-y-2 text-xs leading-relaxed">
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border-l-2 border-l-cyanNeon">
+                <span class="text-white font-semibold">Làn 1: Khách Hàng (Customer)</span>
+                <p class="text-slate-400 mt-0.5">Chọn mẫu xe & cấu hình màu sơn -> Nhấn Đặt cọc -> Đăng nhập 2FA -> Chọn số khung VIN độc bản -> Chọn mức cọc (10%) -> Xác nhận hợp đồng mua bán điện tử.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border-l-2 border-l-sky-400">
+                <span class="text-white font-semibold">Làn 2: Hệ Thống Web CAR:IF</span>
+                <p class="text-slate-400 mt-0.5">Kiểm tra phiên đăng nhập JWT -> Truy vấn xe khả dụng -> Sinh mã đơn hàng -> Khóa tạm thời xe trong kho 15 phút -> Chuyển tiếp Cổng thanh toán -> Nhận Webhook IPN -> Cập nhật RESERVED -> Xuất hóa đơn PDF điện tử.</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border-l-2 border-l-emeraldNeon">
+                <span class="text-white font-semibold">Làn 3: Cổng Thanh Toán (Payment Gateway)</span>
+                <p class="text-slate-400 mt-0.5">Sinh mã Napas VietQR động hoặc xác thực 3D-Secure thẻ Visa -> Trừ tiền tài khoản -> Bắn Webhook thành công (hoặc thông báo lỗi / quá hạn 15p).</p>
+              </div>
+
+              <div class="bg-cardInner/80 p-2.5 rounded-lg border-l-2 border-l-goldNeon">
+                <span class="text-white font-semibold">Làn 4: Phòng Kinh Doanh & CRM</span>
+                <p class="text-slate-400 mt-0.5">Đẩy thông tin Lead đơn cọc vào CRM -> Gửi SMS/Email xác nhận kèm hợp đồng PDF cho khách -> Phân bổ xe cho Giám đốc showroom chuẩn bị bàn giao.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Xử lý rẽ nhánh Decision Node: Rollback hoàn tiền hoặc hủy đơn tự động nếu thanh toán lỗi</span>
+        <span class="text-cyanNeon">15-Minute Lock Flow</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 10: ACTIVITY DIAGRAM - ĐIỀU PHỐI LÁI THỬ VIP -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="10" data-notes="Slide này là Sơ đồ hoạt động luồng Đăng ký & Điều phối Lái thử VIP. Quy trình gồm 4 bước từ lúc khách gửi đơn hẹn, hệ thống kiểm tra khung giờ trống, sales gọi điện xác nhận và điều phối chuyên viên kỹ thuật lái kèm, cho đến khi hoàn thành lái thử và ký biên bản bàn giao.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">3. ACTIVITY DIAGRAM</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Sơ Đồ Hoạt Động: Luồng Đăng Ký & Điều Phối Lái Thử VIP</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">10</span>
+        </div>
+
+        <div class="space-y-3 mt-5">
+          <!-- Step 1 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-cyanNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cyanNeon/10 text-cyanNeon uppercase font-semibold">Bước 1 • Khách Hàng</span>
+              <h4 class="text-white font-bold text-sm mt-1">ĐĂNG KÝ LÁI THỬ VIP</h4>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• Chọn dòng xe muốn trải nghiệm (Porsche 911 GT3 RS / BMW M4 Competition).</div>
+              <div>• Chọn hình thức: Tại Showroom Flagship, Giao xe tận nhà hoặc Đường đua riêng Track Day.</div>
+              <div>• Chọn ngày, giờ và bắt buộc nhập số Giấy phép lái xe (GPLX B2 trở lên).</div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-sky-400 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-sky-400/10 text-sky-400 uppercase font-semibold">Bước 2 • Hệ Thống Web</span>
+              <h4 class="text-white font-bold text-sm mt-1">KIỂM TRA TỰ ĐỘNG</h4>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• Kiểm tra tính hợp lệ của dữ liệu và đối chiếu khung giờ trống với lịch xe lái thử.</div>
+              <div>• Nếu trùng lịch: Hệ thống tự động gợi ý các khung giờ khả dụng kế tiếp (+30 phút).</div>
+              <div>• Nếu hợp lệ: Lưu đơn hẹn trạng thái PENDING, sinh mã TD-YYYYMMDD-XXXX.</div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-goldNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-goldNeon/10 text-goldNeon uppercase font-semibold">Bước 3 • Phòng Sales</span>
+              <h4 class="text-white font-bold text-sm mt-1">ĐIỀU PHỐI SALES & KỸ THUẬT</h4>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• Tự động bắn thông báo Lead cho Chuyên viên tư vấn chi nhánh gần nhất.</div>
+              <div>• Sales gọi điện xác nhận trong 15 phút: Nếu khách đổi ý -> Cập nhật CANCELLED.</div>
+              <div>• Nếu đồng ý: Điều phối xe lái thử khả dụng và Chuyên viên kỹ thuật đi cùng (CONFIRMED).</div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="glass-card rounded-xl p-4 border-l-4 border-l-emeraldNeon flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="md:w-1/3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-emeraldNeon/10 text-emeraldNeon uppercase font-semibold">Bước 4 • Bàn Giao</span>
+              <h4 class="text-white font-bold text-sm mt-1">BÀN GIAO & CHĂM SÓC SAU LÁI</h4>
+            </div>
+            <div class="md:w-2/3 text-xs text-slate-300 space-y-1">
+              <div>• Tiến hành buổi lái thử thực tế tại địa điểm đăng ký (Showroom / Tư dinh / Track Day).</div>
+              <div>• Khách ký biên bản bàn giao, cập nhật trạng thái COMPLETED vào hệ thống.</div>
+              <div>• Tự động chuyển hồ sơ sang luồng Chăm sóc đàm phán hợp đồng mua bán xe chính thức.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Tối ưu hóa thời gian phản hồi: Dưới 15 phút từ lúc khách gửi form đăng ký</span>
+        <span class="text-goldNeon">SLA 15 Phút Phản Hồi</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 11: KIẾN TRÚC GIAO DIỆN & LUỒNG MÀN HÌNH -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="11" data-notes="Đây là Kiến trúc giao diện và sơ đồ luồng màn hình (Navigation Flow) của CAR:IF. Người dùng đi từ Trang chủ Showroom, qua Danh mục thương hiệu (Porsche và BMW), Bộ sưu tập Đội xe đa tiêu chí, đến Trang Chi tiết siêu xe với video 4K full page và menu kép bám dính, cuối cùng là Cổng thành viên VIP.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">4. UI ARCHITECTURE</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Kiến Trúc Giao Diện & Sơ Đồ Luồng Màn Hình (Navigation Flow)</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">11</span>
+        </div>
+
+        <div class="space-y-3 mt-5">
+          <!-- Screen 1 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-cyanNeon flex items-center justify-between">
+            <div class="w-1/3">
+              <span class="text-xs font-mono text-cyanNeon font-semibold">Màn hình 01</span>
+              <h4 class="text-white font-bold text-sm">TRANG CHỦ SHOWROOM (index.html)</h4>
+            </div>
+            <div class="w-2/3 text-xs text-slate-300">
+              Hero Banner Typewriter hiệu ứng gõ phím, Bộ đôi Mega Menu chia đôi màn hình, Băng chuyền 3 xe phong cách thủy mặc, và Sân khấu Showroom 3D Turntable xoay chuyển góc nhìn.
+            </div>
+          </div>
+
+          <!-- Screen 2 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-sky-400 flex items-center justify-between">
+            <div class="w-1/3">
+              <span class="text-xs font-mono text-sky-400 font-semibold">Màn hình 02</span>
+              <h4 class="text-white font-bold text-sm">DANH MỤC THƯƠNG HIỆU (brands.html)</h4>
+            </div>
+            <div class="w-2/3 text-xs text-slate-300">
+              Cổng vào di sản 2 hãng: Trang riêng Porsche 75 năm di sản thể thao (brand_porsche.html) & Trang riêng BMW "The Best or Nothing" (brand_bmw.html).
+            </div>
+          </div>
+
+          <!-- Screen 3 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-emeraldNeon flex items-center justify-between">
+            <div class="w-1/3">
+              <span class="text-xs font-mono text-emeraldNeon font-semibold">Màn hình 03</span>
+              <h4 class="text-white font-bold text-sm">BỘ SƯU TẬP ĐỘI XE (fleet.html)</h4>
+            </div>
+            <div class="w-2/3 text-xs text-slate-300">
+              Bộ lọc đa chiều thời gian thực: Lọc tức thì theo thương hiệu (Porsche, BMW), phân khúc thân xe (Coupe, Sedan, SUV), thanh tìm kiếm tức thì và thẻ xe bọc kính mờ.
+            </div>
+          </div>
+
+          <!-- Screen 4 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-crimsonNeon flex items-center justify-between">
+            <div class="w-1/3">
+              <span class="text-xs font-mono text-crimsonNeon font-semibold">Màn hình 04</span>
+              <h4 class="text-white font-bold text-sm">CHI TIẾT SIÊU XE (detail.html)</h4>
+            </div>
+            <div class="w-2/3 text-xs text-slate-300">
+              Page 1: Video Hero 4K Full-Page âm thanh động cơ; Unified Dual Sticky Header bám dính Neon ScrollSpy; Page 2: Hotspots Radar khí động học & Bento Specs 5 thông số.
+            </div>
+          </div>
+
+          <!-- Screen 5 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-purpleNeon flex items-center justify-between">
+            <div class="w-1/3">
+              <span class="text-xs font-mono text-purpleNeon font-semibold">Màn hình 05</span>
+              <h4 class="text-white font-bold text-sm">CỔNG THÀNH VIÊN VIP (login.html)</h4>
+            </div>
+            <div class="w-2/3 text-xs text-slate-300">
+              Form đăng nhập / đăng ký tài khoản phong cách kính mờ Cyber-Luxury, bảo mật xác thực danh tính 2 lớp qua mã OTP (2FA) và quản lý đơn cọc số VIN cá nhân.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Kiến trúc điều hướng khép kín: Dẫn dắt người dùng từ Khám phá -> Trải nghiệm -> Đặt cọc</span>
+        <span class="text-cyanNeon">5 Màn Hình Trọng Tâm</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 12: ĐIỂM NHẤN CÔNG NGHỆ GIAO DIỆN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="12" data-notes="Slide này là 4 điểm nhấn công nghệ giao diện độc quyền mà nhóm đã dày công nghiên cứu và hiện thực hóa thành công. Đặc biệt là Menu kép bám dính Unified Sticky Header không bị đứt đoạn, Video Hero 4K toàn màn hình có nút âm thanh động cơ, và cảm biến Neon ScrollSpy tự phát sáng theo thương hiệu xe.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">4. UI DESIGN HIGHLIGHTS</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">4 Điểm Nhấn Công Nghệ Giao Diện Đẳng Cấp Thượng Lưu</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">12</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <!-- Highlight 1 -->
+          <div class="glass-card rounded-xl p-4 border border-cyanNeon/40 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-cyanNeon/10 text-cyanNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-film"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">1. VIDEO HERO 4K TOÀN MÀN HÌNH</h3>
+                <p class="text-[11px] text-cyanNeon font-mono">Page 1 Cinematic Opening</p>
+              </div>
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1 pt-1">
+              <li>• Trang chi tiết xe mở đầu bằng video đường đua 4K tráng lệ chiều cao <code class="text-cyanNeon font-mono">h-[calc(100vh-118px)]</code>.</li>
+              <li>• Nút bật/tắt âm thanh động cơ Boxer 6 xi-lanh / V8 Biturbo gầm thét sống động.</li>
+              <li>• Nút Pause/Play và mũi tên cuộn trang lướt êm ái sang Page 2.</li>
+            </ul>
+          </div>
+
+          <!-- Highlight 2 -->
+          <div class="glass-card rounded-xl p-4 border border-crimsonNeon/40 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-crimsonNeon/10 text-crimsonNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-arrows-split-up-and-left"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">2. UNIFIED DUAL STICKY HEADER</h3>
+                <p class="text-[11px] text-crimsonNeon font-mono">Menu Kép Bám Dính Liền Mạch</p>
+              </div>
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1 pt-1">
+              <li>• Menu cấp 1 (Header chính) và Menu cấp 2 (Menu riêng cho xe) gắn liền thành một khối thống nhất.</li>
+              <li>• Khi cuộn trang, thanh menu bám dính trên đỉnh màn hình, hoàn toàn không bị khoảng hở hay che mất nội dung.</li>
+              <li>• Trải nghiệm mượt mà không gián đoạn ở mọi tỷ lệ màn hình desktop & laptop.</li>
+            </ul>
+          </div>
+
+          <!-- Highlight 3 -->
+          <div class="glass-card rounded-xl p-4 border border-goldNeon/40 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-goldNeon/10 text-goldNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">3. CẢM BIẾN NEON SCROLLSPY</h3>
+                <p class="text-[11px] text-goldNeon font-mono">Theo Dõi Cuộn Trang Thời Gian Thực</p>
+              </div>
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1 pt-1">
+              <li>• 5 Tab điều hướng: VIDEO, KHÁM PHÁ XE, THIẾT KẾ, TÍNH NĂNG, THÔNG SỐ.</li>
+              <li>• Tự động phát sáng viền đèn Neon đỏ Crimson cho Porsche hoặc Neon xanh Cyan cho BMW khi cuộn qua từng phần.</li>
+              <li>• Gạch chân phát sáng và hiệu ứng vầng sáng Halo độc quyền.</li>
+            </ul>
+          </div>
+
+          <!-- Highlight 4 -->
+          <div class="glass-card rounded-xl p-4 border border-emeraldNeon/40 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-emeraldNeon/10 text-emeraldNeon flex items-center justify-center font-bold">
+                <i class="fa-solid fa-cube"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-sm">4. SÂN KHẤU 3D TURNTABLE & HOTSPOTS</h3>
+                <p class="text-[11px] text-emeraldNeon font-mono">Tương Tác Khí Động Học & Màu Sơn</p>
+              </div>
+            </div>
+            <ul class="text-xs text-slate-300 space-y-1 pt-1">
+              <li>• Bục gương phản chiếu ánh sáng (Studio Oval Floor) và bóng tiếp đất gầm xe nhiều tầng.</li>
+              <li>• Đổi màu sơn ngoại thất thời gian thực theo đúng bảng màu xuất xưởng của hãng.</li>
+              <li>• Điểm chạm tương tác khí động học (Active DRS Wing, Weissach Package, Phanh gốm PCCB).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Giao diện kiểm thử đạt 60 FPS trên màn hình Retina / 4K</span>
+        <span class="text-emeraldNeon">UX/UI Chuẩn Luxury</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 13: BỘ CÂU HỎI PHẢN BIỆN CỦA GIẢNG VIÊN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between" data-slide="13" data-notes="Slide này tổng hợp sẵn 3 câu hỏi 'bẫy' kinh điển mà các thầy cô trong Hội đồng phản biện thường đặt ra về CSDL 3NF, xử lý xung đột đồng thời (Concurrency Control), và luồng ngoại lệ trong UML. Nhóm đã chuẩn bị sẵn phương án trả lời chuẩn mực về mặt học thuật và kỹ thuật.">
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-cyanNeon font-mono text-xs uppercase font-semibold">DEFENSE Q&A</p>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white">Bộ Câu Hỏi Phản Biện Thường Gặp Của Hội Đồng & Hướng Trả Lời</h2>
+          </div>
+          <span class="text-slate-500 font-mono text-xl font-bold">13</span>
+        </div>
+
+        <div class="space-y-3 mt-4">
+          <!-- Question 1 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-cyanNeon space-y-1">
+            <h4 class="font-bold text-white text-xs md:text-sm flex items-center gap-2">
+              <span class="text-cyanNeon font-mono font-bold">CÂU HỎI 1:</span>
+              <span>Tại sao phải tách riêng bảng 'cars' và 'car_inventory' mà không gộp chung?</span>
+            </h4>
+            <p class="text-xs text-slate-300 pl-4 border-l border-cyanNeon/30">
+              <strong class="text-cyanNeon">-> TRẢ LỜI:</strong> Bảng <code class="text-white font-mono">cars</code> định nghĩa thông số kỹ thuật mẫu của dòng sản phẩm (dùng chung cho toàn bộ xe dòng 911 GT3 RS). Bảng <code class="text-white font-mono">car_inventory</code> quản lý từng chiếc xe vật lý cụ thể trong kho với số khung VIN độc bản, số km lăn bánh và vị trí chi nhánh. Việc tách này tuân thủ chuẩn 3NF, loại bỏ hoàn toàn dư thừa dữ liệu và cho phép bán chính xác chiếc xe đang có trong kho.
+            </p>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-crimsonNeon space-y-1">
+            <h4 class="font-bold text-white text-xs md:text-sm flex items-center gap-2">
+              <span class="text-crimsonNeon font-mono font-bold">CÂU HỎI 2:</span>
+              <span>Hệ thống xử lý thế nào khi có 2 khách hàng cùng đặt cọc một chiếc xe tại cùng một thời điểm?</span>
+            </h4>
+            <p class="text-xs text-slate-300 pl-4 border-l border-crimsonNeon/30">
+              <strong class="text-crimsonNeon">-> TRẢ LỜI:</strong> Ngay khi khách hàng bước vào cổng thanh toán, hệ thống thực hiện khóa tạm thời (Pessimistic/Optimistic Locking) cho số VIN đó trong 15 phút. Trong thời gian này, khách hàng khác sẽ thấy xe đang được giữ chỗ. Nếu giao dịch thành công, trạng thái chuyển sang RESERVED. Nếu sau 15 phút khách không thanh toán hoặc hủy đơn, hệ thống tự động rollback trạng thái xe về IN_STOCK cho người khác.
+            </p>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="glass-card rounded-xl p-3.5 border-l-4 border-l-goldNeon space-y-1">
+            <h4 class="font-bold text-white text-xs md:text-sm flex items-center gap-2">
+              <span class="text-goldNeon font-mono font-bold">CÂU HỎI 3:</span>
+              <span>Biểu đồ Use Case và Activity Diagram có thể hiện luồng ngoại lệ (thanh toán thất bại) không?</span>
+            </h4>
+            <p class="text-xs text-slate-300 pl-4 border-l border-goldNeon/30">
+              <strong class="text-goldNeon">-> TRẢ LỜI:</strong> Dạ có, biểu đồ Activity Diagram có Decision Node xử lý phản hồi từ Cổng thanh toán. Nếu giao dịch thất bại, hệ thống ghi log lỗi an ninh vào soc_audit_logs, mở khóa số VIN về lại IN_STOCK và đưa ra 2 lựa chọn: đổi phương thức khác hoặc hủy đơn.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono flex justify-between pt-2 border-t border-white/10">
+        <span>Bảo vệ đồ án tự tin: Nắm chắc bản chất kỹ thuật từ Database đến Flow nghiệp vụ</span>
+        <span class="text-goldNeon">Chiến Lược Trả Lời Điểm 10</span>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SLIDE 14: KẾT LUẬN & LỜI CẢM ƠN -->
+    <!-- ========================================== -->
+    <section class="slide w-full max-w-7xl min-h-[580px] my-auto flex flex-col justify-between items-center text-center py-6" data-slide="14" data-notes="Nhóm em xin chân thành cảm ơn Quý Thầy Cô trong Hội đồng đã lắng nghe bài thuyết trình. Nhóm em rất mong nhận được những nhận xét quý báu từ Thầy Cô. Sau đây, nhóm xin phép được mở website để demo trực tiếp các tính năng đã hiện thực hóa trên hệ thống CAR:IF!">
+      <div class="w-full">
+        <p class="text-cyanNeon font-mono text-xs uppercase font-semibold tracking-widest mb-2">TỔNG KẾT ĐỒ ÁN CAR:IF</p>
+        <div class="w-16 h-1 bg-cyanNeon mx-auto rounded-full mb-6 shadow-[0_0_12px_#00E5FF]"></div>
+        
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4">
+          XIN CHÂN THÀNH CẢM ƠN<br>
+          <span class="bg-gradient-to-r from-cyanNeon via-sky-400 to-white bg-clip-text text-transparent">QUÝ THẦY CÔ & HỘI ĐỒNG!</span>
+        </h2>
+        
+        <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed mb-8">
+          Hệ thống đã hoàn thiện 100% hồ sơ thiết kế chuẩn mực: Use Case • ERD 3NF • Activity Diagram • UI Architecture.<br>
+          Sẵn sàng cho phần hỏi đáp và nhận xét từ Quý Thầy Cô.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="../frontend/index.html" target="_blank" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyanNeon to-blue-500 text-black font-extrabold text-sm flex items-center gap-2 hover:scale-105 shadow-[0_0_25px_rgba(0,229,255,0.4)] transition">
+            <i class="fa-solid fa-play"></i>
+            <span>CHUYỂN SANG PHẦN DEMO TRỰC TIẾP</span>
+          </a>
+
+          <a href="SLIDE_PHAN_TICH_THIET_KE_CARIF.pptx" download class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm flex items-center gap-2 border border-white/20 transition">
+            <i class="fa-solid fa-download"></i>
+            <span>TẢI BẢN POWERPOINT (.PPTX)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="w-full flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-500 font-mono">
+        <div>Dự Án: CAR:IF Cyber-Luxury Showroom Platform</div>
+        <div class="text-cyanNeon">Chúc Buổi Báo Cáo Thành Công Rực Rỡ!</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM SPEAKER NOTES DRAWER (Phím N) -->
+  <aside id="notes-drawer" class="no-print hidden fixed bottom-0 left-0 right-0 max-h-56 bg-cardBg/95 border-t border-goldNeon/40 p-4 z-50 backdrop-blur-lg shadow-2xl">
+    <div class="max-w-7xl mx-auto flex flex-col justify-between h-full">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <div class="flex items-center gap-2 text-goldNeon font-bold text-xs uppercase font-mono">
+          <i class="fa-solid fa-microphone"></i>
+          <span>Kịch Bản Thuyết Trình Sinh Viên (Speaker Notes - Slide <span id="notes-slide-num">01</span>)</span>
+        </div>
+        <button onclick="toggleNotes()" class="text-slate-400 hover:text-white text-xs">
+          <i class="fa-solid fa-xmark"></i> Đóng
+        </button>
+      </div>
+      <p id="speaker-notes-content" class="text-slate-200 text-sm py-2 leading-relaxed font-sans">
+        ...
+      </p>
+      <div class="text-[11px] text-slate-500 font-mono">
+        Mẹo: Nhấn phím <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">N</kbd> để ẩn/hiện kịch bản • Phím <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">&larr;</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">&rarr;</kbd> để chuyển slide
+      </div>
+    </div>
+  </aside>
+
+  <!-- OVERVIEW GRID MODAL (Phím G) -->
+  <div id="grid-modal" class="no-print hidden fixed inset-0 bg-black/90 z-50 p-6 overflow-y-auto backdrop-blur-md">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-cyanNeon/20 text-cyanNeon flex items-center justify-center font-bold">
+            <i class="fa-solid fa-table-cells-large"></i>
+          </div>
+          <h2 class="text-white font-bold text-lg">Danh Sách 14 Slide Báo Cáo Phân Tích Thiết Kế</h2>
+        </div>
+        <button onclick="toggleGridModal()" class="w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" id="grid-items-container">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT CONTROLLER -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 14;
+    const slides = document.querySelectorAll('.slide');
+
+    const slideTitles = [
+      "Trang Bìa Đồ Án CAR:IF",
+      "Bối Cảnh Thị Trường & Mục Tiêu",
+      "Kiến Trúc Đa Tầng Của Hệ Thống",
+      "Sơ Đồ Use Case Tổng Thể",
+      "Phân Rã Use Case Theo 4 Tác Nhân",
+      "Đặc Tả Chi Tiết 2 Use Case (IEEE)",
+      "Sơ Đồ Thực Thể CSDL (ERD 3NF)",
+      "Từ Điển Dữ Liệu & Ràng Buộc",
+      "Activity: Đặt Cọc Giữ Xe Kho 15p",
+      "Activity: Điều Phối Lái Thử VIP",
+      "Kiến Trúc UI & Sơ Đồ Luồng Màn Hình",
+      "4 Điểm Nhấn Công Nghệ UI Độc Quyền",
+      "Defense Q&A: Bộ Câu Hỏi Hội Đồng",
+      "Tổng Kết Đồ Án & Lời Cảm Ơn"
+    ];
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx + 1 === currentSlide) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      document.getElementById('current-slide-num').textContent = currentSlide.toString().padStart(2, '0');
+      document.getElementById('total-slide-num').textContent = totalSlides.toString().padStart(2, '0');
+      
+      const progressPercent = (currentSlide / totalSlides) * 100;
+      document.getElementById('slide-progress').style.width = progressPercent + '%';
+
+      // Update speaker notes
+      const activeSlideEl = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (activeSlideEl) {
+        const notes = activeSlideEl.getAttribute('data-notes') || 'Không có ghi chú.';
+        document.getElementById('speaker-notes-content').textContent = notes;
+        document.getElementById('notes-slide-num').textContent = currentSlide.toString().padStart(2, '0');
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlide();
+        const gridModal = document.getElementById('grid-modal');
+        if (!gridModal.classList.contains('hidden')) {
+          toggleGridModal();
+        }
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.error(err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    function toggleNotes() {
+      const drawer = document.getElementById('notes-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function toggleGridModal() {
+      const modal = document.getElementById('grid-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    // Populate Overview Grid
+    const gridContainer = document.getElementById('grid-items-container');
+    slideTitles.forEach((t, i) => {
+      const num = (i + 1).toString().padStart(2, '0');
+      const item = document.createElement('div');
+      item.className = "glass-card rounded-xl p-3 border border-white/10 hover:border-cyanNeon cursor-pointer transition flex flex-col justify-between h-28";
+      item.onclick = () => goToSlide(i + 1);
+      item.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-mono text-cyanNeon">
+          <span>SLIDE ${num}</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </div>
+        <p class="text-white text-xs font-semibold line-clamp-2">${t}</p>
+        <span class="text-[10px] text-slate-500 font-mono">Nhấn để xem</span>
+      `;
+      gridContainer.appendChild(item);
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Don't trigger if user is in an input
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleNotes();
+      } else if (e.key === 'g' || e.key === 'G') {
+        toggleGridModal();
+      } else if (e.key === 'Escape') {
+        const modal = document.getElementById('grid-modal');
+        if (!modal.classList.contains('hidden')) {
+          toggleGridModal();
+        }
+      }
+    });
+
+    // Touch Swipe Support for Mobile/Tablet
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+    document.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 50) {
+        nextSlide(); // swipe left -> next
+      } else if (touchEndX - touchStartX > 50) {
+        prevSlide(); // swipe right -> prev
+      }
+    });
+
+    // Initial load
+    updateSlide();
+  </script>
+</body>
+</html>

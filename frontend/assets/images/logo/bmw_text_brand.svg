@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="100%" height="100%">
+  <!-- BMW Bold Wordmark with M-Sport Accent -->
+  <text x="5" y="47" font-family="'Helvetica Neue', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="52" fill="#0A0A0C" letter-spacing="4">BMW</text>
+  <!-- M-Performance signature tricolor bar on right -->
+  <g transform="translate(160, 20) skewX(-20)">
+    <rect x="0" y="0" width="12" height="28" fill="#0066B1" rx="1"/>
+    <rect x="14" y="0" width="12" height="28" fill="#001E50" rx="1"/>
+    <rect x="28" y="0" width="12" height="28" fill="#EE0000" rx="1"/>
+  </g>
+</svg>
+

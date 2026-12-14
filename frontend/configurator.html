@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Car Configurator | Studio Kiến Trúc Tối Giản - CAR:IF Showroom</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              blue: '#2563EB',
+              dark: '#111827',
+              concrete: '#D8DCE0',
+              ivory: '#E6E9EC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Model-Viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+  <style>
+    /* Architectural Cyclorama Studio Background */
+    .architectural-cyclorama {
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 40%, transparent 75%),
+        radial-gradient(ellipse at 50% 90%, #CBD1D6 0%, #D8DCE0 45%, #E2E6E9 75%, #E6E9EC 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .studio-cyclorama-floor {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 50%, transparent 80%),
+        linear-gradient(180deg, #E6E9EC 0%, #DFE3E7 35%, #D8DCE0 65%, #CBD1D6 100%);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      outline: none;
+    }
+
+    /* Custom Smooth Scrollbar for Drawer */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.03);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes priceFlash {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); color: #D97706; }
+      100% { transform: scale(1); }
+    }
+    .price-bump {
+      animation: priceFlash 0.35s ease-out;
+    }
+  </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden antialiased select-none bg-[#D8DCE0] text-[#111827]">
+
+  <!-- =========================================================================
+       1. NAVBAR TRONG SUỐT (TRANSPARENT HEADER TRỰC TIẾP TRÊN NỀN XÁM STUDIO)
+       ========================================================================= -->
+  <header class="absolute top-0 inset-x-0 z-30 h-16 sm:h-20 px-6 sm:px-10 flex items-center justify-between border-b border-black/8 bg-transparent pointer-events-auto">
+    <!-- Left: Return to Showroom & Logo -->
+    <div class="flex items-center gap-4">
+      <a href="index.html" class="flex items-center gap-2 text-xs font-bold text-[#111827] hover:text-blue-700 transition px-3.5 py-1.5 rounded-full border border-black/10 hover:border-black/25 bg-white/40 hover:bg-white/70 backdrop-blur-md shadow-2xs">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span class="hidden sm:inline">Showroom</span>
+      </a>
+      <div class="h-4 w-px bg-black/10 hidden sm:block"></div>
+      <div class="flex items-center gap-2">
+        <span class="text-base font-black tracking-tighter text-[#111827]">CAR:IF</span>
+        <span class="px-2 py-0.5 rounded-full bg-black/5 text-[#111827] text-[10px] font-extrabold uppercase tracking-widest border border-black/10">3D STUDIO</span>
+      </div>
+    </div>
+
+    <!-- Center: Model Selector Dropdown -->
+    <div class="text-center">
+      <div class="flex items-center justify-center gap-2">
+        <select id="carModelSelect" onchange="switchCarModel(this.value)" class="bg-transparent text-xs sm:text-sm font-extrabold text-[#111827] focus:outline-none cursor-pointer border-b border-black/20 pb-0.5 tracking-tight hover:border-black transition">
+          <optgroup label="Porsche Motorsport">
+            <option value="911_gt3" selected>Porsche 911 GT3 (992) — 2025</option>
+            <option value="911_dakar">Porsche 911 Dakar Rallye — 2024</option>
+            <option value="cayenne_turbo">Porsche Cayenne Turbo Coupe — 2024</option>
+            <option value="macan">Porsche Macan GTS — 2024</option>
+          </optgroup>
+          <optgroup label="BMW M & Luxury">
+            <option value="bmw_xm">BMW XM (2026) M Hybrid</option>
+            <option value="bmw_m4">BMW M4 Competition Coupe (2025)</option>
+            <option value="bmw_3">BMW 3 Series Sedan (330i)</option>
+            <option value="bmw_x7">BMW X7 M60i xDrive</option>
+            <option value="bmw_m5">BMW M5 Competition</option>
+            <option value="bmw_m2">BMW M2 Coupe</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="text-[10px] text-slate-500 font-mono mt-0.5">
+        VIN: <span id="displayVin" class="font-bold text-slate-700">WP0AB2A97RS187002</span>
+      </div>
+    </div>
+
+    <!-- Right: Reset & Nút TÙY CHỈNH (CONFIGURE →) MÀU VÀNG NỔI BẬT -->
+    <div class="flex items-center gap-3">
+      <button onclick="resetConfiguration()" class="hidden sm:flex px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-black hover:bg-white/40 transition items-center gap-1.5 cursor-pointer" title="Khôi phục mặc định">
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span>Reset</span>
+      </button>
+
+      <!-- Nút Tùy chỉnh (Configure →) màu vàng nổi bật -->
+      <button id="btnOpenDrawer" onclick="toggleConfigDrawer(true)"
+        class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 active:scale-95 text-[#111827] text-xs font-black transition-all shadow-lg shadow-amber-400/30 flex items-center gap-2 cursor-pointer group">
+        <span>Tùy Chỉnh (Configure)</span>
+        <span class="group-hover:translate-x-0.5 transition-transform font-mono font-bold">→</span>
+      </button>
+    </div>
+  
+    </header>
+
+  <!-- =========================================================================
+       2. KHÔNG GIAN STUDIO 3D (ARCHITECTURAL CYCLORAMA TRÀN MÀN HÌNH 100%)
+       ========================================================================= -->
+  <main class="w-full h-full relative overflow-hidden architectural-cyclorama flex items-center justify-center">
+
+    <!-- Architectural Cyclorama Background Elements -->
+    <div class="absolute inset-0 pointer-events-none studio-cyclorama-floor"></div>
+
+    <!-- Soft Contact Shadow ngay dưới gầm và 4 bánh xe để xe bám chặt sàn bê tông -->
+    <div class="pointer-events-none absolute bottom-[18%] lg:bottom-[15%] left-1/2 -translate-x-1/2 w-[72%] max-w-[640px] h-[36px] bg-black/40 rounded-[100%] blur-[16px] z-0"></div>
+    <div class="pointer-events-none absolute bottom-[19%] lg:bottom-[16%] left-1/2 -translate-x-1/2 w-[58%] max-w-[520px] h-[22px] bg-black/60 rounded-[100%] blur-[7px] z-0"></div>
+
+    <!-- 3D MODEL VIEWER (Spans 100% Fullscreen Viewport) -->
+    <model-viewer disable-pan
+      id="carModelViewer"
+      src="./assets/models/porsche/2023_porsche_911_gt3_rs_992.glb"
+      alt="Mô hình 3D Siêu Xe"
+      camera-controls
+      auto-rotate
+      auto-rotate-delay="3000"
+      rotation-per-second="15deg"
+      shadow-intensity="2.4"
+      shadow-softness="0.35"
+      exposure="1.1"
+      bounds="tight"
+      scale="100 100 100"
+      camera-orbit="40deg 68deg auto"
+      camera-target="auto auto auto"
+      min-camera-orbit="auto 15deg 0.1m"
+      max-camera-orbit="auto 85deg 8.5m"
+      min-field-of-view="25deg"
+      max-field-of-view="95deg"
+      interpolation-decay="200"
+      environment-image="neutral"
+      loading="lazy"
+      class="w-full h-full cursor-grab active:cursor-grabbing outline-none relative z-10"
+      aria-label="3D Car View"
+    >
+      <!-- Loading Progress Overlay -->
+      <div id="modelLoaderOverlay" slot="progress-bar" class="absolute inset-0 flex flex-col items-center justify-center bg-[#D8DCE0]/80 backdrop-blur-md z-30 transition-opacity duration-300">
+        <div class="bg-white/95 p-6 rounded-3xl shadow-2xl border border-slate-200 text-center w-72 space-y-3">
+          <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Khởi Tạo Studio Kiến Trúc</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Đổ bóng tiếp xúc mặt sàn & vật liệu Clearcoat...</div>
+          </div>
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="modelLoadingBar" class="progress-bar-fill bg-amber-500 h-full w-0"></div>
+          </div>
+          <div class="text-[10px] font-mono font-bold text-slate-400" id="modelLoadingPercent">0%</div>
+        </div>
+      </div>
+    </model-viewer>
+
+    <!-- Khối Tiêu Đề Bên Trái (Editorial Typography - Responsive HUD tránh che 3D trên mobile) -->
+    <div class="absolute top-[72px] sm:top-[22%] lg:top-[26%] left-4 sm:left-12 right-4 sm:right-auto z-20 pointer-events-none max-w-none sm:max-w-md select-none">
+      <div class="text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase text-amber-700/90 mb-0.5 sm:mb-1" id="hudBrandTitle">PORSCHE • WEISSACH</div>
+      <h1 class="text-2xl sm:text-5xl lg:text-6xl font-extralight tracking-tight text-[#111827] leading-[1.05]" id="hudCarTitle">
+        911 GT3 <span class="font-black">RS</span>
+      </h1>
+      <p class="hidden sm:block text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mt-3 max-w-xs sm:max-w-sm" id="hudCarDesc">
+        Tuyệt tác kỹ thuật thuần khiết tôi luyện từ đường đua. Động cơ hút khí tự nhiên 4.0L vòng tua 9.000 rpm.
+      </p>
+      
+      <!-- Giá khởi điểm chữ nhỏ góc dưới bên trái -->
+      <div class="mt-2 sm:mt-5 pt-1.5 sm:pt-3 border-t border-black/10 inline-block pointer-events-auto">
+        <span class="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-500 block">GIÁ TIÊU CHUẨN</span>
+        <span class="text-sm sm:text-2xl font-black font-mono text-[#111827]" id="hudBasePrice">17.990.000.000 đ</span>
+      </div>
+    </div>
+
+    <!-- Thanh Điều Khiển Gọn Gàng ở Đáy Màn Hình (Minimalist Dock - Text Link Tối Giản Không Viền) -->
+    <div class="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 pointer-events-auto select-none max-w-[94vw]">
+      <div class="flex items-center gap-3 sm:gap-7 text-[11px] sm:text-xs font-bold text-slate-600 py-2 sm:py-2.5 px-4 sm:px-6 rounded-full bg-white/75 hover:bg-white/90 backdrop-blur-md border border-black/8 shadow-sm transition-all overflow-x-auto whitespace-nowrap">
+        <button onclick="setCameraAngle('three_quarter')" class="cam-dock-btn hover:text-[#111827] transition cursor-pointer">Tổng Thể 3/4</button>
+        <button onclick="setCameraAngle('front')" class="cam-dock-btn hover:text-[#111827] transition cursor-pointer">Đầu Xe</button>
+        <button onclick="setCameraAngle('wheels')" class="cam-dock-btn hover:text-[#111827] transition cursor-pointer">Mâm & Phanh</button>
+        <button onclick="setCameraAngle('interior')" class="cam-dock-btn hover:text-[#111827] transition cursor-pointer">Nội Thất</button>
+        <div class="w-px h-3.5 bg-black/15"></div>
+        <button id="dockBtnRotate" onclick="toggleAutoRotate()" class="text-amber-700 hover:text-amber-800 transition flex items-center gap-1 cursor-pointer">
+          <span id="dockRotateIcon">↻</span>
+          <span id="labelAutoRotate">Tự Xoay</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       3. SLIDE-OVER DRAWER (NGĂN KÉO TRƯỢT TÙY CHỈNH BÊN PHẢI)
+       ========================================================================= -->
+  <!-- Backdrop (Nhẹ trên mobile để vẫn thấy rõ xe 3D ở nửa trên) -->
+  <div id="drawerBackdrop" onclick="toggleConfigDrawer(false)" class="fixed inset-0 z-40 bg-black/10 sm:bg-black/25 sm:backdrop-blur-xs transition-opacity duration-300 hidden opacity-0 cursor-pointer"></div>
+
+  <!-- Slide-over Drawer Panel (Bottom sheet 56vh trên mobile, Drawer phải trên >= 640px) -->
+  <aside id="configDrawer" class="fixed bottom-0 inset-x-0 sm:inset-y-0 sm:right-0 sm:left-auto z-50 w-full sm:w-[480px] lg:w-[520px] h-[56vh] sm:h-full rounded-t-3xl sm:rounded-none bg-white/95 backdrop-blur-2xl shadow-2xl border-t sm:border-t-0 sm:border-l border-slate-200/80 flex flex-col justify-between transform translate-y-full sm:translate-y-0 sm:translate-x-full transition-transform duration-300 ease-in-out">
+    
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-slate-200/80 bg-slate-50/60 flex items-center justify-between shrink-0">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">BẢNG TÙY BIẾN</span>
+        </div>
+        <h3 class="text-base font-black text-slate-900 mt-0.5">Tùy Chọn Cá Nhân Hóa</h3>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Live Total Price -->
+        <div class="text-right">
+          <div class="text-[10px] font-mono text-slate-400 uppercase">TỔNG TẠM TÍNH</div>
+          <div class="text-base font-black font-mono text-[#111827]" id="displayTotalPrice">17.990.000.000 đ</div>
+        </div>
+        <!-- Close Drawer Button -->
+        <button onclick="toggleConfigDrawer(false)" class="w-9 h-9 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold text-sm transition cursor-pointer" title="Đóng">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Stepper Navigation (5 Tabs) -->
+    <div class="border-b border-slate-200 bg-white px-3 py-2 overflow-x-auto shrink-0">
+      <nav class="flex items-center gap-1 text-[11px] font-bold" id="stepperNav">
+        <button onclick="switchStep(1)" data-step="1" class="step-tab active px-3 py-2 rounded-xl text-slate-900 bg-slate-100 flex items-center gap-1.5 border border-slate-200/80 cursor-pointer">
+          <span>1. Màu Sơn</span>
+        </button>
+        <button onclick="switchStep(2)" data-step="2" class="step-tab px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+          <span>2. Mâm & Phanh</span>
+        </button>
+        <button onclick="switchStep(3)" data-step="3" class="step-tab px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+          <span>3. Nội Thất</span>
+        </button>
+        <button onclick="switchStep(4)" data-step="4" class="step-tab px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+          <span>4. Gói Mod</span>
+        </button>
+        <button onclick="switchStep(5)" data-step="5" class="step-tab px-3 py-2 rounded-xl text-slate-500 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
+          <span>5. Đặt Cọc</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Step Content Viewport (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+<!-- ===================================================================
+             BƯỚC 1: NGOẠI THẤT (EXTERIOR COLOR SELECTION)
+             =================================================================== -->
+        <div id="step-panel-1" class="step-panel space-y-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Màu Sơn Ngoại Thất Chính Hãng</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Sử dụng công nghệ phủ PBR Metallic trực tiếp lên thân vỏ xe 3D.</p>
+          </div>
+
+          <div class="space-y-2.5" id="exteriorColorsContainer">
+            <!-- Dynamic Color Swatches Generated via JS -->
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             BƯỚC 2: MÂM & PHANH (WHEELS & BRAKE CALIPERS)
+             =================================================================== -->
+        <div id="step-panel-2" class="step-panel hidden space-y-5">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Mâm Hợp Kim & Hệ Thống Phanh</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Lựa chọn thiết kế mâm thể thao rèn siêu nhẹ và cùm phanh hiệu năng cao.</p>
+          </div>
+
+          <!-- Wheels Options -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">1. Thiết Kế Mâm Thể Thao</div>
+            <div class="space-y-2" id="wheelsContainer"></div>
+          </div>
+
+          <!-- Calipers Options -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">2. Màu Cùm Phanh Hiệu Năng Cao</div>
+            <div class="space-y-2" id="calipersContainer"></div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             BƯỚC 3: NỘI THẤT (INTERIOR LEATHER & TRIMS)
+             =================================================================== -->
+        <div id="step-panel-3" class="step-panel hidden space-y-5">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Chất Liệu Da & Tông Màu Nội Thất</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Da Alcantara Race-Tex và da Nappa tự nhiên khâu tay thủ công.</p>
+          </div>
+
+          <div class="space-y-2.5" id="interiorContainer"></div>
+        </div>
+
+        <!-- ===================================================================
+             BƯỚC 4: GÓI NÂNG CẤP & PHỤ KIỆN (PACKAGES & MODS)
+             =================================================================== -->
+        <div id="step-panel-4" class="step-panel hidden space-y-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Gói Nâng Cấp Khí Động Học & Tiện Nghi</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Trang bị chuyên biệt từ giải đua Porsche Motorsport và Akrapovic.</p>
+          </div>
+
+          <div class="space-y-2.5" id="packagesContainer"></div>
+        </div>
+
+        <!-- ===================================================================
+             BƯỚC 5: TỔNG KẾT & CHỐT ĐƠN (SUMMARY & CHECKOUT)
+             =================================================================== -->
+        <div id="step-panel-5" class="step-panel hidden space-y-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Tổng Kết Hồ Sơ Cấu Hình</h3>
+              <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-mono text-[10px] font-bold" id="cfgCodeBadge">CARIF-CFG-2026-992G</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Xác nhận thông số cá nhân hóa để xuất báo giá hoặc chuyển đơn cọc.</p>
+          </div>
+
+          <!-- Summary list of selected options -->
+          <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Màu sơn đã chọn:</span>
+              <span class="font-bold text-slate-800" id="summaryColor">Guards Red</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Kiểu mâm:</span>
+              <span class="font-bold text-slate-800" id="summaryWheels">Mâm 20/21" GT3 RS Forged</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Cùm phanh:</span>
+              <span class="font-bold text-slate-800" id="summaryCaliper">Heo Thể Thao Đỏ</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Nội thất:</span>
+              <span class="font-bold text-slate-800" id="summaryInterior">Alcantara Race-Tex Đen</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Gói Mod đã chọn:</span>
+              <span class="font-bold text-indigo-600" id="summaryPackages">Weissach Package</span>
+            </div>
+            <div class="pt-2 border-t border-slate-200 flex justify-between font-black text-slate-900 text-sm">
+              <span>Tổng Tiền Đã Tùy Biến:</span>
+              <span class="font-mono text-blue-600" id="summaryGrandTotal">17.990.000.000 đ</span>
+            </div>
+          </div>
+
+          <!-- Customer Lead Input Form -->
+          <form id="cfgOrderForm" onsubmit="handleSendDepositRequest(event)" class="space-y-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Họ và tên khách hàng (VIP) *</label>
+              <input type="text" id="custName" required placeholder="VD: Ông Nguyễn Thành Đạt" value="Nguyễn Thành Đạt" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Số điện thoại *</label>
+                <input type="tel" id="custPhone" required placeholder="09xx.xxx.xxx" value="0988.776.655" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono font-semibold">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Email nhận Báo Giá</label>
+                <input type="email" id="custEmail" placeholder="client@carif.vn" value="vip.dat@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold">
+              </div>
+            </div>
+
+            <!-- Payment Type Radio -->
+            <div>
+              <label class="block font-bold text-slate-700 mb-1.5">Hình thức thanh toán dự kiến</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer font-bold text-slate-700">
+                  <input type="radio" name="cfgPayment" value="FULL_PAYMENT" checked class="w-4 h-4 text-blue-600">
+                  <span>Trả thẳng 100%</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer font-bold text-slate-700">
+                  <input type="radio" name="cfgPayment" value="FINANCING" class="w-4 h-4 text-blue-600">
+                  <span>Vay góp ngân hàng</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Sales Notes -->
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Ghi chú của Sales / Yêu cầu bàn giao</label>
+              <textarea id="salesNotes" rows="2" placeholder="Giao xe tại nhà, biển số phong thủy, ngày nhận xe đẹp..." class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold">Khách VIP Platinum yêu cầu giao xe tại biệt thự Phú Mỹ Hưng trong tháng này.</textarea>
+            </div>
+
+            <!-- 2 Action Buttons -->
+            <div class="pt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="exportConfigQuotePdf()" class="py-3 px-3 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-800 font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs">
+                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Xuất Báo Giá (PDF)</span>
+              </button>
+              <button type="submit" class="py-3 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow-lg shadow-blue-500/20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Gửi Đặt Cọc Ngay</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      
+    </div>
+
+    <!-- Bottom Navigation Footer inside Drawer -->
+    <div class="p-4 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between shrink-0">
+      <button id="btnPrevStep" onclick="prevStep()" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-white text-xs font-bold text-slate-500 transition disabled:opacity-40 cursor-pointer" disabled>
+        ← Bước Trước
+      </button>
+      <span class="text-[11px] font-bold text-slate-400" id="stepCounterLabel">Bước 1 / 5</span>
+      <button id="btnNextStep" onclick="nextStep()" class="px-5 py-2 rounded-xl bg-[#111827] hover:bg-black text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+        <span>Tiếp Theo →</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- =========================================================================
+       4. MODAL XÁC NHẬN ĐẨY ĐƠN SANG BÁN HÀNG CRM
+       ========================================================================= -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-4 animate-in fade-in zoom-in-95 duration-200">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-black">
+        ✓
+      </div>
+      <div>
+        <h3 class="text-lg font-black text-slate-900">Yêu Cầu Đặt Cọc 3D Đã Khởi Tạo!</h3>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Đơn cá nhân hóa đã được đồng bộ tự động sang Phân hệ <b class="text-slate-800">Bán Hàng & CRM (Orders)</b> của showroom CAR:IF.
+        </p>
+      </div>
+      <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 font-mono text-xs text-left space-y-1">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Mã Cấu Hình:</span>
+          <span class="font-bold text-blue-600" id="modalCfgCode">CARIF-CFG-2026-992G</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Chủ xe VIP:</span>
+          <span class="font-bold text-slate-800" id="modalCustomer">Nguyễn Thành Đạt</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Tổng Giá Lăn Bánh:</span>
+          <span class="font-bold text-slate-900 font-mono" id="modalPrice">19.789.000.000 đ</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="closeOrderSuccessModal()" class="py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+          Tiếp Tục Tùy Biến
+        </button>
+        <a href="admin.html" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-black transition flex items-center justify-center">
+          Vào CRM Kiểm Tra →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Base Price Store -->
+  <span id="displayBasePrice" class="hidden">17.990.000.000 đ</span>
+  <span id="displayOptionsTotal" class="hidden">+0 đ</span>
+
+<script>
+    'use strict';
+
+    // -------------------------------------------------------------------------
+    // A. CONFIGURATION STATE & 3D CATALOG DATA (AUTHENTIC CARS ONLY)
+    // -------------------------------------------------------------------------
+    const CAR_CATALOG = {
+  'bmw-m4-competition': {
+    glb: './assets/models/bmw/bmw_m4_competition.glb',
+    glbScale: '100 100 100',
+    badge: 'BMW M POWER',
+    seriesName: 'BMW M4 Competition Coupe (2025)',
+    videoId: 'Qf2fnG5UmdQ',
+    authorName: 'BMW M',
+    authorUrl: 'https://www.youtube.com/@BMWM',
+    originalTitle: 'THE NEW BMW M4 Coupé (2024).',
+    brandLogo: './assets/images/logo/bmw_logo.svg',
+    videoBadge: 'BMW M4 COMPETITION COUPE • QUÁI THÚ ĐƯỜNG ĐUA 510 HP 4K',
+    videoTitle: 'Sức Mạnh S58 Bi-Turbo & Khí Động Học M Carbon',
+    videoDesc: 'Khám phá uy lực gầm vang của khối động cơ S58 510 mã lực, khả năng drift 2WD thuần khiết và thiết kế mui xe sợi carbon thể thao đỉnh cao.',
+    subBadge: 'M TWINPOWER TURBO • VŨ KHÍ ĐƯỜNG ĐUA THUẦN CHẤT',
+    slogan: 'THỐNG TRỊ MỌI ĐƯỜNG ĐUA. BẢN LĨNH DẪN ĐẦU TỐC ĐỘ.',
+    description: 'Đỉnh cao cơ bắp thể thao M Power xứ Bavaria. Sở hữu động cơ S58 6 xi-lanh tăng áp kép sản sinh 510 mã lực, hệ dẫn động M xDrive thông minh tích hợp chế độ thuần cầu sau 2WD cùng mui xe sợi carbon nguyên bản.',
+    watermark: 'BMW M4 COUPE',
+    heroImg: './assets/images/bmw/2025-bmw-4-series-m4-coupe-model-trim-8852744b0ed8-600x300.png',
+    dimImg: './assets/images/bmw/2025-bmw-4-series-m4-coupe-model-trim-8852744b0ed8-600x300.png',
+    exteriorHotspotImg: './assets/images/bmw/bmw_m4_competition_isle_of_man_green_seaside.jpg',
+    bannerBg: './assets/images/bmw/bmw_m4_competition_hero_banner.jpg',
+    curvedDisplayImg: './assets/images/bmw/bmw_m4_curved_display_cockpit_m_mode.jpg',
+    premiumSeatsImg: './assets/images/bmw/bmw_m4_competition_carbon_bucket_seats.jpg',
+    hideHeroOverlay: true,
+    startingPrice: '5.699.000.000',
+    engineShort: '3.0L S58',
+    engineDesc: 'S58 M TwinPower Turbo 6 Xi-Lanh Bi-Turbo',
+    hp: '510',
+    torque: '650 Nm @ 2.750 - 5.500 rpm',
+    accel: '3.5',
+    topSpeed: '290 km/h (M Driver\'s Package)',
+    consumption: '10.1',
+    soundText: 'Nghe Tiếng Gầm Động Cơ S58 M4 Competition',
+    versions: [
+      { code: 'm4-competition-xdrive', name: 'M4 Competition M xDrive (Bản Cao Cấp Nhất)', price: '5.699.000.000', hp: 510, accel: '3.5s', tag: 'ĐƯỢC ƯA CHUỘNG NHẤT', popular: true },
+      { code: 'm4-competition-rwd', name: 'M4 Competition Coupe (Cầu Sau RWD)', price: '5.399.000.000', hp: 510, accel: '3.9s', tag: 'HIỆU NĂNG ĐỈNH CAO' },
+      { code: 'm4-standard', name: 'M4 Coupe Standard (Số Sàn 6 Cấp)', price: '4.899.000.000', hp: 473, accel: '4.2s', tag: 'THUẦN CHẤT SỐ SÀN' }
+    ],
+    colors: [
+      { id: 'isle-of-man-green', name: 'Isle of Man Green Metallic', code: 'C4G • Xanh ngọc lục bảo độc quyền M', hex: '#164E40' },
+      { id: 'sao-paulo-yellow', name: 'Sao Paulo Yellow', code: 'C4H • Vàng dạ quang thể thao đường đua', hex: '#D6E233' },
+      { id: 'toronto-red', name: 'Toronto Red Metallic', code: 'C3G • Đỏ ánh kim Toronto Red', hex: '#B52422' },
+      { id: 'brooklyn-grey', name: 'Brooklyn Grey Metallic', code: 'C4P • Xám xi măng thời thượng M', hex: '#9CA3AF' },
+      { id: 'portimao-blue', name: 'Portimao Blue Metallic', code: 'C31 • Xanh dương M Sport thể thao', hex: '#1C69D4' },
+      { id: 'black-sapphire', name: 'Black Sapphire Metallic', code: '475 • Đen ánh kim bí ẩn uy quyền', hex: '#111827' },
+      { id: 'alpine-white', name: 'Alpine White', code: '300 • Trắng tuyết Alpine tinh khôi', hex: '#F3F4F6' }
+    ],
+    specs: {
+      bodyBadge: 'Coupe Thể Thao 2 Cửa • 4 Chỗ Ngồi',
+      displacement: '3.0L S58 BMW M TwinPower Turbo (I6 Bi-Turbo)',
+      engine: '3.0L S58 BMW M TwinPower Turbo (I6 Bi-Turbo)',
+      power: '510 hp @ 6.250 rpm',
+      torque: '650 Nm @ 2.750 - 5.500 rpm',
+      gearbox: 'Tự động 8 cấp M Steptronic với Drivelogic',
+      drivetrain: 'Hệ dẫn động 4 bánh M xDrive (chuyển đổi 2WD thuần)',
+      dimensions: '4.794 x 1.887 x 1.393 mm',
+      wheelbase: '2.857 mm',
+      luggage: '440 Lít',
+      fuel: '59 Lít',
+      weight: '1.780 kg (Mui sợi Carbon CFRP tiêu chuẩn)',
+      brakes: 'Phanh thể thao M hiệu năng cao (Tùy chọn M Carbon Ceramic)',
+      tires: 'Trước 275/35 ZR19 • Sau 285/30 ZR20 Michelin Pilot Sport 4S'
+    }
+  },
+
+      'bmw_3': {
+        name: 'BMW 3 Series Sedan (330i M Sport)',
+        year: 2025,
+        brand: 'BMW',
+        vin: 'WBA33AY09REP10293',
+        basePrice: 2199000000,
+        modelUrl: './assets/models/bmw/bmw_3.glb',
+        fallbackUrl: './assets/models/bmw/bmw_3.glb',
+        scale: '100 100 100',
+        paintKeyword: 'carpaint',
+        defaultColor: '#1C69D4'
+      },
+      'bmw_m4': {
+        name: 'BMW M4 Competition Coupe (2025)',
+        year: 2025,
+        brand: 'BMW',
+        vin: 'WBS43AZ09REP20394',
+        basePrice: 5699000000,
+        modelUrl: './assets/models/bmw/bmw_m4_competition.glb',
+        fallbackUrl: './assets/models/bmw/bmw_m4_competition.glb',
+        scale: '100 100 100',
+        paintKeyword: 'body',
+        defaultColor: '#164E40'
+      },
+      'bmw_xm': {
+        name: 'BMW XM (2026)',
+        year: 2026,
+        brand: 'BMW',
+        vin: 'WBA23EM09REP99001',
+        basePrice: 10990000000,
+        modelUrl: './assets/models/bmw/2023_bmw_xm.glb',
+        fallbackUrl: './assets/models/bmw/2023_bmw_xm.glb',
+        scale: '0.035 0.035 0.035',
+        paintKeyword: 'cape_york',
+        defaultColor: '#4A605C'
+      },
+      'bmw_x7': {
+        name: 'BMW X7 M60i xDrive (2026)',
+        year: 2026,
+        brand: 'BMW',
+        vin: 'WBA21EM08REP55012',
+        basePrice: 8990000000,
+        modelUrl: './assets/models/bmw/bmw_x7_m60i.glb',
+        fallbackUrl: './assets/models/bmw/bmw_x7_m60i.glb',
+        scale: '1 1 1',
+        paintKeyword: 'body',
+        defaultColor: '#121622'
+      },
+      'bmw_m5': {
+        name: 'BMW M5 Competition (2024)',
+        year: 2024,
+        brand: 'BMW',
+        vin: 'WBS53AY07REP44019',
+        basePrice: 11990000000,
+        modelUrl: './assets/models/bmw/bmw_m5_sedan.glb',
+        fallbackUrl: './assets/models/bmw/bmw_m5_sedan.glb',
+        scale: '100 100 100',
+        paintKeyword: 'paint',
+        defaultColor: '#0B4C8F'
+      },
+      'bmw_m2': {
+        name: 'BMW M2 Coupe (2024)',
+        year: 2024,
+        brand: 'BMW',
+        vin: 'WBS23AX09REP33011',
+        basePrice: 3899000000,
+        modelUrl: './assets/models/bmw/2023_bmw_m2_g87_adro_carbon_fiber_aero_body_kit.glb',
+        fallbackUrl: './assets/models/bmw/2023_bmw_m2_g87_adro_carbon_fiber_aero_body_kit.glb',
+        scale: '100 100 100',
+        paintKeyword: 'paint',
+        defaultColor: '#1C1D21'
+      },
+      '911_gt3': {
+        name: 'Porsche 911 GT3 (992)',
+        year: 2025,
+        brand: 'Porsche',
+        vin: 'WP0AB2A97RS187002',
+        basePrice: 17990000000,
+        modelUrl: './assets/models/porsche/2023_porsche_911_gt3_rs_992.glb',
+        fallbackUrl: './assets/models/porsche/2023_porsche_911_gt3_rs_992.glb',
+        paintKeyword: 'carpaint',
+        defaultColor: '#D50000'
+      },
+      '911_dakar': {
+        name: 'Porsche 911 Dakar Rallye',
+        year: 2024,
+        brand: 'Porsche',
+        vin: 'WP0AA2Y14PSA99014',
+        basePrice: 15290000000,
+        modelUrl: './assets/models/porsche/2023_porsche_911_dakar_rallye_design_package.glb',
+        fallbackUrl: './assets/models/porsche/2023_porsche_911_dakar_rallye_design_package.glb',
+        paintKeyword: 'paint',
+        defaultColor: '#F4F4F6'
+      },
+      'cayenne_turbo': {
+        name: 'Porsche Cayenne Turbo Coupe',
+        year: 2024,
+        brand: 'Porsche',
+        vin: 'WP0AF2A78RSA99105',
+        basePrice: 13250000000,
+        modelUrl: './assets/models/porsche/2020_porsche_cayenne_turbo_coupe.glb',
+        fallbackUrl: './assets/models/porsche/2020_porsche_cayenne_turbo_coupe.glb',
+        paintKeyword: 'car',
+        defaultColor: '#A6A9AA'
+      },
+      'macan': {
+        name: 'Porsche Macan GTS',
+        year: 2024,
+        brand: 'Porsche',
+        vin: 'WP0AA2A94PSA88019',
+        basePrice: 5350000000,
+        modelUrl: './assets/models/porsche/porsche_macan.glb',
+        fallbackUrl: './assets/models/porsche/porsche_macan.glb',
+        paintKeyword: 'body',
+        defaultColor: '#0072CE'
+      }
+    };
+
+    // Active Configuration State
+    let currentCarKey = '911_gt3';
+    let currentStep = 1;
+    let isAutoRotating = true;
+
+    // -------------------------------------------------------------------------
+    // SLIDE-OVER DRAWER CONTROLLER
+    // -------------------------------------------------------------------------
+    let isDrawerOpen = false;
+
+    function toggleConfigDrawer(open = null) {
+      const drawer = document.getElementById('configDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (!drawer || !backdrop) return;
+
+      if (open === null) {
+        isDrawerOpen = !isDrawerOpen;
+      } else {
+        isDrawerOpen = open;
+      }
+
+      if (isDrawerOpen) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          drawer.classList.remove('translate-y-full', 'sm:translate-x-full');
+          drawer.classList.add('translate-y-0', 'sm:translate-x-0');
+        });
+      } else {
+        backdrop.classList.remove('opacity-100');
+        backdrop.classList.add('opacity-0');
+        drawer.classList.remove('translate-y-0', 'sm:translate-x-0');
+        drawer.classList.add('translate-y-full', 'sm:translate-x-full');
+        setTimeout(() => {
+          if (!isDrawerOpen) backdrop.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+
+    const currentConfig = {
+      colorName: 'Guards Red',
+      colorHex: '#D50000',
+      colorPrice: 0,
+      colorRgb: [0.835, 0.0, 0.0],
+
+      wheelsName: 'Mâm 20/21" GT3 RS Forged Siêu Nhẹ',
+      wheelsPrice: 0,
+      wheelsColor: [0.8, 0.8, 0.8],
+
+      caliperName: 'Heo Phanh Thể Thao Đỏ',
+      caliperPrice: 0,
+      caliperColor: [0.835, 0.0, 0.0],
+
+      interiorName: 'Alcantara Race-Tex Đen chỉ đỏ',
+      interiorPrice: 0,
+
+      selectedPackages: [
+        { id: 'pkg_weissach', name: 'Gói Weissach Package (Mui carbon & Cánh gió)', price: 850000000 }
+      ],
+
+      cfgCode: 'CARIF-CFG-2026-992G'
+    };
+
+    // -------------------------------------------------------------------------
+    // B. EXTERIOR COLOR SWATCHES DATA
+    // -------------------------------------------------------------------------
+    const EXTERIOR_COLORS = [
+      { name: 'Guards Red (Đỏ Đua)', hex: '#D50000', rgb: [0.835, 0.0, 0.0], price: 0, desc: 'Màu đỏ thể thao thuần chất Porsche' },
+      { name: 'Shark Blue (Xanh Cá Mập)', hex: '#0072CE', rgb: [0.0, 0.447, 0.808], price: 78000000, desc: 'Màu ánh kim xanh biển cao cấp' },
+      { name: 'GT Silver Metallic (Bạc GT)', hex: '#A6A9AA', rgb: [0.651, 0.663, 0.667], price: 78000000, desc: 'Biểu tượng kim loại sang trọng' },
+      { name: 'Racing Yellow (Vàng Đường Đua)', hex: '#FFD700', rgb: [1.0, 0.843, 0.0], price: 78000000, desc: 'Nổi bật tối đa trên đường đua' },
+      { name: 'Python Green (Xanh Lục PTS)', hex: '#00A859', rgb: [0.0, 0.659, 0.349], price: 240000000, desc: 'Màu đặt riêng Paint to Sample độc bản' },
+      { name: 'Deep Black Metallic (Đen Ánh Kim)', hex: '#111111', rgb: [0.067, 0.067, 0.067], price: 78000000, desc: 'Huyền bí và lịch lãm tuyệt đối' },
+      { name: 'Arctic White (Trắng Bắc Cực)', hex: '#F4F4F6', rgb: [0.957, 0.957, 0.965], price: 0, desc: 'Trắng tinh khiết chuẩn Monaco' }
+    ];
+
+    // -------------------------------------------------------------------------
+    // C. WHEELS, BRAKES & INTERIOR DATA
+    // -------------------------------------------------------------------------
+    const WHEELS_OPTIONS = [
+      { id: 'w1', name: 'Mâm 20/21" GT3 RS Forged Siêu Nhẹ', price: 0, color: [0.8, 0.8, 0.8], desc: 'Hợp kim nhôm rèn nguyên khối siêu nhẹ' },
+      { id: 'w2', name: 'Mâm Satin Neodyme Hợp Kim Vàng', price: 145000000, color: [0.82, 0.71, 0.55], desc: 'Sơn mờ màu vàng hoàng gia cổ điển' },
+      { id: 'w3', name: 'Mâm Dymag Full Carbon Khí Động Học', price: 380000000, color: [0.15, 0.15, 0.15], desc: 'Vành carbon gia cường giảm 40% trọng lượng' }
+    ];
+
+    const CALIPER_OPTIONS = [
+      { id: 'c1', name: 'Cùm Phanh Thể Thao Đỏ Chuẩn', price: 0, color: [0.85, 0.05, 0.05], desc: 'Kẹp phanh 6-piston nguyên bản' },
+      { id: 'c2', name: 'Gốm Carbon PCCB Vàng Racing', price: 210000000, color: [1.0, 0.82, 0.0], desc: 'Đĩa phanh gốm ceramic tản nhiệt cực nhanh' },
+      { id: 'c3', name: 'Cùm Phanh Đen Bóng Thể Thao', price: 45000000, color: [0.1, 0.1, 0.1], desc: 'Sơn tĩnh điện đen bóng đồng màu thân xe' }
+    ];
+
+    const INTERIOR_OPTIONS = [
+      { id: 'i1', name: 'Alcantara Race-Tex Đen chỉ đỏ Guards Red', price: 0, desc: 'Ghế đua thể thao Full Bucket Carbon bọc Alcantara' },
+      { id: 'i2', name: 'Da Nappa Cao Cấp Đỏ Bordeaux & Đen', price: 185000000, desc: 'Da bò thuộc thảo mộc cao cấp của vùng Bavaria' },
+      { id: 'i3', name: 'Da Saddle Brown Nâu Cognac Cổ Điển', price: 210000000, desc: 'Phong cách quý tộc sang trọng lịch lãm' },
+      { id: 'i4', name: 'Gói Ốp Sợi Carbon Toàn Diện Khoang Lái', price: 125000000, desc: 'Bảng táp-lô, bậc cửa và vô lăng ốp carbon mờ' }
+    ];
+
+    const PACKAGES_OPTIONS = [
+      { id: 'pkg_weissach', name: 'Gói Khí Động Học Weissach Package', price: 850000000, desc: 'Mui carbon trần, nắp ca-pô carbon, cánh gió sau carbon, khung chống lật titan.' },
+      { id: 'pkg_lift', name: 'Hệ Thống Nâng Trục Trước Front-Axle Lift', price: 165000000, desc: 'Nâng gầm thêm 40mm giúp xe vượt dốc hầm để xe dễ dàng qua định vị GPS.' },
+      { id: 'pkg_matrix', name: 'Hệ Thống Đèn Pha LED Matrix PDLS+ Tối Tân', price: 115000000, desc: 'Đèn pha 84 bóng LED thông minh tự động tránh chói mắt xe đối diện.' },
+      { id: 'pkg_exhaust', name: 'Hệ Thống Ống Xả Thể Thao Titanium Akrapovic', price: 280000000, desc: 'Âm thanh gầm rú uy lực và giảm 8kg trọng lượng đuôi xe.' },
+      { id: 'pkg_burmester', name: 'Dàn Âm Thanh Vòm Burmester High-End 3D', price: 195000000, desc: '13 loa công suất 855 Watts tái tạo âm trường sân khấu trung thực.' }
+    ];
+
+    // -------------------------------------------------------------------------
+    // D. 3D VIEWER LOGIC & MATERIAL COLOR CHANGER
+    // -------------------------------------------------------------------------
+    const viewer = document.getElementById('carModelViewer');
+    const loadingOverlay = document.getElementById('modelLoaderOverlay');
+    const loadingBar = document.getElementById('modelLoadingBar');
+    const loadingPercent = document.getElementById('modelLoadingPercent');
+
+    // Monitor 3D progress
+    if (viewer) {
+      viewer.addEventListener('progress', (e) => {
+        const percent = Math.round(e.detail.totalProgress * 100);
+        if (loadingBar) loadingBar.style.width = percent + '%';
+        if (loadingPercent) loadingPercent.textContent = percent + '%';
+        if (percent >= 100) {
+          setTimeout(() => {
+            if (loadingOverlay) loadingOverlay.style.opacity = '0';
+            setTimeout(() => { if (loadingOverlay) loadingOverlay.style.display = 'none'; }, 300);
+          }, 400);
+        }
+      });
+
+      // Handle 3D model load complete
+      viewer.addEventListener('load', () => {
+        console.log('3D GLB model loaded successfully into CAR:IF Studio.');
+        apply3DColors();
+      });
+
+      // Handle loading error (e.g. if path requires fallback)
+      viewer.addEventListener('error', (err) => {
+        console.warn('Primary 3D path error, attempting fallback:', err);
+        const car = CAR_CATALOG[currentCarKey];
+        if (car && viewer.src !== car.fallbackUrl) {
+          viewer.src = car.fallbackUrl;
+        }
+      });
+    }
+
+    // Apply color factors to 3D materials
+    function apply3DColors() {
+      if (!viewer || !viewer.model) return;
+      try {
+        const materials = viewer.model.materials;
+        const car = CAR_CATALOG[currentCarKey];
+
+        // 1. Paint Body
+        materials.forEach(m => {
+          const name = m.name.toLowerCase();
+          const isPaint = name.includes('paint') || name.includes('carpaint') || name.includes('body') ||
+                          name.includes('chassis') || name.includes('metallic') || name.includes('redmain') ||
+                          name.includes('cape_york') || name.includes('hood') || (name.includes('color_') && !name.includes('glass'));
+          if (isPaint) {
+            m.pbrMetallicRoughness.setBaseColorFactor([...currentConfig.colorRgb, 1.0]);
+            // Realistic Car Paint Shader Settings (Clearcoat 1.0, Roughness 0.12, Metalness 0.6)
+            if (m.pbrMetallicRoughness.setMetallicFactor) {
+              m.pbrMetallicRoughness.setMetallicFactor(0.6);
+            }
+            if (m.pbrMetallicRoughness.setRoughnessFactor) {
+              m.pbrMetallicRoughness.setRoughnessFactor(0.14);
+            }
+            if (m.clearcoat) {
+              if (typeof m.clearcoat.setClearcoatFactor === 'function') {
+                m.clearcoat.setClearcoatFactor(1.0);
+              }
+              if (typeof m.clearcoat.setClearcoatRoughnessFactor === 'function') {
+                m.clearcoat.setClearcoatRoughnessFactor(0.12);
+              }
+            }
+          }
+        });
+
+        // 2. Wheels
+        materials.forEach(m => {
+          const name = m.name.toLowerCase();
+          if (name.includes('wheel')) {
+            m.pbrMetallicRoughness.setBaseColorFactor([...currentConfig.wheelsColor, 1.0]);
+          }
+        });
+
+        // 3. Calipers
+        materials.forEach(m => {
+          const name = m.name.toLowerCase();
+          if (name.includes('caliper') || name.includes('brake')) {
+            m.pbrMetallicRoughness.setBaseColorFactor([...currentConfig.caliperColor, 1.0]);
+          }
+        });
+      } catch (e) {
+        console.warn('Error adjusting 3D materials:', e);
+      }
+    }
+
+    // Camera view transitions
+    function setCameraAngle(angle) {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active', 'bg-slate-100', 'text-slate-900'));
+      event.currentTarget.classList.add('active', 'bg-slate-100', 'text-slate-900');
+
+      if (!viewer) return;
+      if (angle === 'three_quarter') {
+        viewer.cameraOrbit = '45deg 75deg auto';
+        viewer.cameraTarget = 'auto auto auto';
+        viewer.fieldOfView = 'auto';
+      } else if (angle === 'front') {
+        viewer.cameraOrbit = '0deg 82deg 3.6m';
+        viewer.cameraTarget = '0m 0.55m 1.35m';
+        viewer.fieldOfView = 'auto';
+      } else if (angle === 'wheels') {
+        viewer.cameraOrbit = '75deg 82deg 1.75m';
+        viewer.cameraTarget = '0.84m 0.36m 1.30m';
+        viewer.fieldOfView = 'auto';
+      } else if (angle === 'interior') {
+        viewer.cameraOrbit = '180deg 75deg 0.48m';
+        viewer.cameraTarget = '0.28m 0.74m 0.28m';
+        viewer.fieldOfView = '75deg';
+      }
+    }
+
+    function toggleAutoRotate() {
+      if (!viewer) return;
+      isAutoRotating = !isAutoRotating;
+      viewer.autoRotate = isAutoRotating;
+      const label = document.getElementById('labelAutoRotate');
+      if (label) label.textContent = isAutoRotating ? 'Tắt Tự Xoay' : 'Bật Tự Xoay';
+    }
+
+    // Switch Car Model
+    function switchCarModel(key) {
+      if (!CAR_CATALOG[key]) return;
+      currentCarKey = key;
+      const car = CAR_CATALOG[key];
+
+      // Reset loading overlay
+      if (loadingOverlay) {
+        loadingOverlay.style.display = 'flex';
+        loadingOverlay.style.opacity = '1';
+        if (loadingBar) loadingBar.style.width = '0%';
+      }
+
+      // Update Topbar
+      document.getElementById('displayVin').textContent = car.vin;
+
+      // Update Editorial HUD on Left
+      const hudBrand = document.getElementById('hudBrandTitle');
+      const hudCar = document.getElementById('hudCarTitle');
+      const hudDesc = document.getElementById('hudCarDesc');
+      const hudPrice = document.getElementById('hudBasePrice');
+      if (hudBrand) hudBrand.textContent = (car.brand || 'CAR:IF').toUpperCase() + (car.brand === 'Porsche' ? ' • WEISSACH' : ' • BAVARIA M POWER');
+      if (hudCar) hudCar.innerHTML = car.displayName || car.name;
+      if (hudDesc) hudDesc.textContent = car.description || 'Tuyệt tác công nghệ và kỹ nghệ cơ khí chính hãng đỉnh cao.';
+      if (hudPrice) hudPrice.textContent = car.basePrice.toLocaleString('vi-VN') + ' đ';
+
+      // Update 3D Viewer model with High-Angle 3/4 view
+      if (viewer) {
+        viewer.src = car.modelUrl;
+        viewer.setAttribute('scale', car.scale || '100 100 100');
+        viewer.setAttribute('bounds', 'tight');
+        viewer.cameraOrbit = '40deg 68deg auto';
+        viewer.cameraTarget = 'auto auto auto';
+      }
+
+      // Reset option prices and re-render
+      currentConfig.colorPrice = 0;
+      currentConfig.wheelsPrice = 0;
+      currentConfig.caliperPrice = 0;
+      currentConfig.interiorPrice = 0;
+      updateCalculatedPrices();
+    }
+
+    // -------------------------------------------------------------------------
+    // E. SELECTION HANDLERS & STEPPER
+    // -------------------------------------------------------------------------
+    function selectColor(index) {
+      const c = EXTERIOR_COLORS[index];
+      if (!c) return;
+      currentConfig.colorName = c.name;
+      currentConfig.colorHex = c.hex;
+      currentConfig.colorPrice = c.price;
+      currentConfig.colorRgb = c.rgb;
+
+      document.querySelectorAll('.color-swatch-item').forEach((el, i) => {
+        if (i === index) {
+          el.classList.add('ring-2', 'ring-blue-600', 'bg-blue-50/50');
+        } else {
+          el.classList.remove('ring-2', 'ring-blue-600', 'bg-blue-50/50');
+        }
+      });
+
+      apply3DColors();
+      updateCalculatedPrices();
+    }
+
+    function selectWheels(id) {
+      const w = WHEELS_OPTIONS.find(x => x.id === id);
+      if (!w) return;
+      currentConfig.wheelsName = w.name;
+      currentConfig.wheelsPrice = w.price;
+      currentConfig.wheelsColor = w.color;
+
+      document.querySelectorAll('.wheels-item').forEach(el => {
+        if (el.getAttribute('data-id') === id) {
+          el.classList.add('border-blue-600', 'bg-blue-50/40');
+        } else {
+          el.classList.remove('border-blue-600', 'bg-blue-50/40');
+        }
+      });
+
+      apply3DColors();
+      updateCalculatedPrices();
+    }
+
+    function selectCaliper(id) {
+      const c = CALIPER_OPTIONS.find(x => x.id === id);
+      if (!c) return;
+      currentConfig.caliperName = c.name;
+      currentConfig.caliperPrice = c.price;
+      currentConfig.caliperColor = c.color;
+
+      document.querySelectorAll('.caliper-item').forEach(el => {
+        if (el.getAttribute('data-id') === id) {
+          el.classList.add('border-blue-600', 'bg-blue-50/40');
+        } else {
+          el.classList.remove('border-blue-600', 'bg-blue-50/40');
+        }
+      });
+
+      apply3DColors();
+      updateCalculatedPrices();
+    }
+
+    function selectInterior(id) {
+      const i = INTERIOR_OPTIONS.find(x => x.id === id);
+      if (!i) return;
+      currentConfig.interiorName = i.name;
+      currentConfig.interiorPrice = i.price;
+
+      document.querySelectorAll('.interior-item').forEach(el => {
+        if (el.getAttribute('data-id') === id) {
+          el.classList.add('border-blue-600', 'bg-blue-50/40');
+        } else {
+          el.classList.remove('border-blue-600', 'bg-blue-50/40');
+        }
+      });
+
+      updateCalculatedPrices();
+    }
+
+    function togglePackage(id) {
+      const pkg = PACKAGES_OPTIONS.find(x => x.id === id);
+      if (!pkg) return;
+      const idx = currentConfig.selectedPackages.findIndex(x => x.id === id);
+      if (idx > -1) {
+        currentConfig.selectedPackages.splice(idx, 1);
+      } else {
+        currentConfig.selectedPackages.push(pkg);
+      }
+      updateCalculatedPrices();
+    }
+
+    // Step switching
+    function switchStep(stepNum) {
+      currentStep = stepNum;
+      document.querySelectorAll('.step-tab').forEach(t => {
+        if (parseInt(t.getAttribute('data-step')) === stepNum) {
+          t.classList.add('text-slate-900', 'bg-white', 'shadow-2xs', 'border', 'border-slate-200/80');
+          t.classList.remove('text-slate-500');
+        } else {
+          t.classList.remove('text-slate-900', 'bg-white', 'shadow-2xs', 'border', 'border-slate-200/80');
+          t.classList.add('text-slate-500');
+        }
+      });
+
+      document.querySelectorAll('.step-panel').forEach((p, i) => {
+        if (i + 1 === stepNum) {
+          p.classList.remove('hidden');
+        } else {
+          p.classList.add('hidden');
+        }
+      });
+
+      // Bottom buttons
+      const btnPrev = document.getElementById('btnPrevStep');
+      const btnNext = document.getElementById('btnNextStep');
+      const counter = document.getElementById('stepCounterLabel');
+
+      if (btnPrev) btnPrev.disabled = (stepNum === 1);
+      if (btnNext) {
+        if (stepNum === 5) {
+          btnNext.innerHTML = '<span>Hoàn Tất ✓</span>';
+        } else {
+          btnNext.innerHTML = '<span>Tiếp Theo →</span>';
+        }
+      }
+      if (counter) counter.textContent = `Bước ${stepNum} / 5`;
+
+      // If switching to step 5, populate summary
+      if (stepNum === 5) {
+        populateSummaryView();
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < 5) {
+        switchStep(currentStep + 1);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        switchStep(currentStep - 1);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // F. PRICING ENGINE & NUMBER COUNTER ANIMATION
+    // -------------------------------------------------------------------------
+    function updateCalculatedPrices() {
+      const car = CAR_CATALOG[currentCarKey];
+      const basePrice = car.basePrice;
+
+      const packagesTotal = currentConfig.selectedPackages.reduce((acc, p) => acc + p.price, 0);
+      const optionsTotal = currentConfig.colorPrice + currentConfig.wheelsPrice + currentConfig.caliperPrice + currentConfig.interiorPrice + packagesTotal;
+      const grandTotal = basePrice + optionsTotal;
+
+      // Update DOM with smooth bump animation
+      const priceEl = document.getElementById('displayTotalPrice');
+      if (priceEl) {
+        priceEl.textContent = grandTotal.toLocaleString('vi-VN') + ' đ';
+        priceEl.classList.remove('price-bump');
+        void priceEl.offsetWidth; // trigger reflow
+        priceEl.classList.add('price-bump');
+      }
+
+      document.getElementById('displayBasePrice').textContent = basePrice.toLocaleString('vi-VN') + ' đ';
+      document.getElementById('displayOptionsTotal').textContent = '+' + optionsTotal.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function populateSummaryView() {
+      document.getElementById('summaryColor').textContent = currentConfig.colorName + (currentConfig.colorPrice > 0 ? ` (+${currentConfig.colorPrice.toLocaleString('vi-VN')} đ)` : ' (Tiêu Chuẩn)');
+      document.getElementById('summaryWheels').textContent = currentConfig.wheelsName;
+      document.getElementById('summaryCaliper').textContent = currentConfig.caliperName;
+      document.getElementById('summaryInterior').textContent = currentConfig.interiorName;
+      document.getElementById('summaryPackages').textContent = currentConfig.selectedPackages.length > 0 ? currentConfig.selectedPackages.map(x => x.name.split(' (')[0]).join(', ') : 'Gói Tiêu Chuẩn';
+
+      const car = CAR_CATALOG[currentCarKey];
+      const packagesTotal = currentConfig.selectedPackages.reduce((acc, p) => acc + p.price, 0);
+      const total = car.basePrice + currentConfig.colorPrice + currentConfig.wheelsPrice + currentConfig.caliperPrice + currentConfig.interiorPrice + packagesTotal;
+      document.getElementById('summaryGrandTotal').textContent = total.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function resetConfiguration() {
+      if (!confirm('Khôi phục toàn bộ cấu hình 3D về mặc định xuất xưởng?')) return;
+      selectColor(0);
+      selectWheels('w1');
+      selectCaliper('c1');
+      selectInterior('i1');
+      currentConfig.selectedPackages = [PACKAGES_OPTIONS[0]];
+      renderPackagesList();
+      switchStep(1);
+      updateCalculatedPrices();
+    }
+
+    // -------------------------------------------------------------------------
+    // G. EXPORT QUOTE PDF & SEND TO SALES CRM ORDER
+    // -------------------------------------------------------------------------
+    function exportConfigQuotePdf() {
+      const car = CAR_CATALOG[currentCarKey];
+      const packagesTotal = currentConfig.selectedPackages.reduce((acc, p) => acc + p.price, 0);
+      const total = car.basePrice + currentConfig.colorPrice + currentConfig.wheelsPrice + currentConfig.caliperPrice + currentConfig.interiorPrice + packagesTotal;
+      const cust = document.getElementById('custName')?.value || 'Nguyễn Thành Đạt (VIP Platinum)';
+
+      alert(`📄 Đang tạo Bảng Báo Giá Điện Tử PDF cho siêu xe ${car.name} (Tổng giá trị: ${total.toLocaleString('vi-VN')} VNĐ) gửi cho khách hàng ${cust}...`);
+      window.print();
+    }
+
+    function handleSendDepositRequest(e) {
+      e.preventDefault();
+      const car = CAR_CATALOG[currentCarKey];
+      const custName = document.getElementById('custName').value.trim();
+      const custPhone = document.getElementById('custPhone').value.trim();
+      const custEmail = document.getElementById('custEmail').value.trim();
+      const notes = document.getElementById('salesNotes').value.trim();
+      const payment = document.querySelector('input[name="cfgPayment"]:checked')?.value || 'FULL_PAYMENT';
+
+      const packagesTotal = currentConfig.selectedPackages.reduce((acc, p) => acc + p.price, 0);
+      const grandTotal = car.basePrice + currentConfig.colorPrice + currentConfig.wheelsPrice + currentConfig.caliperPrice + currentConfig.interiorPrice + packagesTotal;
+
+      const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+      const cfgCode = `CARIF-3D-${randomSuffix}`;
+
+      // Create order object compatible with Back-Office Admin CRM
+      const newOrder = {
+        id: Date.now(),
+        code: cfgCode,
+        time: 'Vừa xong',
+        customer: custName,
+        sub: `VIP 3D Config • ${custPhone}`,
+        product: `${car.name} (Sơn: ${currentConfig.colorName})`,
+        total: grandTotal.toLocaleString('vi-VN') + ' đ',
+        payment: 'Chờ duyệt cọc 3D',
+        payNote: `Cấu hình 3D Studio [${payment}] - ${notes}`,
+        status: 'Đang tạo lệnh',
+        transport: 'Giao xe tại nhà'
+      };
+
+      try {
+        const raw = localStorage.getItem('carif_orders');
+        const orders = raw ? JSON.parse(raw) : [];
+        orders.unshift(newOrder);
+        localStorage.setItem('carif_orders', JSON.stringify(orders));
+      } catch (err) {
+        console.error('Error saving order', err);
+      }
+
+      // Populate Success Modal
+      document.getElementById('modalCfgCode').textContent = cfgCode;
+      document.getElementById('modalCustomer').textContent = `${custName} (${custPhone})`;
+      document.getElementById('modalPrice').textContent = grandTotal.toLocaleString('vi-VN') + ' đ';
+
+      document.getElementById('orderSuccessModal').classList.remove('hidden');
+    }
+
+    function closeOrderSuccessModal() {
+      document.getElementById('orderSuccessModal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // H. DYNAMIC DOM RENDERING FOR OPTIONS
+    // -------------------------------------------------------------------------
+    function renderExteriorColors() {
+      const container = document.getElementById('exteriorColorsContainer');
+      if (!container) return;
+
+      container.innerHTML = EXTERIOR_COLORS.map((c, idx) => `
+        <div onclick="selectColor(${idx})" class="color-swatch-item ${idx === 0 ? 'ring-2 ring-blue-600 bg-blue-50/50' : ''} p-3 rounded-2xl border border-slate-200 hover:border-slate-400 bg-white cursor-pointer transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full shadow-inner border border-black/10 shrink-0" style="background-color: ${c.hex};"></div>
+            <div>
+              <div class="font-extrabold text-slate-900 text-xs">${c.name}</div>
+              <div class="text-[10px] text-slate-400 leading-tight">${c.desc}</div>
+            </div>
+          </div>
+          <div class="font-mono text-xs font-bold ${c.price === 0 ? 'text-slate-400' : 'text-blue-600'}">
+            ${c.price === 0 ? 'Tiêu chuẩn' : '+' + c.price.toLocaleString('vi-VN') + ' đ'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWheels() {
+      const container = document.getElementById('wheelsContainer');
+      if (!container) return;
+
+      container.innerHTML = WHEELS_OPTIONS.map((w, idx) => `
+        <div onclick="selectWheels('${w.id}')" data-id="${w.id}" class="wheels-item ${idx === 0 ? 'border-blue-600 bg-blue-50/40' : ''} p-3 rounded-2xl border border-slate-200 hover:border-slate-400 bg-white cursor-pointer transition flex items-center justify-between text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${w.name}</div>
+            <div class="text-[10px] text-slate-400">${w.desc}</div>
+          </div>
+          <div class="font-mono font-bold ${w.price === 0 ? 'text-slate-400' : 'text-blue-600'}">
+            ${w.price === 0 ? 'Tiêu chuẩn' : '+' + w.price.toLocaleString('vi-VN') + ' đ'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCalipers() {
+      const container = document.getElementById('calipersContainer');
+      if (!container) return;
+
+      container.innerHTML = CALIPER_OPTIONS.map((c, idx) => `
+        <div onclick="selectCaliper('${c.id}')" data-id="${c.id}" class="caliper-item ${idx === 0 ? 'border-blue-600 bg-blue-50/40' : ''} p-3 rounded-2xl border border-slate-200 hover:border-slate-400 bg-white cursor-pointer transition flex items-center justify-between text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${c.name}</div>
+            <div class="text-[10px] text-slate-400">${c.desc}</div>
+          </div>
+          <div class="font-mono font-bold ${c.price === 0 ? 'text-slate-400' : 'text-blue-600'}">
+            ${c.price === 0 ? 'Tiêu chuẩn' : '+' + c.price.toLocaleString('vi-VN') + ' đ'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderInterior() {
+      const container = document.getElementById('interiorContainer');
+      if (!container) return;
+
+      container.innerHTML = INTERIOR_OPTIONS.map((i, idx) => `
+        <div onclick="selectInterior('${i.id}')" data-id="${i.id}" class="interior-item ${idx === 0 ? 'border-blue-600 bg-blue-50/40' : ''} p-3 rounded-2xl border border-slate-200 hover:border-slate-400 bg-white cursor-pointer transition flex items-center justify-between text-xs">
+          <div>
+            <div class="font-bold text-slate-900">${i.name}</div>
+            <div class="text-[10px] text-slate-400">${i.desc}</div>
+          </div>
+          <div class="font-mono font-bold ${i.price === 0 ? 'text-slate-400' : 'text-blue-600'}">
+            ${i.price === 0 ? 'Tiêu chuẩn' : '+' + i.price.toLocaleString('vi-VN') + ' đ'}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPackagesList() {
+      const container = document.getElementById('packagesContainer');
+      if (!container) return;
+
+      container.innerHTML = PACKAGES_OPTIONS.map(p => {
+        const isChecked = currentConfig.selectedPackages.some(x => x.id === p.id);
+        return `
+          <label class="p-3.5 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition flex items-start gap-3 text-xs bg-white">
+            <input type="checkbox" onchange="togglePackage('${p.id}')" ${isChecked ? 'checked' : ''} class="w-4 h-4 text-blue-600 rounded mt-0.5">
+            <div class="flex-1">
+              <div class="font-extrabold text-slate-900 flex items-center justify-between">
+                <span>${p.name}</span>
+                <span class="font-mono text-blue-600">+${p.price.toLocaleString('vi-VN')} đ</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${p.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // I. INITIALIZATION ON DOM READY
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExteriorColors();
+      renderWheels();
+      renderCalipers();
+      renderInterior();
+      renderPackagesList();
+      updateCalculatedPrices();
+    });
+  
+</script>
+
+  <div id="consultationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl bg-white dark:bg-[#111318] rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-white/15 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button type="button" onclick="closeConsultationModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white flex items-center justify-center font-bold text-sm transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2 border border-blue-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+          CAR:IF CONCIERGE SERVICE
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-black dark:text-white tracking-tight"><span data-i18n="modal_consult_title">Đăng Ký Tư Vấn VIP & Lái Thử Tận Nơi</span></h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1"><span data-i18n="modal_consult_desc">Chuyên viên cố vấn cao cấp của CAR:IF sẽ liên hệ lại trong vòng 15 phút để sắp xếp lịch trình riêng tư.</span></p>
+      </div>
+
+      <form onsubmit="handleConsultationSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Dịch Vụ Quan Tâm</label>
+          <select id="consultTopicSelect" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+            <option value="testdrive">🏎️ Lái Thử Siêu Xe Tận Nơi (VIP Test Drive)</option>
+            <option value="finance">💳 Tư Vấn Tài Chính / Vay Trả Góp 85%</option>
+            <option value="rarecar">⭐ Săn Suất Đặt Xe Hiếm & Bản Giới Hạn</option>
+            <option value="concierge">👔 Dịch Vụ Quản Gia Siêu Xe 1:1</option>
+            <option value="maintenance">🔧 Đặt Lịch Bảo Dưỡng / Kỹ Thuật Chuẩn Hãng</option>
+            <option value="tradein">🔄 Định Giá & Ký Gửi Siêu Xe</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Mẫu Xe Trải Nghiệm</label>
+          <select id="consultCarSelect" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+            <optgroup label="Porsche Motorsport">
+              <option value="Porsche 911 GT3 (992)">Porsche 911 GT3 (992)</option>
+              <option value="Porsche 911 Dakar">Porsche 911 Dakar</option>
+              <option value="Porsche Taycan Turbo S">Porsche Taycan Turbo S</option>
+              <option value="Porsche 718 Cayman GT4">Porsche 718 Cayman GT4</option>
+              <option value="Porsche Panamera GTS">Porsche Panamera GTS</option>
+              <option value="Porsche Macan GTS">Porsche Macan GTS</option>
+              <option value="Porsche Cayenne Turbo GT">Porsche Cayenne Turbo GT</option>
+            </optgroup>
+            <optgroup label="BMW M & Luxury">
+              <option value="BMW XM (2026)">BMW XM (2026) M Hybrid</option>
+              <option value="BMW M4 Competition">BMW M4 Competition Coupe</option>
+              <option value="BMW 3 Series (330i)">BMW 3 Series Sedan (330i M Sport)</option>
+              <option value="BMW X7 M60i">BMW X7 M60i xDrive</option>
+              <option value="BMW M5 Competition">BMW M5 Competition</option>
+              <option value="BMW M2 Coupe">BMW M2 Coupe</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Họ và Tên</label>
+            <input type="text" id="consultName" required placeholder="VD: Nguyễn Thành Đạt" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Số Điện Thoại</label>
+            <input type="tel" id="consultPhone" required placeholder="090x xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Ghi Chú Hoặc Địa Điểm Nhận Xe</label>
+          <textarea id="consultNotes" rows="2" placeholder="VD: Giao xe lái thử tại Thảo Điền Quận 2 vào thứ Bảy..." class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="button" onclick="closeConsultationModal()" class="px-5 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 font-bold hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer">
+            Hủy Bỏ
+          </button>
+          <button type="submit" class="flex-1 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black transition shadow-lg shadow-blue-500/25 flex items-center justify-center gap-1.5 cursor-pointer">
+            <span data-i18n="modal_btn_submit">Xác Nhận Đăng Ký Cố Vấn VIP</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOAN & FINANCIAL CALCULATOR MODAL
+       ===================================================================== -->
+  <div id="loanCalcModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl bg-white dark:bg-[#111318] rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-white/15 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button type="button" onclick="closeLoanCalculatorModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white flex items-center justify-center font-bold text-sm transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest mb-2 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          CAR:IF FINANCIAL PLANNING
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-black dark:text-white tracking-tight"><span data-i18n="modal_loan_title">Bảng Dự Toán Trả Góp & Sở Hữu Siêu Xe</span></h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1"><span data-i18n="modal_loan_desc">Ước tính hạn mức vay đến 85%, tỷ lệ trả trước và chi phí gốc lãi hàng tháng theo tiêu chuẩn ngân hàng đối tác.</span></p>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Giá Trị Xe (VNĐ)</label>
+          <input type="number" id="calcCarPrice" value="17990000000" oninput="calculateLoan()" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-mono font-bold text-sm focus:outline-none focus:border-emerald-500">
+          <div class="flex gap-2 mt-2">
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=2199000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">2.2 Tỷ (BMW 3)</button>
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=10990000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">11 Tỷ (BMW XM)</button>
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=17990000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">18 Tỷ (911 GT3)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Tỷ Lệ Trả Trước (%)</label>
+            <select id="calcDownPercent" onchange="calculateLoan()" class="w-full px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none">
+              <option value="20">20% (Tối thiểu)</option>
+              <option value="30" selected>30% (Khuyên dùng)</option>
+              <option value="50">50% (Cân bằng)</option>
+              <option value="70">70% (An toàn)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Thời Hạn Vay (Tháng)</label>
+            <select id="calcTermMonths" onchange="calculateLoan()" class="w-full px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none">
+              <option value="12">12 tháng (1 năm)</option>
+              <option value="24">24 tháng (2 năm)</option>
+              <option value="36">36 tháng (3 năm)</option>
+              <option value="48">48 tháng (4 năm)</option>
+              <option value="60" selected>60 tháng (5 năm)</option>
+              <option value="84">84 tháng (7 năm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Lãi Suất Ưu Đãi (%/năm)</label>
+          <input type="number" id="calcInterestRate" step="0.1" value="7.5" oninput="calculateLoan()" class="w-full px-4 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-mono focus:outline-none">
+        </div>
+
+        <!-- Result Box -->
+        <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900/80 border border-neutral-200 dark:border-white/10 space-y-2 font-mono">
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Số Tiền Trả Trước (Xe):</span>
+            <span class="font-bold text-black dark:text-white" id="calcResDownPayment">5.397.000.000 đ</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Số Tiền Vay Ngân Hàng:</span>
+            <span class="font-bold text-blue-600 dark:text-blue-400" id="calcResLoanAmount">12.593.000.000 đ</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Ước Tính Trả Góp / Tháng:</span>
+            <span class="font-extrabold text-emerald-600 dark:text-emerald-400 text-sm" id="calcResMonthlyPayment">252.337.887 đ</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-neutral-200 dark:border-white/10">
+            <span class="text-neutral-700 dark:text-neutral-300 font-bold">Tổng Vốn Ban Đầu (Kèm Thuế Trước Bạ):</span>
+            <span class="font-black text-black dark:text-white text-sm" id="calcResTotalUpfront">7.216.000.000 đ</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" onclick="closeLoanCalculatorModal();openConsultationModal('finance')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-1.5 cursor-pointer">
+            <span data-i18n="modal_loan_btn_apply">Đăng Ký Hồ Sơ Vay Ưu Đãi Này</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js?v=8.0"></script>
+</body>
+</html>

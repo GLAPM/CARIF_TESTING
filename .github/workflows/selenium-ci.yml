@@ -1,0 +1,91 @@
+name: CARIF Selenium CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      test_group:
+        description: "Test group to run"
+        required: true
+        default: full
+        type: choice
+        options:
+          - full
+          - smoke
+
+permissions:
+  contents: read
+
+jobs:
+  selenium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TEST_GROUP: ${{ inputs.test_group || 'full' }}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Start CARIF services
+        run: docker compose up -d --build mysql backend web
+
+      - name: Wait for CARIF health
+        shell: bash
+        run: |
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1/api/public/health; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "CARIF services did not become healthy."
+          docker compose logs
+          exit 1
+
+      - name: Run Selenium tests
+        working-directory: automation-test
+        shell: bash
+        run: |
+          if [ "$TEST_GROUP" = "smoke" ]; then
+            mvn test -Dheadless=true \
+              -Dtestng.suite=testng-smoke.xml \
+              -Dcarif.baseUrl=http://127.0.0.1
+          else
+            mvn test -Dheadless=true \
+              -Dtestng.suite=testng-login-register.xml \
+              -Dcarif.baseUrl=http://127.0.0.1
+          fi
+
+      - name: Upload TestNG reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-testng-${{ env.TEST_GROUP }}
+          path: |
+            automation-test/test-output/**
+          if-no-files-found: warn
+
+      - name: Upload Docker logs
+        if: failure()
+        run: docker compose logs > docker-compose.log
+
+      - name: Upload Docker logs artifact
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-logs
+          path: docker-compose.log
+          if-no-files-found: warn
+
+      - name: Stop CARIF services
+        if: always()
+        run: docker compose down -v

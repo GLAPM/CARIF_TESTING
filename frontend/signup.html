@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo Tài Khoản Mới | CAR:IF Showroom Porsche &amp; BMW</title>
+  <link rel="icon" type="image/png" href="./assets/images/logo/Logo Web.png">
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Identity Services (OAuth 2.0) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            carif: {
+              black: '#0B0D10',
+              silver: '#E5E7EB',
+              charcoal: '#15171E',
+              porsche: '#C41525',
+              bmw: '#0066B1'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=8.0">
+
+  <style>
+    /* Left column metallic silver & luxury studio backdrop */
+    .silver-metallic-canvas {
+      background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(0, 102, 177, 0.08) 0%, transparent 50%),
+                  linear-gradient(145deg, #F3F4F6 0%, #E5E7EB 50%, #D1D5DB 100%);
+    }
+    body.dark .silver-metallic-canvas {
+      background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 85%, rgba(0, 102, 177, 0.15) 0%, transparent 50%),
+                  linear-gradient(145deg, #161820 0%, #0F1116 50%, #08090C 100%);
+    }
+
+    /* Floating Glass Card styling matching reference photo */
+    .floating-glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12),
+                  0 0 0 1px rgba(0, 0, 0, 0.04),
+                  0 12px 24px -8px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.dark .floating-glass-card {
+      background: rgba(22, 25, 34, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7),
+                  0 0 0 1px rgba(255, 255, 255, 0.05),
+                  0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Small floating accent pills */
+    .floating-pill {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+    body.dark .floating-pill {
+      background: rgba(26, 30, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 15px 30px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Input focus & luxury smoothness */
+    .signup-input {
+      background-color: #FAFAFA;
+      border: 1px solid #E5E7EB;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.dark .signup-input {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .signup-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #0B0D10;
+      box-shadow: 0 0 0 3px rgba(11, 13, 16, 0.08);
+    }
+    body.dark .signup-input:focus {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Subtle subtle car breathing animation */
+    @keyframes carFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-car-float {
+      animation: carFloat 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-[#0B0C10] text-neutral-900 dark:text-neutral-100 min-h-screen font-sans selection:bg-neutral-900 selection:text-white transition-colors duration-300">
+
+  <!-- =====================================================================
+       SPLIT-SCREEN SIGN UP CONTAINER
+       ===================================================================== -->
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+
+    <!-- ===================================================================
+         CỘT BÊN TRÁI: KHỐI HIỂN THỊ TRỰC QUAN (50% DESKTOP - TỰ ẨN TRÊN MOBILE)
+         =================================================================== -->
+    <div class="hidden lg:flex lg:w-1/2 p-4 xl:p-6 flex-col">
+      <div class="silver-metallic-canvas rounded-[24px] xl:rounded-[28px] border border-neutral-300/70 dark:border-white/10 w-full h-full flex flex-col justify-between p-8 xl:p-12 relative overflow-hidden shadow-xl">
+        
+        <!-- Background Subtle Grid / Dots Overlay -->
+        <div class="absolute inset-0 bg-[radial-gradient(#9ca3af_1px,transparent_1px)] dark:bg-[radial-gradient(#4b5563_1px,transparent_1px)] [background-size:24px_24px] opacity-25 pointer-events-none"></div>
+
+        <!-- 1. GÓC TRÊN CÙNG: LOGO CARIF & BADGE ĐẶC QUYỀN -->
+        <div class="relative z-10 flex items-center justify-between">
+          <a href="index.html" class="flex items-center gap-3 group" title="Về trang chủ CAR:IF Showroom">
+            <!-- CARIF Logo (Dynamic Dark/Light) -->
+            <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-8 xl:h-9 w-auto object-contain block dark:hidden">
+            <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF" class="h-8 xl:h-9 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+          </a>
+
+          <!-- CAR:IF Concierge Badge -->
+          <div class="floating-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs font-semibold text-neutral-700 dark:text-neutral-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="tracking-wide">CAR:IF Concierge 24/7</span>
+          </div>
+        </div>
+
+        <!-- 2. Ở GIỮA: FLOATING GLASS CARD (CHỌN CẤU HÌNH NHANH PORSCHE & BMW) -->
+        <div class="relative z-10 my-auto py-6">
+          
+          <!-- Accent Tag -->
+          <div class="inline-flex mb-3">
+            <div class="floating-pill px-3 py-1.5 rounded-2xl flex items-center gap-2 text-[11px] font-bold text-neutral-800 dark:text-neutral-200 shadow-sm transform -rotate-1">
+              <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              <span>CAR:IF Exclusive Showroom 2026</span>
+            </div>
+          </div>
+
+          <!-- The Central Floating Glass Card -->
+          <div class="floating-glass-card rounded-2xl xl:rounded-3xl p-6 xl:p-7 relative max-w-[490px]">
+            
+            <!-- Card Header: Porsche & BMW Tabs -->
+            <div class="flex items-center gap-2 mb-5 p-1 bg-neutral-200/60 dark:bg-black/40 rounded-xl w-fit">
+              <!-- Tab Porsche -->
+              <button type="button" id="btnTabPorsche" onclick="switchCarPreview('porsche')"
+                class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 bg-white dark:bg-neutral-800 text-black dark:text-white shadow-sm cursor-pointer">
+                <img src="./assets/images/logo/porsche_crest_brand.png" alt="Porsche" class="w-4 h-4 object-contain">
+                <span>Porsche</span>
+              </button>
+
+              <!-- Tab BMW -->
+              <button type="button" id="btnTabBmw" onclick="switchCarPreview('bmw')"
+                class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer">
+                <img src="./assets/images/logo/bmw_logo.svg" alt="BMW" class="w-4 h-4 object-contain">
+                <span>BMW M Power</span>
+              </button>
+            </div>
+
+            <!-- Vehicle Visual + Specs Content Block -->
+            <div class="space-y-4">
+              <!-- Vehicle Name & Tagline -->
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 id="cardCarTitle" class="text-lg xl:text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
+                    Porsche 911 GT3 RS (992)
+                  </h3>
+                  <p id="cardCarDesc" class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    Động cơ 4.0L Boxer nạp khí tự nhiên, vòng tua cực đại 9.000 rpm.
+                  </p>
+                </div>
+                <!-- 0-100 km/h Badge -->
+                <div class="text-right flex-shrink-0">
+                  <div id="cardCarAccel" class="text-lg xl:text-xl font-black text-neutral-900 dark:text-white tracking-tight font-mono">
+                    3.2s
+                  </div>
+                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
+                    0-100 km/h
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vehicle Image (Breathing/Floating) -->
+              <div class="relative py-2 flex items-center justify-center overflow-hidden h-36">
+                <!-- Soft Glow behind car -->
+                <div id="cardGlow" class="absolute w-48 h-20 bg-rose-500/20 rounded-full blur-2xl pointer-events-none transition-all duration-500"></div>
+                <img id="cardCarImg" src="./assets/images/porsche/Porches911_GT3_hero.png" alt="Porsche 911 GT3 RS"
+                  class="h-32 xl:h-36 w-auto object-contain relative z-10 animate-car-float transition-all duration-500 drop-shadow-xl"
+                  onerror="this.src='./assets/images/porsche/Porches Taycan.png'">
+              </div>
+
+              <!-- Highlight Specs Pills -->
+              <div class="grid grid-cols-3 gap-2 pt-1 border-t border-neutral-200/60 dark:border-white/10 text-center">
+                <div class="p-2 rounded-xl bg-neutral-100/70 dark:bg-white/5">
+                  <div id="cardSpec1" class="text-xs font-bold text-neutral-900 dark:text-white">525 HP</div>
+                  <div class="text-[9.5px] text-neutral-400 font-medium">Công suất</div>
+                </div>
+                <div class="p-2 rounded-xl bg-neutral-100/70 dark:bg-white/5">
+                  <div id="cardSpec2" class="text-xs font-bold text-neutral-900 dark:text-white">DRS Aero</div>
+                  <div class="text-[9.5px] text-neutral-400 font-medium">Khí động học</div>
+                </div>
+                <div class="p-2 rounded-xl bg-neutral-100/70 dark:bg-white/5">
+                  <div id="cardSpec3" class="text-xs font-bold text-neutral-900 dark:text-white">PDK 7 Cấp</div>
+                  <div class="text-[9.5px] text-neutral-400 font-medium">Hộp số kép</div>
+                </div>
+              </div>
+
+              <!-- CAR:IF Feature Tags -->
+              <div class="flex items-center gap-2 pt-1 text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-neutral-200/50 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                  🏁 Đặt Lịch Lái Thử VIP
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-neutral-200/50 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                  🎨 Cá Nhân Hóa 3D
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-neutral-200/50 dark:bg-white/5 border border-neutral-200/50 dark:border-white/5">
+                  🛡️ Bảo Hành Chính Hãng
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Right Floating Pill -->
+          <div class="flex justify-end mt-3 pr-4">
+            <div class="floating-pill px-3 py-1.5 rounded-xl flex items-center gap-2 text-[11px] font-bold text-neutral-800 dark:text-neutral-200 shadow-sm transform rotate-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+              <span>Showroom CAR:IF • Nhập Khẩu Chính Hãng</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. GÓC DƯỚI CÙNG: SLOGAN LỚN SANG TRỌNG -->
+        <div class="relative z-10 pt-4">
+          <h2 class="text-2xl xl:text-3xl font-serif font-bold text-neutral-900 dark:text-white leading-tight tracking-tight">
+            Một chạm tới đặc quyền cầm lái Porsche & BMW
+          </h2>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2 font-medium">
+            Trung tâm phân phối siêu xe chính hãng • Bàn giao VIP tận nhà • Concierge 1:1 trọn đời.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         CỘT BÊN PHẢI: FORM ĐĂNG KÝ (NỀN TRẮNG TINH TẾ - CĂN GIỮA GỌN GÀNG)
+         =================================================================== -->
+    <div class="w-full lg:w-1/2 min-h-screen flex flex-col justify-between p-6 sm:p-10 xl:p-16 relative">
+      
+      <!-- Top Action Bar: Back Link + Theme & Language Switch -->
+      <div class="w-full max-w-[440px] mx-auto flex items-center justify-between pt-2 pb-6">
+        <!-- Back to Home -->
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Trang chủ</span>
+        </a>
+
+        <!-- Controls: Lang & Theme Switch -->
+        <div class="flex items-center gap-3">
+          <!-- Lang switch -->
+          <div class="lang-switch text-xs">
+            <button id="btnLangEn" class="lang-btn">EN</button>
+            <button id="btnLangVi" class="lang-btn active">VI</button>
+          </div>
+
+          <!-- Theme toggle -->
+          <button id="themeSwitchBtn" class="luxury-theme-toggle" type="button" aria-label="Toggle Theme" title="Chuyển chế độ sáng/tối">
+            <span class="theme-toggle-knob">
+              <svg class="toggle-moon-svg" viewBox="0 0 24 24">
+                <path d="M 12 3 A 9 9 0 0 0 12 21 A 7 7 0 0 1 12 3 Z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Form Content (Bố cục chuẩn ảnh mẫu) -->
+      <div class="w-full max-w-[440px] mx-auto my-auto py-4">
+        
+        <!-- Form Header -->
+        <div class="mb-6">
+          <h1 id="signupHeading" class="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-white tracking-tight">
+            Tạo tài khoản mới
+          </h1>
+          <p id="signupSubheading" class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1.5">
+            Trải nghiệm đặc quyền cấu hình xe và đặt lịch lái thử.
+          </p>
+        </div>
+
+        <!-- Checkbox: Send me tips, updates and offers -->
+        <div class="mb-6">
+          <label class="flex items-center gap-2.5 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer select-none">
+            <input type="checkbox" id="signupNewsletter" checked
+              class="w-4 h-4 rounded border-neutral-300 dark:border-neutral-700 text-black dark:text-white focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white cursor-pointer">
+            <span id="signupNewsletterLabel">Nhận thông tin ra mắt xe mới, ưu đãi VIP & sự kiện kín</span>
+          </label>
+        </div>
+
+        <!-- Alert Notification (if any) -->
+        <div id="signupAlert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+
+        <!-- Signup Form -->
+        <form id="signupForm" onsubmit="handleSignupSubmit(event)" autocomplete="off" class="space-y-4">
+          
+          <!-- Trường 1: Họ và tên -->
+          <div>
+            <label for="signupName" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
+              Họ và tên
+            </label>
+            <input type="text" id="signupName" name="carif_reg_name" required autocomplete="off"
+              placeholder="Nguyễn Văn A"
+              class="signup-input w-full px-4 py-3 rounded-xl text-sm placeholder-neutral-400">
+          </div>
+
+          <!-- Trường 2: Email + Gửi mã OTP Gmail -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="signupEmail" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                Email (Gmail xác thực OTP)
+              </label>
+              <span id="otpVerifiedBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold">
+                ✓ Đã xác thực Gmail
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="email" id="signupEmail" name="carif_reg_email" required autocomplete="off"
+                readonly onfocus="this.removeAttribute('readonly')"
+                placeholder="email@gmail.com"
+                class="signup-input flex-1 min-w-0 px-4 py-3 rounded-xl text-sm placeholder-neutral-400">
+              <button type="button" id="btnSendOtp" onclick="handleSendSignupOtp()"
+                class="shrink-0 px-3.5 py-3 rounded-xl bg-neutral-900 hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black text-xs font-bold transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+                Gửi mã OTP
+              </button>
+            </div>
+
+            <!-- Ô nhập 6 chữ số OTP & Đếm ngược 60s -->
+            <div id="otpVerificationBox" class="hidden mt-2.5 p-3 rounded-xl bg-neutral-100/80 dark:bg-white/5 border border-neutral-200 dark:border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-neutral-600 dark:text-neutral-300">Nhập mã OTP 6 chữ số từ Gmail</span>
+                <span id="otpCountdownText" class="font-mono font-bold text-amber-600 dark:text-amber-400">Gửi lại sau 60s</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" id="signupOtpCode" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code"
+                  placeholder="• • • • • •"
+                  class="signup-input flex-1 px-3.5 py-2.5 rounded-lg text-center font-mono text-base font-bold tracking-[0.4em] placeholder-neutral-400">
+                <button type="button" id="btnVerifyOtp" onclick="handleVerifySignupOtp()"
+                  class="shrink-0 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer disabled:opacity-50">
+                  Xác thực OTP
+                </button>
+              </div>
+              <p id="otpInlineMsg" class="hidden text-[11px] font-medium"></p>
+            </div>
+          </div>
+
+          <!-- Trường 3: Số điện thoại -->
+          <div>
+            <label for="signupPhone" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
+              Số điện thoại
+            </label>
+            <input type="tel" id="signupPhone" name="carif_reg_phone" required autocomplete="off"
+              placeholder="0901 234 567 hoặc +84901234567"
+              class="signup-input w-full px-4 py-3 rounded-xl text-sm placeholder-neutral-400">
+            <p class="mt-1 text-[11px] text-neutral-400 dark:text-neutral-500">Hỗ trợ đầu 0 hoặc +84, tự động chuẩn hóa SMS quốc tế (+84).</p>
+          </div>
+
+          <!-- Trường 4: Mật khẩu (kèm icon ẩn/hiện) -->
+          <div>
+            <label for="signupPassword" class="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
+              Mật khẩu
+            </label>
+            <div class="relative">
+              <input type="password" id="signupPassword" name="carif_reg_password" required autocomplete="new-password"
+                readonly onfocus="this.removeAttribute('readonly')"
+                placeholder="Tối thiểu 6 ký tự"
+                class="signup-input w-full pl-4 pr-11 py-3 rounded-xl text-sm placeholder-neutral-400">
+              
+              <!-- Eye Toggle Icon -->
+              <button type="button" onclick="togglePasswordEye('signupPassword', this)"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-black dark:hover:text-white transition cursor-pointer"
+                aria-label="Ẩn/Hiện mật khẩu">
+                <!-- Eye slash icon initially -->
+                <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- THANH ĐO ĐỘ MẠNH MẬT KHẨU (PASSWORD STRENGTH METER) -->
+            <div id="passwordStrengthContainer" class="mt-2.5 p-3 rounded-xl bg-neutral-100/70 dark:bg-white/5 border border-neutral-200/60 dark:border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-neutral-500 dark:text-neutral-400 font-medium" data-i18n-pwd-label>Độ mạnh mật khẩu:</span>
+                <span id="strengthLabel" class="font-bold text-neutral-400 dark:text-neutral-500 transition-colors">Chưa nhập</span>
+              </div>
+              
+              <!-- 4 Segment Progress Bars -->
+              <div class="grid grid-cols-4 gap-1.5 h-1.5">
+                <div id="strBar1" class="h-full rounded-full bg-neutral-200 dark:bg-white/10 transition-all duration-300"></div>
+                <div id="strBar2" class="h-full rounded-full bg-neutral-200 dark:bg-white/10 transition-all duration-300"></div>
+                <div id="strBar3" class="h-full rounded-full bg-neutral-200 dark:bg-white/10 transition-all duration-300"></div>
+                <div id="strBar4" class="h-full rounded-full bg-neutral-200 dark:bg-white/10 transition-all duration-300"></div>
+              </div>
+
+              <!-- Criteria checklist (subtle pills) -->
+              <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 pt-1 text-[10.5px] text-neutral-400 dark:text-neutral-500 font-medium border-t border-neutral-200/50 dark:border-white/5">
+                <div id="critLength" class="flex items-center gap-1.5 transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600 transition-colors"></span>
+                  <span data-i18n-crit-len>Tối thiểu 8 ký tự</span>
+                </div>
+                <div id="critUpperLower" class="flex items-center gap-1.5 transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600 transition-colors"></span>
+                  <span data-i18n-crit-case>Chữ hoa & chữ thường</span>
+                </div>
+                <div id="critNumber" class="flex items-center gap-1.5 transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600 transition-colors"></span>
+                  <span data-i18n-crit-num>Có ít nhất 1 chữ số (0-9)</span>
+                </div>
+                <div id="critSpecial" class="flex items-center gap-1.5 transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600 transition-colors"></span>
+                  <span data-i18n-crit-sym>Ký tự đặc biệt (!@#$...)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Điều khoản & Chính sách -->
+          <div class="pt-1">
+            <p class="text-[11.5px] text-neutral-400 dark:text-neutral-500 leading-relaxed">
+              Bằng việc đăng ký, bạn đồng ý với 
+              <a href="about.html" class="underline hover:text-black dark:hover:text-white transition">Chính sách bảo mật</a> 
+              và 
+              <a href="about.html" class="underline hover:text-black dark:hover:text-white transition">Điều khoản dịch vụ</a> 
+              của CAR:IF.
+            </p>
+          </div>
+
+          <!-- NÚT CHÍNH: MỞ KHÓA SAU KHI XÁC THỰC OTP GMAIL -->
+          <div class="space-y-1.5 pt-1">
+            <button type="submit" id="btnSubmit" disabled
+              class="w-full py-3.5 px-6 rounded-xl bg-[#0B0D10] hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.99] flex items-center justify-center gap-2 cursor-not-allowed opacity-50 mt-1 disabled:opacity-50 disabled:cursor-not-allowed">
+              <span id="btnSubmitText">Đăng ký ngay</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+            <p id="submitLockHint" class="text-[11px] text-center text-amber-600 dark:text-amber-400 font-medium">
+              🔒 Vui lòng gửi và xác thực mã OTP 6 chữ số qua Gmail để mở khóa nút Đăng ký ngay.
+            </p>
+          </div>
+
+          <!-- ĐƯỜNG KẺ CHIA "hoặc" -->
+          <div class="relative flex items-center justify-center py-2">
+            <div class="border-t border-neutral-200 dark:border-white/10 w-full"></div>
+            <span id="signupOrDivider" class="bg-white dark:bg-[#0B0C10] px-3 text-xs text-neutral-400 font-medium">
+              hoặc đăng ký với
+            </span>
+          </div>
+
+          <!-- Single Centered Real Google OAuth Button -->
+          <div id="googleSignInContainer" class="flex justify-center items-center min-h-[44px]"></div>
+
+        </form>
+
+        <!-- CUỐI CÙNG: ĐÃ CÓ TÀI KHOẢN? ĐĂNG NHẬP -->
+        <div class="mt-8 text-center text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+          <span id="signupHasAccount">Đã có tài khoản?</span>
+          <a href="login.html" id="signupLoginLink" class="font-bold text-neutral-900 dark:text-white hover:underline ml-1">
+            Đăng nhập
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Simple bottom footnote on mobile/desktop -->
+      <div class="w-full max-w-[440px] mx-auto text-center text-[11px] text-neutral-400 dark:text-neutral-600 pb-2">
+        © 2026 CAR:IF Showroom. All Rights Reserved.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       SCRIPTS: AUTH SESSION MANAGER + SIGNUP & GOOGLE OAUTH LOGIC
+       ===================================================================== -->
+  <script src="./assets/js/auth.js"></script>
+  <script>
+    // Tab switching for Floating Glass Card
+    const carData = {
+      porsche: {
+        title: "Porsche 911 GT3 RS (992)",
+        desc: "Động cơ 4.0L Boxer nạp khí tự nhiên, vòng tua cực đại 9.000 rpm.",
+        accel: "3.2s",
+        img: "./assets/images/porsche/Porches911_GT3_hero.png",
+        glow: "rgba(244, 63, 94, 0.22)",
+        spec1: "525 HP",
+        spec2: "DRS Aero",
+        spec3: "PDK 7 Cấp"
+      },
+      bmw: {
+        title: "BMW M4 Competition Coupe (G82)",
+        desc: "Động cơ 3.0L S58 M TwinPower Turbo, dẫn động thông minh M xDrive.",
+        accel: "3.5s",
+        img: "./assets/images/bmw/2025-bmw-4-series-m4-coupe-model-trim-8852744b0ed8-600x300.png",
+        glow: "rgba(0, 102, 177, 0.22)",
+        spec1: "530 HP",
+        spec2: "M Carbon",
+        spec3: "M xDrive"
+      }
+    };
+
+    function switchCarPreview(brand) {
+      const data = carData[brand];
+      if (!data) return;
+
+      const btnPorsche = document.getElementById('btnTabPorsche');
+      const btnBmw = document.getElementById('btnTabBmw');
+
+      if (brand === 'porsche') {
+        btnPorsche.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 bg-white dark:bg-neutral-800 text-black dark:text-white shadow-sm cursor-pointer";
+        btnBmw.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer";
+      } else {
+        btnBmw.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 bg-white dark:bg-neutral-800 text-black dark:text-white shadow-sm cursor-pointer";
+        btnPorsche.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-2 text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer";
+      }
+
+      document.getElementById('cardCarTitle').textContent = data.title;
+      document.getElementById('cardCarDesc').textContent = data.desc;
+      document.getElementById('cardCarAccel').textContent = data.accel;
+      
+      const img = document.getElementById('cardCarImg');
+      img.style.opacity = '0';
+      img.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        img.src = data.img;
+        img.style.opacity = '1';
+        img.style.transform = 'scale(1)';
+      }, 150);
+
+      document.getElementById('cardGlow').style.backgroundColor = data.glow;
+      document.getElementById('cardSpec1').textContent = data.spec1;
+      document.getElementById('cardSpec2').textContent = data.spec2;
+      document.getElementById('cardSpec3').textContent = data.spec3;
+    }
+
+    // Toggle Password Eye Icon
+    function togglePasswordEye(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`;
+      } else {
+        input.type = 'password';
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>`;
+      }
+    }
+
+    // Theme Switch (Light Mode Default)
+    const themeSwitchBtn = document.getElementById('themeSwitchBtn');
+    let currentTheme = localStorage.getItem('carif_login_theme') || 'light';
+
+    function applyTheme(theme) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      localStorage.setItem('carif_login_theme', currentTheme);
+      if (currentTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.remove('dark');
+      }
+    }
+    applyTheme(currentTheme);
+
+    if (themeSwitchBtn) {
+      themeSwitchBtn.addEventListener('click', () => {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        if (typeof renderGoogleOAuthButton === 'function') {
+          renderGoogleOAuthButton();
+        }
+      });
+    }
+
+    // Lang Switch
+    const btnLangEn = document.getElementById('btnLangEn');
+    const btnLangVi = document.getElementById('btnLangVi');
+    let currentLang = localStorage.getItem('dream_drive_lang') || 'vi';
+
+    const SIGNUP_I18N = {
+      vi: {
+        title: 'Tạo Tài Khoản Mới | CAR:IF Showroom Porsche & BMW',
+        heading: 'Tạo tài khoản mới',
+        sub: 'Trải nghiệm đặc quyền cấu hình xe và đặt lịch lái thử.',
+        newsletter: 'Nhận thông tin ra mắt xe mới, ưu đãi VIP & sự kiện kín',
+        submit: 'Đăng ký ngay',
+        divider: 'hoặc đăng ký với',
+        hasAcc: 'Đã có tài khoản?',
+        loginLink: 'Đăng nhập'
+      },
+      en: {
+        title: 'Create VIP Account | CAR:IF Showroom Porsche & BMW',
+        heading: 'Create VIP Account',
+        sub: 'Unlock bespoke 3D vehicle configurations and private track-day bookings.',
+        newsletter: 'Receive exclusive model launches, VIP privileges & private track events',
+        submit: 'Create Account',
+        divider: 'or register with',
+        hasAcc: 'Already have an account?',
+        loginLink: 'Sign In'
+      }
+    };
+
+    function setLanguage(lang) {
+      if (typeof updatePasswordStrength === 'function') setTimeout(updatePasswordStrength, 50);
+      currentLang = lang;
+      localStorage.setItem('dream_drive_lang', lang);
+      const t = SIGNUP_I18N[lang] || SIGNUP_I18N.vi;
+      document.title = t.title;
+      if (document.getElementById('signupHeading')) document.getElementById('signupHeading').textContent = t.heading;
+      if (document.getElementById('signupSubheading')) document.getElementById('signupSubheading').textContent = t.sub;
+      if (document.getElementById('signupNewsletterLabel')) document.getElementById('signupNewsletterLabel').textContent = t.newsletter;
+      if (document.getElementById('btnSubmitText')) document.getElementById('btnSubmitText').textContent = t.submit;
+      if (document.getElementById('signupOrDivider')) document.getElementById('signupOrDivider').textContent = t.divider;
+      if (document.getElementById('signupHasAccount')) document.getElementById('signupHasAccount').textContent = t.hasAcc;
+      if (document.getElementById('signupLoginLink')) document.getElementById('signupLoginLink').textContent = t.loginLink;
+
+      if (lang === 'vi') {
+        btnLangVi.classList.add('active');
+        btnLangEn.classList.remove('active');
+      } else {
+        btnLangEn.classList.add('active');
+        btnLangVi.classList.remove('active');
+      }
+    }
+    setLanguage(currentLang);
+
+    if (btnLangEn && btnLangVi) {
+      btnLangEn.addEventListener('click', () => setLanguage('en'));
+      btnLangVi.addEventListener('click', () => setLanguage('vi'));
+    }
+
+    
+    // =========================================================================
+    // PASSWORD STRENGTH METER LOGIC & REALTIME VALIDATION
+    // =========================================================================
+    const pwdInput = document.getElementById('signupPassword');
+    if (pwdInput) {
+      pwdInput.addEventListener('input', updatePasswordStrength);
+    }
+
+    function checkPasswordStrength(password) {
+      const criteria = {
+        length: password.length >= 8,
+        upperLower: /[a-z]/.test(password) && /[A-Z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[^a-zA-Z0-9]/.test(password)
+      };
+
+      let score = 0;
+      if (criteria.length) score++;
+      if (criteria.upperLower) score++;
+      if (criteria.number) score++;
+      if (criteria.special) score++;
+
+      return { score, criteria };
+    }
+
+    function updatePasswordStrength() {
+      if (!pwdInput) return;
+      const val = pwdInput.value;
+      const label = document.getElementById('strengthLabel');
+      const b1 = document.getElementById('strBar1');
+      const b2 = document.getElementById('strBar2');
+      const b3 = document.getElementById('strBar3');
+      const b4 = document.getElementById('strBar4');
+
+      const cLength = document.getElementById('critLength');
+      const cUpperLower = document.getElementById('critUpperLower');
+      const cNumber = document.getElementById('critNumber');
+      const cSpecial = document.getElementById('critSpecial');
+
+      const defaultBarClass = 'h-full rounded-full bg-neutral-200 dark:bg-white/10 transition-all duration-300';
+      if (b1) b1.className = defaultBarClass;
+      if (b2) b2.className = defaultBarClass;
+      if (b3) b3.className = defaultBarClass;
+      if (b4) b4.className = defaultBarClass;
+
+      const isVi = (currentLang === 'vi');
+
+      if (!val) {
+        if (label) {
+          label.textContent = isVi ? 'Chưa nhập' : 'Not entered';
+          label.className = 'font-bold text-neutral-400 dark:text-neutral-500 transition-colors';
+        }
+        updateCriteriaItem(cLength, false);
+        updateCriteriaItem(cUpperLower, false);
+        updateCriteriaItem(cNumber, false);
+        updateCriteriaItem(cSpecial, false);
+        return;
+      }
+
+      const { score, criteria } = checkPasswordStrength(val);
+
+      // Update check dots
+      updateCriteriaItem(cLength, criteria.length);
+      updateCriteriaItem(cUpperLower, criteria.upperLower);
+      updateCriteriaItem(cNumber, criteria.number);
+      updateCriteriaItem(cSpecial, criteria.special);
+
+      // Level 1: Weak (1 criterion met or very short)
+      if (score <= 1) {
+        if (label) {
+          label.textContent = isVi ? 'Yếu' : 'Weak';
+          label.className = 'font-bold text-rose-500 transition-colors';
+        }
+        if (b1) b1.className = 'h-full rounded-full bg-rose-500 shadow-xs shadow-rose-500/30 transition-all duration-300';
+      }
+      // Level 2: Medium / Fair
+      else if (score === 2) {
+        if (label) {
+          label.textContent = isVi ? 'Trung bình' : 'Medium';
+          label.className = 'font-bold text-amber-500 transition-colors';
+        }
+        if (b1) b1.className = 'h-full rounded-full bg-amber-500 transition-all duration-300';
+        if (b2) b2.className = 'h-full rounded-full bg-amber-500 transition-all duration-300';
+      }
+      // Level 3: Good / Strong
+      else if (score === 3) {
+        if (label) {
+          label.textContent = isVi ? 'Khá mạnh' : 'Strong';
+          label.className = 'font-bold text-teal-500 transition-colors';
+        }
+        if (b1) b1.className = 'h-full rounded-full bg-teal-500 transition-all duration-300';
+        if (b2) b2.className = 'h-full rounded-full bg-teal-500 transition-all duration-300';
+        if (b3) b3.className = 'h-full rounded-full bg-teal-500 transition-all duration-300';
+      }
+      // Level 4: Very Strong / VIP Secure
+      else if (score >= 4) {
+        if (label) {
+          label.textContent = isVi ? 'Rất mạnh • Chuẩn bảo mật VIP' : 'Very Strong • VIP Secure';
+          label.className = 'font-bold text-emerald-500 transition-colors';
+        }
+        if (b1) b1.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+        if (b2) b2.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+        if (b3) b3.className = 'h-full rounded-full bg-emerald-500 transition-all duration-300';
+        if (b4) b4.className = 'h-full rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/40 transition-all duration-300';
+      }
+    }
+
+    function updateCriteriaItem(el, isValid) {
+      if (!el) return;
+      const dot = el.querySelector('span:first-child');
+      if (isValid) {
+        el.classList.remove('text-neutral-400', 'dark:text-neutral-500');
+        el.classList.add('text-emerald-600', 'dark:text-emerald-400', 'font-semibold');
+        if (dot) {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-xs shadow-emerald-500/50';
+        }
+      } else {
+        el.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'font-semibold');
+        el.classList.add('text-neutral-400', 'dark:text-neutral-500');
+        if (dot) {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-300 dark:bg-neutral-600';
+        }
+      }
+    }
+
+    // Clear any browser pre-filled credentials & manage Gmail OTP verification state
+    let isEmailOtpVerified = false;
+    let verifiedEmailAddress = '';
+    let verifiedOtpCode = '';
+    let otpCooldownTimer = null;
+
+    function updateSubmitUnlockState() {
+      const submitBtn = document.getElementById('btnSubmit');
+      const hint = document.getElementById('submitLockHint');
+      const badge = document.getElementById('otpVerifiedBadge');
+      if (!submitBtn) return;
+
+      if (isEmailOtpVerified) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        submitBtn.classList.add('cursor-pointer');
+        if (hint) hint.classList.add('hidden');
+        if (badge) badge.classList.remove('hidden');
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        submitBtn.classList.remove('cursor-pointer');
+        if (hint) hint.classList.remove('hidden');
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function setOtpInlineMsg(type, msg) {
+      const el = document.getElementById('otpInlineMsg');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      const clsMap = {
+        success: 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400',
+        error: 'text-[11px] font-semibold text-rose-600 dark:text-rose-400',
+        info: 'text-[11px] font-semibold text-sky-600 dark:text-sky-400'
+      };
+      el.className = clsMap[type] || clsMap.info;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function startSignupOtpCountdown(seconds = 60) {
+      const sendBtn = document.getElementById('btnSendOtp');
+      const countText = document.getElementById('otpCountdownText');
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+
+      let remaining = seconds;
+      if (sendBtn) sendBtn.disabled = true;
+      const renderTick = () => {
+        if (sendBtn) sendBtn.textContent = `Gửi lại (${remaining}s)`;
+        if (countText) countText.textContent = `Gửi lại mã sau ${remaining}s • OTP hiệu lực 3 phút`;
+      };
+      renderTick();
+
+      otpCooldownTimer = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(otpCooldownTimer);
+          otpCooldownTimer = null;
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Gửi lại OTP';
+          }
+          if (countText) countText.textContent = 'Có thể gửi lại mã mới • OTP hiệu lực 3 phút';
+        } else {
+          renderTick();
+        }
+      }, 1000);
+    }
+
+    async function handleSendSignupOtp() {
+      const emailEl = document.getElementById('signupEmail');
+      const sendBtn = document.getElementById('btnSendOtp');
+      const otpBox = document.getElementById('otpVerificationBox');
+      const otpInput = document.getElementById('signupOtpCode');
+      const alertBox = document.getElementById('signupAlert');
+
+      const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = 'Vui lòng nhập địa chỉ Gmail / Email hợp lệ trước khi gửi OTP.';
+        alertBox.classList.remove('hidden');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
+      isEmailOtpVerified = false;
+      verifiedEmailAddress = '';
+      verifiedOtpCode = '';
+      updateSubmitUnlockState();
+      alertBox.classList.add('hidden');
+      if (sendBtn) {
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'Đang gửi...';
+      }
+
+      try {
+        const res = await window.CarifAuth.sendEmailOtp(email, 'REGISTER');
+        if (otpBox) otpBox.classList.remove('hidden');
+        if (otpInput) {
+          otpInput.value = '';
+          otpInput.disabled = false;
+          otpInput.focus();
+        }
+        const verifyBtn = document.getElementById('btnVerifyOtp');
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Xác thực OTP';
+        }
+        setOtpInlineMsg('info', res.message || `Đã gửi mã OTP 6 chữ số tới ${email}.`);
+        startSignupOtpCountdown(res.resendCooldownSeconds || 60);
+      } catch (err) {
+        if (sendBtn) {
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Gửi mã OTP';
+        }
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = (err && err.message) || 'Không thể gửi mã OTP qua Gmail.';
+        alertBox.classList.remove('hidden');
+      }
+    }
+
+    async function handleVerifySignupOtp() {
+      const emailEl = document.getElementById('signupEmail');
+      const otpInput = document.getElementById('signupOtpCode');
+      const verifyBtn = document.getElementById('btnVerifyOtp');
+
+      const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+      const otp = otpInput ? otpInput.value.trim() : '';
+
+      if (!/^\d{6}$/.test(otp)) {
+        setOtpInlineMsg('error', 'Vui lòng nhập đúng 6 chữ số OTP nhận được trong Gmail.');
+        if (otpInput) otpInput.focus();
+        return;
+      }
+
+      if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'Đang kiểm tra...';
+      }
+
+      try {
+        await window.CarifAuth.verifyEmailOtp(email, otp);
+        isEmailOtpVerified = true;
+        verifiedEmailAddress = email;
+        verifiedOtpCode = otp;
+        updateSubmitUnlockState();
+        setOtpInlineMsg('success', '✓ Xác thực Gmail thành công! Nút Đăng ký ngay đã được mở khóa.');
+        if (verifyBtn) verifyBtn.textContent = 'Đã xác thực ✓';
+        if (otpInput) otpInput.disabled = true;
+      } catch (err) {
+        isEmailOtpVerified = false;
+        updateSubmitUnlockState();
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Xác thực OTP';
+        }
+        setOtpInlineMsg('error', (err && err.message) || 'Mã OTP không đúng hoặc đã hết hạn.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const eEl = document.getElementById('signupEmail');
+      const pEl = document.getElementById('signupPassword');
+      if (eEl && eEl.value === 'warehouse@carif.vn') eEl.value = '';
+      if (pEl && pEl.value === '123456') pEl.value = '';
+      if (eEl) {
+        eEl.addEventListener('input', () => {
+          const current = eEl.value.trim().toLowerCase();
+          if (isEmailOtpVerified && current !== verifiedEmailAddress) {
+            isEmailOtpVerified = false;
+            verifiedEmailAddress = '';
+            verifiedOtpCode = '';
+            updateSubmitUnlockState();
+            const otpInput = document.getElementById('signupOtpCode');
+            const verifyBtn = document.getElementById('btnVerifyOtp');
+            if (otpInput) otpInput.disabled = false;
+            if (verifyBtn) {
+              verifyBtn.disabled = false;
+              verifyBtn.textContent = 'Xác thực OTP';
+            }
+            setOtpInlineMsg('info', 'Email đã thay đổi. Vui lòng gửi & xác thực lại mã OTP mới.');
+          }
+        });
+      }
+      updateSubmitUnlockState();
+    });
+
+    // Handle Signup Form Submit (POST http://localhost:8080/api/auth/register)
+    async function handleSignupSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('signupPhone').value.trim();
+      const password = document.getElementById('signupPassword').value;
+
+      const alertBox = document.getElementById('signupAlert');
+      const submitBtn = document.getElementById('btnSubmit');
+      const btnText = document.getElementById('btnSubmitText');
+
+      if (!isEmailOtpVerified || email !== verifiedEmailAddress) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = 'Vui lòng gửi và xác thực mã OTP Gmail trước khi hoàn tất đăng ký.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!name || !email || !phone || !password) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = 'Vui lòng điền đầy đủ tất cả các trường thông tin.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      if (password.length < 6) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = 'Mật khẩu phải có tối thiểu 6 ký tự.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      let normalizedPhone;
+      try {
+        normalizedPhone = window.CarifAuth && typeof window.CarifAuth.normalizeVietnamPhone === 'function'
+          ? window.CarifAuth.normalizeVietnamPhone(phone)
+          : phone;
+      } catch (phoneErr) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = phoneErr.message || 'Số điện thoại Việt Nam không hợp lệ.';
+        alertBox.classList.remove('hidden');
+        document.getElementById('signupPhone').focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.textContent = 'Đang tạo tài khoản MySQL...';
+      alertBox.classList.add('hidden');
+
+      try {
+        const result = await window.CarifAuth.register(name, email, normalizedPhone, password, verifiedOtpCode);
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20';
+        alertBox.textContent = '🎉 Đăng ký thành công! Đang chuyển hướng về Showroom CAR:IF...';
+        alertBox.classList.remove('hidden');
+
+        setTimeout(() => {
+          window.location.href = result.redirectUrl || 'index.html';
+        }, 500);
+      } catch (err) {
+        submitBtn.disabled = false;
+        btnText.textContent = (SIGNUP_I18N[currentLang] && SIGNUP_I18N[currentLang].submit) || 'Đăng ký ngay';
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = (err && err.message) || 'Không thể kết nối máy chủ đăng ký. Vui lòng thử lại.';
+        alertBox.classList.remove('hidden');
+      }
+    }
+
+    // Google Identity Services (Real OAuth 2.0 on Signup Page)
+    const GOOGLE_CLIENT_ID =
+      (window.CarifAuth && window.CarifAuth.GOOGLE_CLIENT_ID) ||
+      '759764568177-o1viicfkcfmjup70b3lgoc77qe7fmijm.apps.googleusercontent.com';
+    let googleOAuthInitialized = false;
+
+    function renderGoogleOAuthButton() {
+      const container = document.getElementById('googleSignInContainer');
+      if (!container || !window.google || !google.accounts || !google.accounts.id) {
+        return;
+      }
+      container.innerHTML = '';
+      google.accounts.id.renderButton(container, {
+        theme: currentTheme === 'dark' ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'pill',
+        text: 'signup_with',
+        width: 320
+      });
+    }
+
+    function initGoogleOAuth() {
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        return false;
+      }
+      if (!googleOAuthInitialized) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        googleOAuthInitialized = true;
+      }
+      renderGoogleOAuthButton();
+      return true;
+    }
+    window.addEventListener('load', initGoogleOAuth);
+
+    async function handleGoogleCredential(response) {
+      const alertBox = document.getElementById('signupAlert');
+      const credential = response && response.credential;
+      if (!credential) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = 'Không nhận được Google ID Token hợp lệ.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20';
+      alertBox.textContent = 'Đang xác thực & đăng ký tài khoản Google vào CAR:IF MySQL...';
+      alertBox.classList.remove('hidden');
+
+      try {
+        const result = await window.CarifAuth.loginWithGoogle(credential);
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20';
+        alertBox.textContent = 'Đăng nhập Google thành công! Đang chuyển hướng...';
+        setTimeout(() => {
+          window.location.href = result.redirectUrl || 'index.html';
+        }, 350);
+      } catch (err) {
+        alertBox.className = 'mb-4 p-3 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+        alertBox.textContent = (err && err.message) || 'Lỗi xác thực Google OAuth.';
+        alertBox.classList.remove('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>

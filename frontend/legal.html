@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pháp Lý, Sở Hữu Trí Tuệ & Chính Sách Bảo Mật | CAR:IF Exclusive Showroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=8.0">
+  <style>
+    html { scroll-behavior: smooth; }
+    .legal-section { scroll-margin-top: 96px; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#0B0C10] text-[#111827] dark:text-[#F3F4F6] transition-colors duration-300 pt-[74px]">
+
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION (STICKY GLASSMORPHISM)
+       ===================================================================== -->
+  <header class="sticky-nav bg-white dark:bg-[#0B0C10]">
+    <div class="w-full max-w-[1380px] mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+        <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-9 sm:h-10 w-auto object-contain block dark:hidden" onerror="this.src='./assets/images/logo/logo_web.png'">
+        <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF" class="h-9 sm:h-10 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-neutral-600 dark:text-neutral-300">
+        <a href="index.html" class="hover:text-black dark:hover:text-white transition" data-i18n="nav_home">Trang Chủ</a>
+        <a href="about.html" id="aboutDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_about">Về Chúng Tôi</span><svg id="aboutChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="fleet.html" class="hover:text-black dark:hover:text-white transition" data-i18n="nav_fleet">Đội Xe</a>
+        <a href="brands.html" id="brandsDropdownTrigger" class="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_brands">Thương Hiệu</span><svg id="brandsChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="services.html" id="servicesDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_services">Dịch Vụ</span><svg id="servicesChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="consultation.html" id="consultDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_lease">Tư Vấn Mua Xe</span><svg id="consultChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+          aria-label="Search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+
+        <div class="lang-switch">
+          <button id="btnLangEn" class="lang-btn">EN</button>
+          <button id="btnLangVi" class="lang-btn active">VI</button>
+        </div>
+
+        <button id="themeSwitchBtn" class="luxury-theme-toggle" type="button" aria-label="Toggle Theme" title="Switch Theme">
+          <span class="theme-toggle-knob">
+            <svg class="toggle-moon-svg" viewBox="0 0 24 24"><path d="M 12 3 A 9 9 0 0 0 12 21 A 7 7 0 0 1 12 3 Z" /></svg>
+          </span>
+        </button>
+
+        <a href="login.html" class="hidden sm:inline-flex bg-black dark:bg-white text-white dark:text-black px-5 py-2 rounded-full text-xs font-semibold hover:opacity-90 transition shadow-sm">
+          Đăng Nhập
+        </a>
+
+        <button id="mobileMenuToggleBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center border border-neutral-200 dark:border-white/15 bg-neutral-100/80 dark:bg-white/10 text-black dark:text-white hover:bg-neutral-200 dark:hover:bg-white/20 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Brands Mega Menu -->
+    <div id="brandsMegaMenu" class="brands-mega-menu">
+      <div class="brands-mega-grid">
+        <a href="brand_porsche.html" class="brand-link porsche-link brands-mega-col porsche-col group/porsche">
+          <div class="flex items-center justify-center gap-5 sm:gap-6 transform group-hover/porsche:scale-105 transition-transform duration-300">
+            <img src="./assets/images/logo/porsche_crest_brand.png" alt="Porsche" class="h-16 sm:h-20 translate-y-1 w-auto object-contain filter drop-shadow-md" onerror="this.onerror=null; this.src='./assets/images/logo/porsche_logo.png'">
+            <img src="./assets/images/logo/porsche_text_brand.png" alt="PORSCHE" class="h-5 sm:h-7 w-auto object-contain filter dark:invert">
+          </div>
+          <div class="brands-mega-bar"></div>
+        </a>
+        <a href="brand_bmw.html" class="brand-link bmw-link brands-mega-col bmw-col group/bmw">
+          <div class="flex items-center justify-center gap-5 sm:gap-6 transform group-hover/bmw:scale-105 transition-transform duration-300">
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW" class="h-16 sm:h-20 translate-y-1 w-auto object-contain drop-shadow-md">
+            <img src="./assets/images/logo/bmw_text_brand.png" alt="BMW" class="h-5 sm:h-7 w-auto object-contain filter dark:invert" onerror="this.src='./assets/images/logo/bmw_text_brand.svg'">
+          </div>
+          <div class="brands-mega-bar !bg-[#0066B1]"></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown: About -->
+    <div id="aboutMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 transition flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b1_badge">ESTABLISHED 2016 • VIETNAM</span>
+              <h4 class="text-base font-bold text-black dark:text-white mt-2 mb-2" data-i18n="mega_about_b1_title">Di Sản & Triết Lý CAR:IF</h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b1_desc">Hệ thống phân phối xe sang chính hãng với chuẩn mực trưng bày và phục vụ cá nhân hóa hàng đầu.</p>
+            </div>
+            <a href="about.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-amber-500 transition"><span data-i18n="mega_about_b1_link">Khám Phá Câu Chuyện</span> →</a>
+          </div>
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 transition flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b2_badge">150-POINT QUALITY CHECK</span>
+              <h4 class="text-base font-bold text-black dark:text-white mt-2 mb-2" data-i18n="mega_about_b2_title">Kiểm Định 150 Điểm</h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b2_desc">100% xe trải qua quy trình kiểm tra khắt khe chuẩn quốc tế bằng máy chẩn đoán chính hãng PIWIS & ISTA.</p>
+            </div>
+            <a href="about.html#inspection" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-blue-500 transition"><span data-i18n="mega_about_b2_link">Quy Trình Kiểm Tra</span> →</a>
+          </div>
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 transition flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b3_badge">VIRTUAL & PHYSICAL 3D</span>
+              <h4 class="text-base font-bold text-black dark:text-white mt-2 mb-2" data-i18n="mega_about_b3_title">Kiến Trúc & Studio 3D</h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b3_desc">Không gian trưng bày vô cực tối giản và Studio 3D thời gian thực tương tác 360 độ độc bản.</p>
+            </div>
+            <a href="configurator.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-purple-500 transition"><span data-i18n="mega_about_b3_link">Trải Nghiệm Studio 3D</span> →</a>
+          </div>
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 transition flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400">LEGAL & COMPLIANCE</span>
+              <h4 class="text-base font-bold text-black dark:text-white mt-2 mb-2">Pháp Lý & Bản Quyền</h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">Tuyên bố sở hữu trí tuệ, bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP và quy chế nền tảng.</p>
+            </div>
+            <a href="legal.html#ip" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-emerald-500 transition">Xem Hồ Sơ Pháp Lý →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="servicesMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="services.html" class="text-sm font-bold text-black dark:text-white hover:text-blue-500">Dịch Vụ VIP CAR:IF →</a></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="services.html#delivery" class="text-sm font-bold text-black dark:text-white hover:text-amber-500">Giao Xe Chuyên Dụng 24/7 →</a></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="services.html#detailing" class="text-sm font-bold text-black dark:text-white hover:text-rose-500">Ceramic 9H & Phim PPF →</a></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="legal.html#eula" class="text-sm font-bold text-black dark:text-white hover:text-emerald-500">Hợp Đồng & Bảo Hành →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="consultMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><button type="button" onclick="openLoanCalculatorModal()" class="text-sm font-bold text-black dark:text-white hover:text-blue-500 cursor-pointer">Bảng Tính Trả Góp →</button></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><button type="button" onclick="openConsultationModal('testdrive')" class="text-sm font-bold text-black dark:text-white hover:text-amber-500 cursor-pointer">Đặt Lịch Lái Thử VIP →</button></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="consultation.html" class="text-sm font-bold text-black dark:text-white hover:text-emerald-500">Tư Vấn Phân Bổ Xe Hiếm →</a></div>
+          <div class="p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10"><a href="legal.html#terms" class="text-sm font-bold text-black dark:text-white hover:text-indigo-500">Điều Khoản Sử Dụng →</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO BANNER: LEGAL, INTELLECTUAL PROPERTY & COMPLIANCE CENTER
+       ===================================================================== -->
+  <section class="relative w-full overflow-hidden bg-neutral-950 text-white border-b border-white/10">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.18),transparent_50%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.14),transparent_45%)] pointer-events-none"></div>
+    <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-12 py-16 sm:py-24">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-400 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="legal-vi">TRUNG TÂM PHÁP LÝ, SỞ HỮU TRÍ TUỆ &amp; TUÂN THỦ DỮ LIỆU</span>
+        <span class="legal-en hidden">LEGAL, INTELLECTUAL PROPERTY &amp; DATA COMPLIANCE CENTER</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-4xl leading-[1.15]">
+        <span class="legal-vi">Minh Bạch Pháp Lý, Bảo Hộ Sở Hữu Trí Tuệ &amp; Quyền Riêng Tư Người Dùng</span>
+        <span class="legal-en hidden">Legal Transparency, Intellectual Property Notice &amp; User Privacy Compliance</span>
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base text-neutral-300 max-w-3xl leading-relaxed">
+        <span class="legal-vi">Văn bản pháp lý toàn diện áp dụng cho hệ thống <strong>CAR:IF Exclusive Showroom</strong> — phân định rõ quyền sở hữu trí tuệ đối với nhãn hiệu bên thứ ba (Porsche AG, BMW AG), quyền tác giả phần mềm, bảo vệ dữ liệu cá nhân theo <strong>Nghị định 13/2023/NĐ-CP</strong>, <strong>Luật Sở hữu trí tuệ Việt Nam</strong>, <strong>Luật Giao dịch điện tử 2023</strong> và <strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong>.</span>
+        <span class="legal-en hidden">Comprehensive legal notice governing the <strong>CAR:IF Exclusive Showroom</strong> academic showcase — clearly delineating third-party trademarks (Porsche AG, BMW AG), software copyright, personal data protection under <strong>Vietnam Decree 13/2023/ND-CP</strong>, the <strong>Vietnam Intellectual Property Law</strong>, the <strong>Law on Electronic Transactions 2023</strong>, and consumer protection rules.</span>
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400">
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Phiên bản / Version: 2026.12</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Phạm vi / Scope: Academic &amp; Software Engineering Showcase</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">Liên hệ bản quyền / Takedown: support@carif.vn</span>
+      </div>
+
+      <!-- Quick Navigation Tabs -->
+      <div class="mt-8 flex flex-wrap gap-2.5">
+        <a href="#ip" class="px-4 py-2 rounded-full bg-emerald-500 text-black font-bold text-xs hover:bg-emerald-400 transition">
+          <span class="legal-vi">1. Bản Quyền &amp; Sở Hữu Trí Tuệ</span>
+          <span class="legal-en hidden">1. Intellectual Property &amp; Fair Use</span>
+        </a>
+        <a href="#privacy" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">
+          <span class="legal-vi">2. Chính Sách Bảo Mật (NĐ 13/2023)</span>
+          <span class="legal-en hidden">2. Privacy &amp; Personal Data</span>
+        </a>
+        <a href="#terms" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">
+          <span class="legal-vi">3. Điều Khoản Sử Dụng &amp; An Ninh</span>
+          <span class="legal-en hidden">3. Terms of Use &amp; Security</span>
+        </a>
+        <a href="#eula" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">
+          <span class="legal-vi">4. Quy Chế Báo Giá &amp; Hợp Đồng Mẫu</span>
+          <span class="legal-en hidden">4. EULA &amp; Sample Purchase Terms</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. MAIN LEGAL CONTENT (TWO-COLUMN STICKY TOC + DETAILED CLAUSES)
+       ===================================================================== -->
+  <main class="max-w-[1380px] mx-auto px-6 sm:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- Left Sticky Table of Contents -->
+    <aside class="lg:col-span-4">
+      <div class="lg:sticky lg:top-24 p-6 rounded-3xl bg-neutral-50 dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 space-y-5">
+        <div>
+          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">INDEX • MỤC LỤC PHÁP LÝ</div>
+          <h2 class="text-lg font-extrabold text-black dark:text-white mt-1">
+            <span class="legal-vi">Danh Mục Quy Định Pháp Lý</span>
+            <span class="legal-en hidden">Legal Sections</span>
+          </h2>
+        </div>
+
+        <nav class="space-y-2 text-xs font-semibold">
+          <a href="#ip" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 hover:border-emerald-500 transition">
+            <span>I. Sở Hữu Trí Tuệ &amp; Miễn Trừ Bản Quyền</span>
+            <span class="font-mono text-[10px] text-emerald-500">#ip</span>
+          </a>
+          <a href="#privacy" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 hover:border-blue-500 transition">
+            <span>II. Bảo Mật &amp; Dữ Liệu Cá Nhân</span>
+            <span class="font-mono text-[10px] text-blue-500">#privacy</span>
+          </a>
+          <a href="#terms" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 hover:border-amber-500 transition">
+            <span>III. Điều Khoản Sử Dụng &amp; RBAC</span>
+            <span class="font-mono text-[10px] text-amber-500">#terms</span>
+          </a>
+          <a href="#eula" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 hover:border-purple-500 transition">
+            <span>IV. Hợp Đồng Mẫu &amp; Quy Chế Đặt Cọc</span>
+            <span class="font-mono text-[10px] text-purple-500">#eula</span>
+          </a>
+        </nav>
+
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-2">
+          <div class="font-extrabold text-emerald-700 dark:text-emerald-400">
+            <span class="legal-vi">Tuyên Bố Học Thuật Phi Thương Mại</span>
+            <span class="legal-en hidden">Non-Commercial Academic Notice</span>
+          </div>
+          <p class="text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            <span class="legal-vi">Hệ thống CAR:IF là đồ án tốt nghiệp phục vụ nghiên cứu, giảng dạy và kiểm chứng kỹ thuật phần mềm (Java Spring Boot, MySQL, 3D WebGL, Selenium). Không thực hiện giao dịch thu tiền thật dưới bất kỳ hình thức nào.</span>
+            <span class="legal-en hidden">CAR:IF is an academic graduation project built strictly for software engineering study and demonstration. No real-money payments or commercial vehicle sales are conducted through this demo.</span>
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Detailed Legal Sections -->
+    <div class="lg:col-span-8 space-y-12">
+
+      <!-- ===============================================================
+           SECTION I: INTELLECTUAL PROPERTY & NON-COMMERCIAL DISCLAIMER
+           =============================================================== -->
+      <article id="ip" class="legal-section p-6 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">SECTION I • INTELLECTUAL PROPERTY &amp; FAIR USE</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-black dark:text-white mt-1">
+              <span class="legal-vi">Quyền Sở Hữu Trí Tuệ, Nhãn Hiệu &amp; Miễn Trừ Bản Quyền</span>
+              <span class="legal-en hidden">Intellectual Property, Trademarks &amp; Non-Affiliation Disclaimer</span>
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-bold">Luật SHTT VN &amp; Công ước Berne</span>
+        </div>
+
+        <div class="space-y-5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-vi">
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">1.1. Tính chất học thuật, nghiên cứu &amp; phi thương mại</h3>
+            <p>
+              Nền tảng <strong>CAR:IF Exclusive Showroom</strong> được xây dựng và vận hành phục vụ mục đích <strong>nghiên cứu khoa học, học tập và bảo vệ Đồ án Tốt nghiệp</strong> (Chuyên ngành Phát triển phần mềm – Trường Cao đẳng FPT Polytechnic). Hệ thống hoàn toàn <strong>không hoạt động vì mục đích thương mại</strong>, không mua bán xe thật, không thu phí người dùng, không chạy quảng cáo thương mại và không phát sinh doanh thu tài chính. Việc sử dụng các tài liệu, thông số kỹ thuật công khai và tài nguyên minh họa nằm trong phạm vi ngoại lệ phục vụ giảng dạy, nghiên cứu khoa học không nhằm mục đích thương mại theo quy định tại <strong>Điều 25 Luật Sở hữu trí tuệ Việt Nam</strong> (sửa đổi, bổ sung các năm 2009, 2019, 2022) và tinh thần sử dụng hợp lý của <strong>Công ước Berne</strong>.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">1.2. Công nhận quyền sở hữu nhãn hiệu &amp; kiểu dáng của bên thứ ba</h3>
+            <p>
+              Nhóm phát triển CAR:IF tôn trọng tuyệt đối quyền sở hữu trí tuệ của các nhà sản xuất ô tô, nhiếp ảnh gia, đơn vị báo chí và tác giả mô hình 3D:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5">
+              <li><strong>Nhãn hiệu Porsche:</strong> Tên gọi <em>Porsche®</em>, huy hiệu Porsche Crest, các tên dòng xe <em>911®, GT3®, Dakar®, 718®, Taycan®, Panamera®, Macan®, Cayenne®</em> và tài liệu thông số công khai thuộc quyền sở hữu độc quyền của <strong>Dr. Ing. h.c. F. Porsche AG</strong> (Stuttgart, Cộng hòa Liên bang Đức).</li>
+              <li><strong>Nhãn hiệu BMW:</strong> Tên gọi <em>BMW®</em>, biểu tượng cánh quạt BMW Roundel, phân nhánh hiệu năng cao <em>BMW M®</em>, các dòng xe <em>3 Series®, M2®, M4®, M5®, X7®, XM®</em> và công nghệ <em>TwinPower Turbo®, xDrive®</em> thuộc quyền sở hữu độc quyền của <strong>Bayerische Motoren Werke AG</strong> (Munich, Cộng hòa Liên bang Đức).</li>
+              <li><strong>Tuyên bố không liên kết (Non-Affiliation):</strong> CAR:IF <strong>không phải</strong> đại lý ủy quyền chính thức, nhà nhập khẩu chính hãng, công ty con, chi nhánh hay đối tác thương mại được cấp phép bởi Porsche AG hoặc BMW AG. Việc nhắc tên thương hiệu chỉ mang tính chất <strong>định danh mô tả (Nominative Fair Use)</strong> để minh họa danh mục sản phẩm cho mô hình bài toán phần mềm.</li>
+              <li><strong>Hình ảnh minh họa, mô hình 3D &amp; trích dẫn báo chí:</strong> Các trích dẫn từ <em>Car and Driver</em>, <em>MotorTrend</em>, <em>TopGear</em> giữ nguyên nguồn dẫn; ảnh chân dung khách hàng minh họa sử dụng từ kho ảnh mở (Unsplash License) với mục đích trình diễn giao diện; các tệp 3D <code>.glb</code> chỉ dùng để thử nghiệm trình chiếu WebGL (<code>&lt;model-viewer&gt;</code>) nội bộ, không phân phối lại dưới dạng sản phẩm thương mại hay tệp tài nguyên bán lẻ.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">1.3. Quyền tác giả đối với mã nguồn &amp; kiến trúc phần mềm CAR:IF</h3>
+            <p>
+              Toàn bộ mã nguồn Backend (Spring Boot 3.3.4 / Java 21), thiết kế lược đồ cơ sở dữ liệu quan hệ 14 bảng MySQL 8.0, giao diện tích hợp Frontend, lớp phòng thủ xác thực HMAC-SHA256 / RBAC / WAF / SOC SIEM, quy trình tính chi phí lăn bánh và bộ kịch bản kiểm thử tự động Selenium WebDriver + TestNG thuộc quyền tác giả của <strong>Nhóm thực hiện Đồ án CAR:IF (Lớp SD22341 – FPT Polytechnic Đà Nẵng)</strong> theo quy định về bảo hộ chương trình máy tính tại <strong>Điều 22 Luật Sở hữu trí tuệ Việt Nam</strong>. Mọi hành vi sao chép nguyên trạng để nộp bài hộ, mạo danh tác giả hoặc khai thác thương mại trái phép đều bị nghiêm cấm.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">1.4. Cơ chế tiếp nhận khiếu nại &amp; gỡ bỏ bản quyền (Notice &amp; Takedown)</h3>
+            <p>
+              Chúng tôi không lưu trữ hay khai thác trái phép bất kỳ dữ liệu cá nhân, ảnh riêng tư hoặc tác phẩm có bản quyền của cá nhân nào với mục đích thương mại. Nếu bạn là chủ sở hữu hợp pháp hoặc người đại diện được ủy quyền nhận thấy bất kỳ hình ảnh, mô hình 3D, trích dẫn hoặc nội dung nào trên hệ thống chưa phù hợp hoặc ảnh hưởng đến quyền lợi cá nhân/tổ chức, vui lòng gửi thông báo kèm đường dẫn URL và thông tin chứng minh quyền sở hữu về địa chỉ <a href="mailto:support@carif.vn" class="text-emerald-600 dark:text-emerald-400 font-bold underline">support@carif.vn</a>. Chúng tôi cam kết tiếp nhận, xác minh và <strong>gỡ bỏ hoặc thay thế nội dung trong vòng 24–48 giờ làm việc</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-en hidden">
+          <p><strong>1.1. Non-Commercial Academic Purpose:</strong> CAR:IF Exclusive Showroom is an academic software engineering graduation project created solely for study, technical demonstration, and quality assurance testing (under the educational/research fair-use exceptions of Article 25 of the Vietnam Intellectual Property Law and Article 10 of the Berne Convention). No real-money commerce or paid vehicle brokerage is operated.</p>
+          <p><strong>1.2. Third-Party Trademarks &amp; Non-Affiliation:</strong> All trademarks, emblems, model names, and specifications for <em>Porsche®</em> belong exclusively to <strong>Dr. Ing. h.c. F. Porsche AG</strong>, and those for <em>BMW® / BMW M®</em> belong exclusively to <strong>Bayerische Motoren Werke AG</strong>. CAR:IF is not an authorized dealer, subsidiary, or official partner of either manufacturer; brand names are used strictly in a descriptive, nominative context.</p>
+          <p><strong>1.3. Software Copyright:</strong> Original source code, database schema, RBAC/SOC security modules, and Selenium/TestNG automation suites are authored by Group 4 (Class SD22341, FPT Polytechnic Da Nang) and protected as computer programs under Vietnam IP Law.</p>
+          <p><strong>1.4. Notice &amp; Takedown:</strong> Any individual or rights holder who identifies content requiring attribution adjustment or removal may contact <a href="mailto:support@carif.vn" class="text-emerald-400 font-bold underline">support@carif.vn</a>; verified requests are resolved within 24–48 business hours.</p>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           SECTION II: PRIVACY & PERSONAL DATA PROTECTION (DECREE 13/2023)
+           =============================================================== -->
+      <article id="privacy" class="legal-section p-6 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">SECTION II • PRIVACY &amp; PERSONAL DATA PROTECTION</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-black dark:text-white mt-1">
+              <span class="legal-vi">Chính Sách Bảo Mật &amp; Bảo Vệ Dữ Liệu Cá Nhân</span>
+              <span class="legal-en hidden">Privacy Policy &amp; Personal Data Protection</span>
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400 text-[11px] font-mono font-bold">Nghị định 13/2023/NĐ-CP</span>
+        </div>
+
+        <div class="space-y-5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-vi">
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">2.1. Phạm vi &amp; mục đích thu thập dữ liệu cá nhân</h3>
+            <p>
+              Tuân thủ <strong>Nghị định số 13/2023/NĐ-CP</strong> của Chính phủ về Bảo vệ dữ liệu cá nhân, <strong>Luật An toàn thông tin mạng 2015</strong> và <strong>Luật An ninh mạng 2018</strong>, hệ thống chỉ thu thập các thông tin tối thiểu khi người dùng chủ động nhập và đồng ý:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5">
+              <li><strong>Thông tin định danh tài khoản:</strong> Họ tên, địa chỉ Email (bao gồm xác thực qua mã OTP 6 chữ số hoặc Google Identity OAuth 2.0), và số điện thoại Việt Nam chuẩn hóa theo định dạng E.164 (<code>+84</code>). Đối với tài khoản đăng nhập bằng Google OAuth lần đầu, hệ thống không tự tạo số điện thoại giả và chỉ lưu số điện thoại khi bạn chủ động cung cấp.</li>
+              <li><strong>Thông tin yêu cầu tư vấn &amp; đặt lịch xem xe:</strong> Mẫu xe quan tâm, chi nhánh đại lý lựa chọn (Đà Nẵng, Hà Nội, TP. Hồ Chí Minh), ngày dự kiến xem xe và ghi chú tư vấn để tạo hồ sơ báo giá lăn bánh gửi về email cá nhân.</li>
+              <li><strong>Nhật ký an ninh hệ thống (SOC Telemetry):</strong> Địa chỉ IP truy cập, dấu thời gian, mã sự kiện đăng nhập thất bại, sự kiện khóa tài khoản hoặc truy cập trái phép HTTP 403 được lưu trữ phục vụ phòng chống tấn công Brute-Force, SQL Injection và XSS.</li>
+              <li><strong>Lưu trữ cục bộ trình duyệt (LocalStorage / SessionStorage):</strong> Lưu trạng thái giao diện Sáng/Tối, ngôn ngữ VI/EN và phiên đăng nhập bảo mật.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">2.2. Biện pháp kỹ thuật bảo vệ dữ liệu</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Mật khẩu người dùng được băm một chiều bằng thuật toán <strong>BCrypt (cost factor 10)</strong> trước khi lưu xuống MySQL; hệ thống không lưu và không thể giải mã ngược mật khẩu gốc.</li>
+              <li>Phiên đăng nhập sử dụng Token ký chữ ký số <strong>HMAC-SHA256</strong> có thời hạn hiệu lực (24 giờ) và cơ chế thu hồi tức thì khi đăng xuất hoặc đổi mật khẩu.</li>
+              <li>Mã xác thực <strong>Email OTP 6 chữ số</strong> có hiệu lực giới hạn (3 phút) và phát qua kết nối mã hóa <strong>STARTTLS</strong>.</li>
+              <li>Các trường nhạy cảm (mật khẩu, token) được lọc bỏ/ẩn (<code>[REDACTED]</code>) trước khi ghi nhật ký sự kiện bảo mật SOC.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">2.3. Quyền của chủ thể dữ liệu &amp; cam kết không chia sẻ</h3>
+            <p>
+              CAR:IF cam kết <strong>tuyệt đối không bán, cho thuê hoặc chia sẻ dữ liệu cá nhân</strong> của người dùng cho bất kỳ bên thứ ba nào phục vụ mục đích tiếp thị hoặc thương mại. Theo <strong>Điều 9 Nghị định 13/2023/NĐ-CP</strong>, bạn có đầy đủ quyền được biết, quyền đồng ý/rút lại sự đồng ý, quyền truy cập, chỉnh sửa thông tin cá nhân (bao gồm cập nhật số điện thoại, đặt lại mật khẩu) và quyền yêu cầu xóa dữ liệu bằng cách gửi yêu cầu tới <a href="mailto:support@carif.vn" class="text-blue-600 dark:text-blue-400 font-bold underline">support@carif.vn</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-en hidden">
+          <p><strong>2.1. Data Collection Scope:</strong> In compliance with Vietnam Decree 13/2023/ND-CP on Personal Data Protection, CAR:IF collects only minimum user-provided data required for account authentication (full name, email, optional E.164 <code>+84</code> phone), viewing/quote scheduling, and SOC security telemetry (IP address, failed login lockouts, HTTP 403 audit logs).</p>
+          <p><strong>2.2. Technical Safeguards:</strong> Passwords are one-way hashed using <strong>BCrypt (cost 10)</strong>; sessions rely on <strong>HMAC-SHA256</strong> tokens with expiration and revocation; Email OTP codes expire after 180 seconds over STARTTLS; sensitive credentials are redacted from security logs.</p>
+          <p><strong>2.3. Data Subject Rights &amp; Non-Disclosure:</strong> Personal data is never sold or shared with third parties for marketing. Under Article 9 of Decree 13/2023/ND-CP, users may request access, correction, withdrawal of consent, or erasure at <a href="mailto:support@carif.vn" class="text-blue-400 font-bold underline">support@carif.vn</a>.</p>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           SECTION III: TERMS OF USE, SECURITY & RBAC COMPLIANCE
+           =============================================================== -->
+      <article id="terms" class="legal-section p-6 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">SECTION III • TERMS OF USE &amp; ACCEPTABLE USE</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-black dark:text-white mt-1">
+              <span class="legal-vi">Điều Khoản Sử Dụng &amp; Quy Định An Ninh Hệ Thống</span>
+              <span class="legal-en hidden">Terms of Use &amp; Platform Security Rules</span>
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-mono font-bold">Luật GDĐT 2023 &amp; BLDS 2015</span>
+        </div>
+
+        <div class="space-y-5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-vi">
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">3.1. Điều kiện sử dụng tài khoản &amp; chuẩn hóa thông tin</h3>
+            <p>
+              Người dùng khi đăng ký hoặc gửi yêu cầu tư vấn trên hệ thống cam kết cung cấp thông tin chính xác (đặc biệt là địa chỉ Gmail hợp lệ và số điện thoại di động Việt Nam hợp lệ), tự chịu trách nhiệm bảo mật mật khẩu và mã OTP cá nhân. Hệ thống từ chối các định dạng số điện thoại giả mạo hoặc không hợp lệ (ví dụ chuỗi toàn số 0).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">3.2. Phân quyền RBAC &amp; các hành vi bị nghiêm cấm</h3>
+            <p>
+              Hệ thống áp dụng kiểm soát truy cập theo vai trò (<strong>RBAC</strong>) tách bạch 4 nhóm quyền: <code>CUSTOMER</code>, <code>SALES_CONSULTANT</code>, <code>INVENTORY_MANAGER</code> và <code>SUPER_ADMIN</code>. Khi sử dụng website, người dùng nghiêm cấm thực hiện các hành vi sau:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-1.5">
+              <li>Cố ý vượt rào phân quyền, truy cập trái phép vào cổng quản trị nội bộ (<code>admin.html</code>) hoặc các API quản trị <code>/api/admin/**</code> khi không có thẩm quyền (mọi vi phạm sẽ nhận mã chặn <code>HTTP 403 Forbidden</code> và ghi vết SOC).</li>
+              <li>Thực hiện dò mật khẩu tự động (Brute-Force), gửi tấn công chèn mã <strong>SQL Injection</strong>, <strong>XSS (Cross-Site Scripting)</strong> hoặc giả mạo tiêu đề Token. Hệ thống áp dụng cơ chế tự khóa tài khoản khi sai quá ngưỡng quy định và tự động đưa IP vào danh sách đen tường lửa WAF (<code>ip_blacklist</code>).</li>
+              <li>Sử dụng công cụ thu thập dữ liệu tự động (crawling/scraping) gây quá tải hệ thống hoặc sao chép, phân phối lại nội dung trái phép.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">3.3. Miễn trừ trách nhiệm đối với công cụ ước tính giá &amp; trả góp</h3>
+            <p>
+              Mức giá niêm yết, bảng dự toán chi phí lăn bánh (bao gồm lệ phí trước bạ 10%–12%, phí cấp biển số theo tỉnh/thành phố, phí đăng kiểm và bảo hiểm TNDS bắt buộc) cũng như công cụ tính khoản vay trả góp trên website chỉ mang tính chất <strong>tham khảo và mô phỏng</strong>. Các thông số và chính sách thuế phí thực tế có thể thay đổi theo quy định của cơ quan Nhà nước và thông báo chính thức tại từng thời điểm.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-en hidden">
+          <p><strong>3.1. Account Integrity:</strong> Users agree to provide accurate contact information (valid email and Vietnamese phone number) and safeguard their credentials and OTP codes. Fabricated phone inputs are automatically rejected.</p>
+          <p><strong>3.2. RBAC &amp; Prohibited Conduct:</strong> Access is strictly segregated across <code>CUSTOMER</code>, <code>SALES_CONSULTANT</code>, <code>INVENTORY_MANAGER</code>, and <code>SUPER_ADMIN</code>. Brute-force attempts, SQLi/XSS payloads, token tampering, and unauthorized calls to <code>/api/admin/**</code> trigger automated <code>403 Forbidden</code> logging, account lockouts, and WAF IP blacklisting.</p>
+          <p><strong>3.3. Calculation Disclaimer:</strong> Displayed MSRP figures, regional rolling-tax estimates, and loan calculators are illustrative references only and subject to prevailing statutory tax and fee regulations.</p>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           SECTION IV: EULA, ALLOCATION & SAMPLE PURCHASE AGREEMENT
+           =============================================================== -->
+      <article id="eula" class="legal-section p-6 sm:p-10 rounded-3xl bg-neutral-50 dark:bg-[#12141C] border border-neutral-200 dark:border-white/10 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 dark:border-white/10 pb-4">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">SECTION IV • ALLOCATION POLICY &amp; SAMPLE CONTRACT</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-black dark:text-white mt-1">
+              <span class="legal-vi">Quy Chế Đặt Lịch, Đặt Cọc &amp; Điều Khoản Hợp Đồng Mẫu</span>
+              <span class="legal-en hidden">Viewing Reservation, Allocation Policy &amp; Sample Purchase Terms</span>
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-400 text-[11px] font-mono font-bold">Luật Thương mại &amp; Bảo vệ NTD 2023</span>
+        </div>
+
+        <div class="space-y-5 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-vi">
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">4.1. Bản chất của yêu cầu báo giá &amp; giữ xe trực tuyến</h3>
+            <p>
+              Việc khách hàng nhấn gửi yêu cầu trên Modal <em>Nhận Báo Giá &amp; Đặt Lịch Xem Xe</em> hoặc trang <em>Cấu Hình 3D</em> chỉ tạo ra một <strong>phiếu ghi nhận nhu cầu tư vấn (Lead &amp; Quotation Request)</strong> trong môi trường mô phỏng. Nền tảng web <strong>không thực hiện trừ tiền tự động</strong> qua thẻ Visa, MasterCard, PayPal hay AMEX và <strong>không ràng buộc nghĩa vụ thanh toán tài chính</strong> cho đến khi các bên ký kết hợp đồng văn bản hợp pháp theo quy định của Bộ luật Dân sự 2015 và Luật Thương mại 2005.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-black dark:text-white mb-1.5">4.2. Khung điều khoản mẫu cho giao dịch mua bán &amp; bàn giao xe theo số VIN</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Định danh số khung (VIN) &amp; Kiểm định 150 điểm:</strong> Trong quy trình nghiệp vụ chuẩn của CAR:IF, mỗi xe bàn giao được gắn đích danh một mã số khung VIN duy nhất trong kho và kèm biên bản kiểm định kỹ thuật 150 điểm minh bạch tình trạng sơn, động cơ, hệ thống điện và lốp xe.</li>
+              <li><strong>Thời hạn giữ suất &amp; hoàn cọc:</strong> Khoản đặt cọc (nếu phát sinh trên hợp đồng chính thức) chỉ dùng để giữ quyền ưu tiên đối với số VIN đã chọn. Trường hợp xe bàn giao không đúng cấu hình màu sắc, phiên bản hoặc không đạt chuẩn kiểm định cam kết, khách hàng có quyền từ chối nhận xe và được hoàn trả 100% giá trị đặt cọc theo quy định của <strong>Luật Bảo vệ quyền lợi người tiêu dùng 2023</strong>.</li>
+              <li><strong>Hậu mãi &amp; Giải quyết tranh chấp:</strong> Mọi tranh chấp (nếu có) trước hết được giải quyết thông qua thương lượng hòa giải trên tinh thần thiện chí; trường hợp không đạt thỏa thuận, một trong các bên có quyền đưa vụ việc ra Tòa án nhân dân có thẩm quyền tại Việt Nam giải quyết theo pháp luật hiện hành.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed legal-en hidden">
+          <p><strong>4.1. Nature of Online Requests:</strong> Submitting a quote, viewing appointment, or 3D allocation request records an advisory inquiry only. This web platform does not charge Visa, MasterCard, PayPal, or AMEX cards automatically and creates no binding financial obligation without a duly executed written contract.</p>
+          <p><strong>4.2. Sample VIN Allocation &amp; Consumer Protection:</strong> Standard CAR:IF workflow pairs each vehicle order with a unique chassis VIN and a 150-point inspection report. Under the Vietnam Law on Protection of Consumers' Rights 2023, any discrepancy between delivered specification and contracted specification entitles the buyer to full deposit refund. Disputes are resolved amicably first or before competent courts in Vietnam.</p>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       4. UNIFIED FOOTER
+       ===================================================================== -->
+  <footer id="footer" class="w-full p-0 relative flex flex-col justify-between overflow-hidden text-white bg-black select-none">
+    <img src="./assets/images/showroom/footer_porsche_bg.jpg" alt="Porsche GT Racing Track"
+      class="absolute inset-0 w-full h-full object-cover object-center z-0 filter brightness-95">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/92 backdrop-blur-[2px] z-10"></div>
+
+    <div class="relative z-20 w-full max-w-[1380px] mx-auto px-6 sm:px-12 pt-16 pb-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start my-auto">
+      <div>
+        <h4 class="footer-link-heading" data-i18n="footer_links_head">Liên Kết</h4>
+        <nav class="flex flex-col">
+          <a href="index.html" class="footer-link" data-i18n="nav_home">Trang Chủ</a>
+          <a href="fleet.html" class="footer-link" data-i18n="nav_fleet">Đội Xe</a>
+          <a href="services.html" class="footer-link" data-i18n="nav_services">Dịch Vụ</a>
+          <a href="consultation.html" class="footer-link" data-i18n="nav_lease">Tư Vấn Mua Xe</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 class="footer-link-heading" data-i18n="nav_brands">Thương Hiệu</h4>
+        <nav class="flex flex-col">
+          <a href="brand_porsche.html" class="footer-link" data-i18n="footer_brand_porsche">75 Năm Porsche</a>
+          <a href="brand_bmw.html" class="footer-link" data-i18n="footer_brand_bmw">Di Sản BMW M</a>
+          <a href="brands.html" class="footer-link" data-i18n="brands_view_all">Tất Cả Thương Hiệu</a>
+          <a href="configurator.html" class="footer-link">3D Car Configurator</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 class="footer-link-heading" data-i18n="footer_support_head">Hỗ Trợ &amp; Pháp Lý</h4>
+        <nav class="flex flex-col">
+          <a href="about.html" class="footer-link" data-i18n="nav_about">Về Chúng Tôi</a>
+          <a href="legal.html#ip" class="footer-link" data-i18n="footer_ip">Sở Hữu Trí Tuệ &amp; Bản Quyền</a>
+          <a href="legal.html#eula" class="footer-link" data-i18n="footer_eula">Hợp Đồng Mua Bán Xe</a>
+          <a href="legal.html#privacy" class="footer-link" data-i18n="footer_privacy">Chính Sách Bảo Mật</a>
+          <a href="legal.html#terms" class="footer-link" data-i18n="footer_terms">Điều Khoản Sử Dụng</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 sm:pt-2">
+        <a href="mailto:support@carif.vn" class="social-circle-btn" title="Email CAR:IF">
+          <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="Facebook">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.688 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z"></path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="Instagram">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 text-xs text-white/80 space-y-2">
+        <h3 class="text-base font-extrabold text-white tracking-wide">CAR:IF</h3>
+        <p>Đà Nẵng: 123 Võ Nguyên Giáp, Sơn Trà</p>
+        <p>Hà Nội: 88 Lý Thường Kiệt, Hoàn Kiếm</p>
+        <p>TP.HCM: 29 Lê Duẩn, Quận 1</p>
+        <p>Hotline: <a href="tel:19008888" class="text-white font-bold hover:underline">1900 8888</a></p>
+        <p>Email: <a href="mailto:support@carif.vn" class="text-white font-bold hover:underline">support@carif.vn</a></p>
+      </div>
+    </div>
+
+    <div class="relative z-20 w-full border-t border-neutral-200 dark:border-white/10 bg-white dark:bg-black/85 dark:backdrop-blur-md py-3.5 px-6 sm:px-12 shadow-md dark:shadow-none transition-colors duration-300">
+      <div class="w-full max-w-[1380px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-neutral-800 dark:text-neutral-300">
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+          <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-6 w-auto object-contain block dark:hidden" onerror="this.src='./assets/images/logo/logo_web.png'">
+          <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF" class="h-6 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-neutral-700 dark:text-neutral-300 font-semibold">
+          <a href="../docs/slides.html" class="text-rose-600 dark:text-rose-400 hover:underline font-bold" data-i18n="footer_slide">Slide Báo Cáo</a>
+          <a href="../docs/diagrams.html" class="text-cyan-600 dark:text-cyan-400 hover:underline font-bold" data-i18n="footer_uml">Sơ Đồ UML</a>
+          <a href="legal.html#eula" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_eula">Hợp Đồng Mua Bán Xe</a>
+          <a href="legal.html#privacy" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_privacy">Chính Sách Bảo Mật</a>
+          <a href="legal.html#terms" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_terms">Điều Khoản Sử Dụng</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="payment-badge text-red-600 dark:text-red-400">●● MC</span>
+          <span class="payment-badge text-blue-700 dark:text-blue-400 font-serif">VISA</span>
+          <span class="payment-badge text-sky-600 dark:text-sky-400">PayPal</span>
+          <span class="payment-badge text-blue-500 dark:text-blue-300">AMEX</span>
+        </div>
+
+        <div class="text-neutral-600 dark:text-neutral-400 font-semibold" data-i18n="footer_designed">
+          Thiết kế &amp; phát triển bởi CAR:IF. Toàn bộ bản quyền được bảo lưu.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/app.js?v=8.0"></script>
+  <script>
+    (function () {
+      function syncLegalLanguage(lang) {
+        const isEn = String(lang || '').toLowerCase() === 'en';
+        document.querySelectorAll('.legal-vi').forEach(el => el.classList.toggle('hidden', isEn));
+        document.querySelectorAll('.legal-en').forEach(el => el.classList.toggle('hidden', !isEn));
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        syncLegalLanguage(localStorage.getItem('dream_drive_lang') || 'vi');
+        const btnEn = document.getElementById('btnLangEn');
+        const btnVi = document.getElementById('btnLangVi');
+        if (btnEn) btnEn.addEventListener('click', () => syncLegalLanguage('en'));
+        if (btnVi) btnVi.addEventListener('click', () => syncLegalLanguage('vi'));
+      });
+    })();
+  </script>
+</body>
+</html>

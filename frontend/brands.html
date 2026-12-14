@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAR:IF - Thương Hiệu Di Sản | Bộ Sưu Tập 75 Năm Porsche & Di Sản BMW (M Power & BMW i)</title>
+  <!-- Tailwind CSS CDN with Dark Mode support -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0A0A0C',
+              dark: '#12141C',
+              lightGray: '#F6F7F9',
+              muted: '#6B7280'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/css/style.css?v=8.0">
+  <style>
+    .brand-story-card {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+    .brand-story-card:hover {
+      transform: translateY(-6px);
+    }
+    .heritage-badge {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body class="bg-white dark:bg-[#0B0C10] text-[#0A0A0C] dark:text-[#F8FAFC] theme-animate pt-[74px]">
+
+  <!-- =====================================================================
+       1. HEADER & NAVIGATION (STICKY GLASSMORPHISM)
+       ===================================================================== -->
+  <header class="sticky-nav">
+    <div class="w-full max-w-[1380px] mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo Web (Dynamic Light/Dark) -->
+      <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+        <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-9 sm:h-10 w-auto object-contain block dark:hidden"
+          onerror="this.src='./assets/images/logo/logo_web.png'">
+        <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF"
+          class="h-9 sm:h-10 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+      </a>
+
+                  <!-- Nav Menu (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-neutral-600 dark:text-neutral-300">
+        <a href="index.html" class="hover:text-black dark:hover:text-white transition" data-i18n="nav_home">Home</a>
+        <a href="about.html" id="aboutDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_about">Về Chúng Tôi</span><svg id="aboutChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="fleet.html" class="hover:text-black dark:hover:text-white transition" data-i18n="nav_fleet">Our Fleet</a>
+        <a href="brands.html" id="brandsDropdownTrigger" class="nav-dropdown-trigger bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 rounded-full font-semibold inline-flex items-center gap-1.5 transition py-1.5 cursor-pointer"><span data-i18n="nav_brands">Car Brands</span><svg id="brandsChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="services.html" id="servicesDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_services">Dịch Vụ</span><svg id="servicesChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="consultation.html" id="consultDropdownTrigger" class="nav-dropdown-trigger inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition py-1.5 cursor-pointer"><span data-i18n="nav_lease">Tư Vấn Mua Xe</span><svg id="consultChevronIcon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+      </nav>
+
+      <!-- Right Action Cluster -->
+      <div class="flex items-center gap-3">
+        <!-- Search Icon Button -->
+        <button type="button"
+          class="w-9 h-9 rounded-full flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer"
+          aria-label="Search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+        <!-- Language Toggle [ VI | EN ] -->
+        <div class="lang-switch">
+          <button id="btnLangEn" class="lang-btn">EN</button>
+          <button id="btnLangVi" class="lang-btn active">VI</button>
+        </div>
+
+        <!-- Theme Toggle [ Custom Luxury Pill Switch ] -->
+        <button id="themeSwitchBtn" class="luxury-theme-toggle" type="button" aria-label="Toggle Theme"
+          title="Switch Theme">
+          <span class="theme-toggle-knob">
+            <svg class="toggle-moon-svg" viewBox="0 0 24 24">
+              <path d="M 12 3 A 9 9 0 0 0 12 21 A 7 7 0 0 1 12 3 Z" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Contact Us Button -->
+        <a href="login.html"
+          class="hidden sm:inline-flex bg-black dark:bg-white text-white dark:text-black px-5 py-2 rounded-full text-xs font-semibold hover:opacity-90 transition shadow-sm"
+          data-i18n="nav_contact">
+          Đăng Nhập
+        </a>
+              <!-- Mobile Menu Toggle (< 1024px) -->
+        <button id="mobileMenuToggleBtn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+          class="lg:hidden w-9 h-9 rounded-full flex items-center justify-center border border-neutral-200 dark:border-white/15 bg-neutral-100/80 dark:bg-white/10 text-black dark:text-white hover:bg-neutral-200 dark:hover:bg-white/20 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Mega Dropdown Menu Panel (Porsche & BMW) -->
+    <!-- Full-Width Luxury Mega Dropdown Menu Panel (Porsche & BMW Models) -->
+    <!-- Full-Width Mega Dropdown Menu Panel (Porsche & BMW) -->
+    <div id="brandsMegaMenu" class="brands-mega-menu">
+      <div class="brands-mega-grid">
+
+        <!-- Left Column: Porsche -->
+        <a href="brand_porsche.html" class="brand-link porsche-link brands-mega-col porsche-col group/porsche">
+          <div
+            class="flex items-center justify-center gap-5 sm:gap-6 transform group-hover/porsche:scale-105 transition-transform duration-300">
+            <!-- Porsche Crest Logo -->
+            <img src="./assets/images/logo/porsche_crest_brand.png" alt="Porsche Crest"
+              class="h-16 sm:h-22 translate-y-1 w-auto object-contain filter drop-shadow-md" onerror="this.onerror=null; this.src='./assets/images/logo/porsche_logo.png'">
+            <!-- Porsche Wordmark -->
+            <img src="./assets/images/logo/porsche_text_brand.png" alt="PORSCHE"
+              class="h-5 sm:h-7 w-auto object-contain filter dark:invert">
+          </div>
+          <!-- Horizontal Accent Bar (matching user's design) -->
+          <div class="brands-mega-bar"></div>
+        </a>
+
+        <!-- Right Column: BMW -->
+        <a href="brand_bmw.html" class="brand-link bmw-link brands-mega-col bmw-col group/bmw">
+          <div
+            class="flex items-center justify-center gap-5 sm:gap-6 transform group-hover/bmw:scale-105 transition-transform duration-300">
+            <!-- BMW Emblem Logo -->
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW Emblem"
+              class="h-16 sm:h-22 translate-y-1 w-auto object-contain drop-shadow-md">
+            <!-- BMW Wordmark (Clean black in Light Mode, white in Dark Mode) -->
+            <img src="./assets/images/logo/bmw_text_brand.png" alt="BMW"
+              class="h-5 sm:h-7 w-auto object-contain filter dark:invert"
+              onerror="this.src='./assets/images/logo/bmw_text_brand.svg'">
+          </div>
+          <!-- Horizontal Accent Bar (BMW Bavarian Blue) -->
+          <div class="brands-mega-bar !bg-[#0066B1]"></div>
+        </a>
+
+      </div>
+    </div>
+  
+    <!-- Mega Dropdown: Về Chúng Tôi (About Us) -->
+    <div id="aboutMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Col 1: Di Sản & Sứ Mệnh -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b1_badge">HERITAGE & VISION</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition" data-i18n="mega_about_b1_title">
+                Di Sản & Sứ Mệnh
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b1_desc">
+                Hơn một thập kỷ kiến tạo chuẩn mực mua sắm ô tô thượng lưu. Tôn vinh hai di sản cơ khí vĩ đại: Porsche Motorsport và BMW M Power.
+              </p>
+            </div>
+            <a href="about.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-amber-500 transition">
+              <span data-i18n="mega_about_b1_link">Khám Phá Di Sản</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 2: Tiêu Chuẩn 150 Điểm -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b2_badge">150-POINT INSPECTION</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition" data-i18n="mega_about_b2_title">
+                Kiểm Định 150 Điểm
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b2_desc">
+                100% xe trải qua quy trình kiểm tra khắt khe chuẩn quốc tế bằng máy chẩn đoán chính hãng PIWIS & ISTA, bảo đảm nguyên bản từng chi tiết.
+              </p>
+            </div>
+            <a href="about.html#inspection" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-blue-500 transition">
+              <span data-i18n="mega_about_b2_link">Quy Trình Kiểm Tra</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 3: Showroom & Studio 3D -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b3_badge">VIRTUAL & PHYSICAL 3D</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition" data-i18n="mega_about_b3_title">
+                Kiến Trúc & Studio 3D
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b3_desc">
+                Không gian trưng bày vô cực tối giản diện tích 3.500m², quầy Cigar Lounge riêng tư và Studio 3D thời gian thực tương tác 360 độ độc bản.
+              </p>
+            </div>
+            <a href="detail_bmw_m4.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-purple-500 transition">
+              <span data-i18n="mega_about_b3_link">Trải Nghiệm Studio 3D</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 4: Dịch Vụ Concierge VIP -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_about_b4_badge">1:1 CONCIERGE CARE</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition" data-i18n="mega_about_b4_title">
+                Quản Gia Siêu Xe 1:1
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_about_b4_desc">
+                Đội ngũ chuyên gia được đào tạo tại Đức đồng hành trọn đời cùng chủ nhân xe: đăng ký biển VIP, cứu hộ chuyên dụng 24/7 và dịch vụ tại gia.
+              </p>
+            </div>
+            <a href="consultation.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-emerald-500 transition">
+              <span data-i18n="mega_about_b4_link">Liên Hệ Cố Vấn VIP</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown: Dịch Vụ (Services) -->
+    <div id="servicesMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Col 1: Bảo Dưỡng Chuẩn Hãng -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_serv_b1_badge">CERTIFIED WORKSHOP</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition" data-i18n="mega_serv_b1_title">
+                Bảo Dưỡng Chuyên Sâu
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_serv_b1_desc">
+                Cầu nâng âm sàn cao cấp, phần mềm quét mã lỗi chính hãng PIWIS 3 & BMW ISTA/D, 100% linh kiện và dầu nhờn OEM nhập khẩu.
+              </p>
+            </div>
+            <a href="services.html#maintenance" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-cyan-500 transition">
+              <span data-i18n="mega_serv_b1_link">Chi Tiết Dịch Vụ</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 2: Vận Chuyển Khép Kín 60 Phút -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_serv_b2_badge">ENCLOSED TRANSPORTER</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition" data-i18n="mega_serv_b2_title">
+                Giao Xe Khép Kín 60 Phút
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_serv_b2_desc">
+                Xe thùng kín thủy lực chuyên dụng phủ nhung, bảo hiểm 100% giá trị xe, giao tận nơi tại tư gia, biệt thự hoặc sân bay trên toàn quốc.
+              </p>
+            </div>
+            <a href="services.html#transport" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-amber-500 transition">
+              <span data-i18n="mega_serv_b2_link">Đội Xe Vận Chuyển</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 3: Detailing & Cá Nhân Hóa -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_serv_b3_badge">BESPOKE DETAILING</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition" data-i18n="mega_serv_b3_title">
+                Ceramic 9H & Phim PPF
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_serv_b3_desc">
+                Dán phim PPF tự phục hồi vết xước của Mỹ, phủ ceramic bóng gương kháng nước, nâng cấp mâm rèn forged, pô Akrapovic và bodykit carbon.
+              </p>
+            </div>
+            <a href="services.html#detailing" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-rose-500 transition">
+              <span data-i18n="mega_serv_b3_link">Gói Detailing VIP</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 4: Thu Đổi & Ký Gửi Siêu Xe -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_serv_b4_badge">TRADE-IN & CONSIGNMENT</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition" data-i18n="mega_serv_b4_title">
+                Thu Cũ Đổi Mới & Ký Gửi
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_serv_b4_desc">
+                Định giá minh bạch theo thuật toán thị trường trong 15 phút, giải ngân trong ngày, nhận ký gửi siêu xe tại showroom phòng kính an ninh tối mật.
+              </p>
+            </div>
+            <button type="button" onclick="openConsultationModal('tradein')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-emerald-500 transition text-left cursor-pointer">
+              <span data-i18n="mega_serv_b4_link">Định Giá Xe Của Bạn</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega Dropdown: Tư Vấn Mua Xe (Purchase Advisory & Financing) -->
+    <div id="consultMegaMenu" class="nav-mega-menu">
+      <div class="max-w-[1380px] mx-auto px-6 sm:px-10 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Col 1: Giải Pháp Tài Chính & Trả Góp -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_cons_b1_badge">FINANCING & LEASING</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition" data-i18n="mega_cons_b1_title">
+                Gói Vay Tài Chính Ưu Đãi
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_cons_b1_desc">
+                Hỗ trợ vay đến 85% giá trị xe, lãi suất ưu đãi cố định liên kết cùng 12 ngân hàng hàng đầu, duyệt hồ sơ bảo mật trong 2 giờ.
+              </p>
+            </div>
+            <button type="button" onclick="openLoanCalculatorModal()" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-blue-500 transition text-left cursor-pointer">
+              <span data-i18n="mega_cons_b1_link">Bảng Tính Trả Góp</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+
+          <!-- Col 2: Đặt Lịch Lái Thử VIP -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_cons_b2_badge">VIP TEST DRIVE</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition" data-i18n="mega_cons_b2_title">
+                Lái Thử Tận Nơi & Trackday
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_cons_b2_desc">
+                Trải nghiệm xe tại tư gia hoặc tham gia các sự kiện chạy thử trên trường đua khép kín cùng huấn luyện viên lái xe thể thao chuyên nghiệp.
+              </p>
+            </div>
+            <button type="button" onclick="openConsultationModal('testdrive')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-amber-500 transition text-left cursor-pointer">
+              <span data-i18n="mega_cons_b2_link">Đặt Lịch Lái Thử VIP</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+
+          <!-- Col 3: Suất Đặt Xe Hiếm Toàn Cầu -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_cons_b3_badge">RARE ALLOCATIONS</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition" data-i18n="mega_cons_b3_title">
+                Săn Đặt Bản Giới Hạn
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_cons_b3_desc">
+                Mạng lưới đối tác toàn cầu cho phép tiếp cận nhanh nhất các suất đặt xe giới hạn: Porsche 911 GT3 RS, Dakar, BMW XM Label Red.
+              </p>
+            </div>
+            <a href="consultation.html#allocations" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-black dark:text-white hover:text-emerald-500 transition">
+              <span data-i18n="mega_cons_b3_link">Danh Mục Xe Hiếm</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+
+          <!-- Col 4: Dự Toán Sở Hữu & Hotline VIP -->
+          <div class="mega-card-item p-5 rounded-2xl bg-neutral-50/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 hover:border-black/20 dark:hover:border-white/30 transition group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-neutral-400" data-i18n="mega_cons_b4_badge">VIP ADVISORY 1:1</span>
+              </div>
+              <h4 class="text-base font-bold text-black dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition" data-i18n="mega_cons_b4_title">
+                Dự Toán & Tư Vấn 1:1
+              </h4>
+              <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed" data-i18n="mega_cons_b4_desc">
+                Bảng kê minh bạch thuế phí lăn bánh, chi phí vận hành 3 năm và hỗ trợ tư vấn trực tiếp qua kênh bảo mật cao cấp hoặc tại VIP Lounge.
+              </p>
+            </div>
+            <a href="tel:19008888" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+              <span data-i18n="mega_cons_b4_link">Hotline VIP: 1900 8888</span>
+              <span class="group-hover:translate-x-1 transition-transform">📞</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  
+</header>
+
+  <!-- =====================================================================
+       2. EDITORIAL HERO: BỘ SƯU TẬP THƯƠNG HIỆU DI SẢN (BRAND AWARENESS COVER)
+       ===================================================================== -->
+  <section class="w-full max-w-[1380px] mx-auto px-6 pt-12 pb-16">
+    <!-- Editorial Eyebrow Tag -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-neutral-100 dark:bg-white/10 border border-neutral-200 dark:border-white/10 mb-6 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+      <span class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-neutral-800 dark:text-neutral-200 heritage-badge" data-i18n="brands_badge">
+        BỘ SƯU TẬP THƯƠNG HIỆU • KỶ NIỆM 75 NĂM PORSCHE & DI SẢN BAVARIA BMW
+      </span>
+    </div>
+
+    <!-- Editorial Lead Title & Subtitle -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+      <div class="lg:col-span-8">
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-black dark:text-white leading-[1.1] mb-4" data-i18n="brands_title">
+          Bộ Sưu Tập Thương Hiệu Di Sản
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-3xl" data-i18n="brands_subtitle">
+          Nơi hai triết lý chế tác siêu xe hàng đầu thế giới hội tụ: Sức mạnh cơ khí chính xác từ Stuttgart và di sản hơn một thế kỷ của biểu tượng biểu tượng cánh quạt xanh xứ Bavaria BMW. Khám phá hành trình di sản kỷ niệm 75 năm Porsche và hơn 100 năm di sản thể thao và công nghệ BMW.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex lg:justify-end gap-3">
+        <a href="fleet.html" class="px-6 py-3 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:scale-105 active:scale-95 transition shadow-lg whitespace-nowrap">
+          Khám Phá Danh Mục Siêu Xe →
+        </a>
+      </div>
+    </div>
+
+    <!-- 4 Heritage Metric Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+      <div class="p-5 rounded-2xl bg-neutral-50 dark:bg-[#141620] border border-neutral-200/80 dark:border-white/10">
+        <div class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white mb-1">75 Năm</div>
+        <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Di Sản Porsche (1948–2023)</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-neutral-50 dark:bg-[#141620] border border-neutral-200/80 dark:border-white/10">
+        <div class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white mb-1">108+ Năm</div>
+        <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Di Sản Xứ Bavaria & M Power</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-neutral-50 dark:bg-[#141620] border border-neutral-200/80 dark:border-white/10">
+        <div class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white mb-1">Munich</div>
+        <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Động Cơ M TwinPower Turbo</div>
+      </div>
+      <div class="p-5 rounded-2xl bg-neutral-50 dark:bg-[#141620] border border-neutral-200/80 dark:border-white/10">
+        <div class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white mb-1">100%</div>
+        <div class="text-xs text-neutral-500 dark:text-neutral-400 font-medium">Xe Nhập Khẩu Chính Hãng</div>
+      </div>
+    </div>
+
+    <!-- Dual Hero Editorial Pillars (Porsche 75th vs BMW Bavaria Heritage) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Pillar 1: Porsche 75th Anniversary -->
+      <div class="brand-story-card group relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/15 bg-black min-h-[460px] flex flex-col justify-end p-8 sm:p-10 shadow-2xl">
+        <img src="./assets/images/showroom/Porsche Việt Nam kỷ niệm 75 năm-anh-3.jpg" alt="Porsche 75 Years Anniversary Vietnam"
+          class="absolute inset-0 w-full h-full object-cover object-center filter brightness-75 group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30"></div>
+
+        <div class="relative z-10">
+          <img src="./assets/images/showroom/porsche_75th_banner_clean.png" alt="75th Porsche" class="h-8 sm:h-9 w-auto object-contain mb-4">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight">
+            Porsche 75 Năm — Khát Vọng Giấc Mơ Thể Thao
+          </h3>
+          <p class="text-xs sm:text-sm text-neutral-300 mb-6 leading-relaxed">
+            Từ chiếc 356 “No. 1” Roadster năm 1948 đến biểu tượng bất tử 911 thế hệ 992 và kỷ nguyên điện hoá Taycan. 75 năm viết lại định luật khí động học và cảm giác lái cơ khí thuần khiết.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#porsche-heritage" class="inline-flex items-center gap-2 text-xs font-bold text-white underline hover:text-red-400 transition">
+              Đọc phóng sự Porsche 75 năm ↓
+            </a>
+            <a href="brand_porsche.html" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold backdrop-blur-md transition shadow-md">
+              Danh Mục 7 Xe Porsche →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 2: BMW 108+ Years Heritage & M Power -->
+      <div class="brand-story-card group relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/15 bg-neutral-950 min-h-[460px] flex flex-col justify-end p-8 sm:p-10 shadow-2xl">
+        <div class="absolute inset-0 z-0 bg-neutral-900 flex items-center justify-center p-6">
+          <img src="./assets/images/showroom/bmw_m4_competition.png" alt="BMW M4 Competition Coupe"
+            class="w-full max-w-md object-contain filter drop-shadow-2xl group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/30"></div>
+        </div>
+
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW" class="h-8 w-auto object-contain">
+            <span class="text-xs uppercase font-mono tracking-widest text-blue-400 font-bold">BMW M POWER</span>
+          </div>
+          
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight">
+            BMW: 108+ Năm Di Sản Xứ Bavaria & Sức Mạnh M Power
+          </h3>
+          <p class="text-xs sm:text-sm text-neutral-300 mb-6 leading-relaxed">
+            Khai sinh từ năm 1916 tại Munich, Bavaria. Biểu tượng tối thượng của niềm vui cầm lái thuần khiết 'Sheer Driving Pleasure' và kỹ nghệ cơ khí thể thao M Motorsport lừng danh.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#bmw-heritage" class="inline-flex items-center gap-2 text-xs font-bold text-white underline hover:text-cyan-400 transition">
+              Đọc phóng sự BMW ↓
+            </a>
+            <a href="brand_bmw.html" class="px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-600 text-black text-xs font-bold backdrop-blur-md transition shadow-md">
+              Danh Mục 6 Xe BMW →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. THE STORYTELLING SCROLL: THE ANNIVERSARY JOURNEY
+       ===================================================================== -->
+  <div class="w-full bg-neutral-50 dark:bg-[#0E1017] border-y border-neutral-200/80 dark:border-white/10 py-20">
+    <div class="w-full max-w-[1380px] mx-auto px-6 space-y-28">
+
+      <!-- CHAPTER 01: PORSCHE -->
+      <section id="porsche-heritage" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold bg-red-600/10 text-red-600 dark:bg-red-500/20 dark:text-red-400">
+            CHƯƠNG 01 • STUTTGART HERITAGE
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white tracking-tight leading-tight">
+            Porsche 75 Năm: Khát Vọng Giấc Mơ Thể Thao
+          </h2>
+          <blockquote class="border-l-4 border-red-600 pl-4 italic text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-serif">
+            “Tôi đã tìm kiếm xung quanh nhưng không thấy chiếc xe trong mơ của mình. Vì vậy tôi quyết định tự chế tạo ra nó.”
+            <span class="block mt-1 font-sans text-xs font-bold not-italic text-neutral-500">— Ferry Porsche, Nhà Sáng Lập</span>
+          </blockquote>
+          <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Trong suốt 75 năm, Porsche đã định hình chuẩn mực của xe thể thao thế giới. Từ khối động cơ boxer 6 xi-lanh hút khí tự nhiên 502 mã lực gầm rú ở 9.000 vòng/phút trên 911 GT3 đến chiếc 911 Dakar đặc biệt mang lá cờ Việt Nam vượt hàng nghìn dặm địa hình hiểm trở — mỗi chiếc xe là một biểu tượng cơ khí đỉnh cao.
+          </p>
+          
+          <div class="p-5 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 space-y-3">
+            <div class="text-xs font-bold text-black dark:text-white uppercase tracking-wider">Các Cột Mốc Kỷ Niệm 75 Năm</div>
+            <div class="text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5">
+              <p>• <strong>1948:</strong> Chiếc Porsche 356 "No. 1" Roadster đầu tiên nhận giấy phép lăn bánh.</p>
+              <p>• <strong>1963:</strong> Huyền thoại Porsche 911 ra đời, mở ra kỷ nguyên xe thể thao bất tử.</p>
+              <p>• <strong>1984:</strong> Chiến thắng ngoạn mục tại giải đua địa hình khắc nghiệt Paris-Dakar.</p>
+              <p>• <strong>2023:</strong> Kỷ niệm 75 năm toàn cầu & sự kiện đặc biệt tại Việt Nam với phiên bản 911 Dakar cắm cờ Tổ quốc.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="fleet.html?brand=porsche" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:scale-105 transition shadow-lg">
+              Xem Danh Mục Mua Xe Porsche →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/10 shadow-2xl bg-black">
+            <img src="./assets/images/showroom/porsche_dakar_vietnam.jpg" alt="Porsche 911 Dakar Vietnam Flag" class="w-full h-[420px] sm:h-[500px] object-cover object-center filter brightness-90">
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-6 text-white">
+              <div class="text-xs font-bold text-red-400 mb-1">BIỂU TƯỢNG ĐẶC BIỆT</div>
+              <h4 class="text-lg font-bold">Porsche 911 Dakar & Lá Cờ Việt Nam Tại Sự Kiện 75 Năm</h4>
+              <p class="text-xs text-neutral-300">Minh chứng cho khả năng vượt mọi giới hạn địa hình trên dải đất hình chữ S.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: BMW SHEER DRIVING PLEASURE -->
+      <section id="bmw-heritage" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="relative rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/10 shadow-2xl bg-neutral-950 p-6 flex items-center justify-center min-h-[420px] sm:min-h-[500px]">
+            <img src="./assets/images/showroom/bmw_xm_label_red.png" alt="BMW XM (2026)" class="w-full max-w-lg object-contain filter drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-6 text-white">
+              <div class="text-xs font-bold text-cyan-400 mb-1">BIỂU TƯỢNG QUYỀN LỰC & ĐẲNG CẤP ĐỨC</div>
+              <h4 class="text-lg font-bold">BMW XM (2026) & Đỉnh Cao Siêu SUV M Hybrid Đương Đại</h4>
+              <p class="text-xs text-neutral-300">Biểu tượng bất khả chiến bại trên mọi cung đường và vị thế thủ lĩnh tối thượng của giới doanh nhân.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6 order-1 lg:order-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold bg-cyan-600/10 text-cyan-600 dark:bg-cyan-500/20 dark:text-cyan-400">
+            CHƯƠNG 02 • SHEER DRIVING PLEASURE
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white tracking-tight leading-tight">
+            BMW: 108+ Năm Niềm Vui Lái Xe & Kỹ Nghệ M Power
+          </h2>
+          <blockquote class="border-l-4 border-cyan-500 pl-4 italic text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-serif">
+            “Freude am Fahren. Niềm vui cầm lái thuần khiết — triết lý danh dự khắc sâu trên từng cỗ máy của BMW.”
+            <span class="block mt-1 font-sans text-xs font-bold not-italic text-neutral-500">— Bayerische Motoren Werke (BMW M)</span>
+          </blockquote>
+          <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Năm 1916, BMW được thành lập tại Munich, đặt nền móng cho những cỗ máy cơ khí chính xác đỉnh cao của nhân loại. Trải qua hơn một thế kỷ, BMW đã trở thành biểu tượng toàn cầu của cảm giác lái thuần khiết, thiết kế thể thao không thỏa hiệp và uy lực đường đua M Motorsport.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 space-y-3">
+            <div class="text-xs font-bold text-black dark:text-white uppercase tracking-wider">Những Dấu Mốc Vàng Son Của BMW</div>
+            <div class="text-xs text-neutral-600 dark:text-neutral-300 space-y-1.5">
+              <p>• <strong>1916:</strong> Khai sinh Bayerische Motoren Werke tại Munich, đặt nền móng cho kỹ nghệ cơ khí chính xác Đức.</p>
+              <p>• <strong>1972:</strong> Thành lập phân nhánh BMW Motorsport (BMW M) với những cỗ máy đua huyền thoại 3.0 CSL và BMW M1.</p>
+              <p>• <strong>1975:</strong> Ra mắt dòng BMW 3 Series đầu tiên — định nghĩa chuẩn mực Sedan thể thao dẫn động cầu sau.</p>
+              <p>• <strong>Hiện tại:</strong> Tiên phong kỷ nguyên siêu SUV M Hybrid với BMW XM (2026), M4 Competition và hệ dẫn động M xDrive thông minh.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="brand_bmw.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold hover:scale-105 transition shadow-lg">
+              Xem Danh Mục 6 Siêu Xe BMW →
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. BỘ SƯU TẬP XE DI SẢN (THE ANNIVERSARY COLLECTION)
+       ===================================================================== -->
+  <section class="w-full max-w-[1380px] mx-auto px-6 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-black dark:text-white tracking-tight mb-3">
+        Các Mẫu Xe Tiêu Biểu Trong Bộ Sưu Tập
+      </h2>
+      <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+        Khám phá các cỗ máy tốc độ và kiệt tác thủ công đại diện cho hai thương hiệu đang sẵn sàng phục vụ tại CAR:IF.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Car 1: 911 GT3 -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-600/10 text-red-600">Track Icon</span>
+            <img src="./assets/images/showroom/porsche_75th_banner_clean.png" alt="75th Porsche" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3">
+            <img src="./assets/images/showroom/porsche_911_gt3.png" alt="Porsche 911 GT3" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">Porsche 911 GT3 (992)</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">502 HP • 0-100: 3.4s • Động cơ 4.0L hút khí tự nhiên 9.000 RPM</p>
+        </div>
+        <a href="detail.html?car=porsche-911-gt3" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+
+      <!-- Car 2: 911 Dakar -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-600/10 text-red-600">All-Terrain Legend</span>
+            <img src="./assets/images/showroom/porsche_75th_banner_clean.png" alt="75th Porsche" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3 overflow-hidden rounded-2xl">
+            <img src="./assets/images/showroom/porsche_dakar_vietnam.jpg" alt="Porsche 911 Dakar" class="w-full h-full object-cover filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">Porsche 911 Dakar</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">473 HP • Giới hạn 2.500 xe toàn cầu • Giá nóc & cản gầm bảo vệ</p>
+        </div>
+        <a href="detail.html?car=porsche-911-dakar" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+
+      <!-- Car 3: Taycan Turbo S -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-600/10 text-red-600">Electric Hyper</span>
+            <img src="./assets/images/showroom/porsche_75th_banner_clean.png" alt="75th Porsche" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3">
+            <img src="./assets/images/showroom/porsche_taycan_cropped.png" alt="Porsche Taycan Turbo S" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">Porsche Taycan Turbo S</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">750 HP • 0-100: 2.8s • Kiến trúc điện áp 800V siêu nạp</p>
+        </div>
+        <a href="detail.html?car=porsche-taycan" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+
+      <!-- Car 4: BMW XM (2026) -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-600/10 text-cyan-600">VIP Off-Road King</span>
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW Logo" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3">
+            <img src="./assets/images/showroom/bmw_xm_label_red.png" alt="BMW XM (2026)" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">BMW XM (2026)</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">653 HP • 4.4L V8 M Hybrid • Khoang VIP Lounge Đẳng Cấp</p>
+        </div>
+        <a href="detail.html?car=bmw-xm-label-red" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+
+      <!-- Car 5: BMW 3 Series Sedan (330i M Sport) -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-600/10 text-cyan-600">Presidential Sedan</span>
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW Logo" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3">
+            <img src="./assets/images/bmw/2021-BMW-3-Series-hero.png" alt="BMW 3 Series Sedan (330i M Sport)" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">BMW 3 Series Sedan (330i M Sport)</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">258 HP • 0-100: 5.8s • M Sport • BMW Curved Display 14.9"</p>
+        </div>
+        <a href="detail.html?car=bmw-3-series" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+
+      <!-- Car 6: BMW M4 Competition Coupe -->
+      <div class="rounded-3xl p-6 bg-neutral-50 dark:bg-[#141620] border border-neutral-200 dark:border-white/10 flex flex-col justify-between hover:shadow-xl transition">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-600/10 text-cyan-600">M Power Coupe</span>
+            <img src="./assets/images/logo/bmw_logo.svg" alt="BMW Logo" class="h-5 w-auto object-contain">
+          </div>
+          <div class="w-full h-44 flex items-center justify-center my-3">
+            <img src="./assets/images/showroom/bmw_m4_competition.png" alt="BMW M4 Competition Coupe" class="max-h-full max-w-full object-contain filter drop-shadow-md">
+          </div>
+          <h3 class="text-lg font-bold text-black dark:text-white mb-1">BMW M4 Competition Coupe (2025)</h3>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-4">510 HP • 0-100 km/h 3.5s • M TwinPower Turbo & M xDrive</p>
+        </div>
+        <a href="detail.html?car=bmw-m4-competition" class="w-full py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-bold text-center hover:opacity-90 transition block">
+          Xem Chi Tiết & Báo Giá
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. AUTOMOTIVE PRESS VERDICTS
+       ===================================================================== -->
+  <section class="w-full bg-neutral-100 dark:bg-[#12141C] border-t border-neutral-200 dark:border-white/10 py-16">
+    <div class="w-full max-w-[1380px] mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white tracking-tight mb-2">
+          Báo Chí & Tạp Chí Danh Tiếng Nói Gì?
+        </h3>
+        <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
+          Đánh giá chân thực từ những cây bút ô tô khắt khe và uy tín hàng đầu thế giới.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 shadow-sm flex flex-col justify-between">
+          <p class="text-xs sm:text-[13px] text-neutral-700 dark:text-neutral-200 leading-relaxed italic mb-4 font-serif">
+            “Porsche 911 GT3 thế hệ 992 là đỉnh cao tuyệt đối của cảm giác lái cơ khí thuần khiết. Động cơ hút khí tự nhiên 9.000 vòng/phút đem lại xúc cảm mà không một siêu xe nào khác có thể sao chép.”
+          </p>
+          <div class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">— Car and Driver Magazine</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 shadow-sm flex flex-col justify-between">
+          <p class="text-xs sm:text-[13px] text-neutral-700 dark:text-neutral-200 leading-relaxed italic mb-4 font-serif">
+            “BMW XM (2026) mang lại đẳng cấp uy thế và độ tĩnh lặng cách âm vượt bậc. Đỉnh cao cơ khí M Hybrid thể hiện trong từng đường nét và sức mạnh động cơ V8.”
+          </p>
+          <div class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">— MotorTrend Editorial</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 shadow-sm flex flex-col justify-between">
+          <p class="text-xs sm:text-[13px] text-neutral-700 dark:text-neutral-200 leading-relaxed italic mb-4 font-serif">
+            “Porsche Taycan chứng minh rằng bước sang kỷ nguyên điện hoá, ADN thể thao và sự chính xác đến từng milimet của người Đức vẫn được gìn giữ vẹn nguyên.”
+          </p>
+          <div class="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">— TopGear Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SECTION "FOOTER & CONTACT"
+       ===================================================================== -->
+    <!-- =====================================================================
+       UNIFIED CAR:IF FOOTER (SEMANTIC <footer> • DARK RACING TRACK)
+       ===================================================================== -->
+  <footer id="footer" class="w-full p-0 relative flex flex-col justify-between overflow-hidden text-white bg-black select-none">
+    <img src="./assets/images/showroom/footer_porsche_bg.jpg" alt="Porsche GT Racing Track"
+      class="absolute inset-0 w-full h-full object-cover object-center z-0 filter brightness-95">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/75 to-black/92 backdrop-blur-[2px] z-10"></div>
+
+    <div class="relative z-20 w-full max-w-[1380px] mx-auto px-6 sm:px-12 pt-16 pb-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 items-start my-auto">
+      <div>
+        <h4 class="footer-link-heading" data-i18n="footer_links_head">Điều Hướng</h4>
+        <nav class="flex flex-col">
+          <a href="index.html" class="footer-link" data-i18n="nav_home">Trang Chủ</a>
+          <a href="fleet.html" class="footer-link" data-i18n="nav_fleet">Đội Xe Kỷ Niệm</a>
+          <a href="services.html" class="footer-link" data-i18n="nav_services">Dịch Vụ VIP</a>
+          <a href="consultation.html" class="footer-link" data-i18n="nav_lease">Tư Vấn Mua Xe</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 class="footer-link-heading" data-i18n="nav_brands">Thương Hiệu</h4>
+        <nav class="flex flex-col">
+          <a href="brand_porsche.html" class="footer-link">75 Năm Porsche</a>
+          <a href="brand_bmw.html" class="footer-link">Di Sản BMW M</a>
+          <a href="brands.html" class="footer-link">Tất Cả Thương Hiệu</a>
+          <a href="configurator.html" class="footer-link">3D Car Configurator</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 class="footer-link-heading" data-i18n="footer_support_head">Hỗ Trợ &amp; Pháp Lý</h4>
+        <nav class="flex flex-col">
+          <a href="about.html" class="footer-link" data-i18n="nav_about">Về CAR:IF Showroom</a>
+          <a href="legal.html#ip" class="footer-link" data-i18n="footer_ip">Sở Hữu Trí Tuệ &amp; Bản Quyền</a>
+          <a href="legal.html#eula" class="footer-link" data-i18n="footer_eula">Hợp Đồng Mua Bán Xe</a>
+          <a href="legal.html#privacy" class="footer-link" data-i18n="footer_privacy">Chính Sách Bảo Mật</a>
+          <a href="legal.html#terms" class="footer-link" data-i18n="footer_terms">Điều Khoản Sử Dụng</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 pt-4 sm:pt-2">
+        <a href="mailto:support@carif.vn" class="social-circle-btn" title="Email CAR:IF">
+          <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="Facebook">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.688 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z"></path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="Instagram">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="col-span-2 sm:col-span-1 text-xs text-white/80 space-y-2">
+        <h3 class="text-base font-extrabold text-white tracking-wide">CAR:IF</h3>
+        <p>Đà Nẵng: 123 Võ Nguyên Giáp, Sơn Trà</p>
+        <p>Hà Nội: 88 Lý Thường Kiệt, Hoàn Kiếm</p>
+        <p>TP.HCM: 29 Lê Duẩn, Quận 1</p>
+        <p>Hotline: <a href="tel:19008888" class="text-white font-bold hover:underline">1900 8888</a></p>
+        <p>Email: <a href="mailto:support@carif.vn" class="text-white font-bold hover:underline">support@carif.vn</a></p>
+      </div>
+    </div>
+
+    <div class="relative z-20 w-full border-t border-neutral-200 dark:border-white/10 bg-white dark:bg-black/85 dark:backdrop-blur-md py-3.5 px-6 sm:px-12 shadow-md dark:shadow-none transition-colors duration-300">
+      <div class="w-full max-w-[1380px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-neutral-800 dark:text-neutral-300">
+        <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+          <img src="./assets/images/logo/Logo Web.png" alt="CAR:IF" class="h-6 w-auto object-contain block dark:hidden" onerror="this.src='./assets/images/logo/logo_web.png'">
+          <img src="./assets/images/logo/Logo Web Dark Cropped.png" alt="CAR:IF" class="h-6 w-auto object-contain hidden dark:block" onerror="this.src='./assets/images/logo/Logo Web Dark.png'">
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-neutral-700 dark:text-neutral-300 font-semibold">
+          <a href="../docs/slides.html" class="text-rose-600 dark:text-rose-400 hover:underline font-bold">Slide Báo Cáo</a>
+          <a href="../docs/diagrams.html" class="text-cyan-600 dark:text-cyan-400 hover:underline font-bold">Sơ Đồ UML</a>
+          <a href="legal.html#ip" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_ip">Sở Hữu Trí Tuệ</a>
+          <a href="legal.html#eula" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_eula">EULA</a>
+          <a href="legal.html#privacy" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_privacy">Bảo Mật</a>
+          <a href="legal.html#terms" class="hover:text-black dark:hover:text-white transition" data-i18n="footer_terms">Điều Khoản</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="payment-badge text-red-600 dark:text-red-400">●● MC</span>
+          <span class="payment-badge text-blue-700 dark:text-blue-400 font-serif">VISA</span>
+          <span class="payment-badge text-sky-600 dark:text-sky-400">PayPal</span>
+          <span class="payment-badge text-blue-500 dark:text-blue-300">AMEX</span>
+        </div>
+
+        <div class="text-neutral-600 dark:text-neutral-400 font-semibold" data-i18n="footer_designed">
+          Coded and designed by CAR:IF. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Basic Script for Theme and Language synchronization -->
+  <script>
+    (function() {
+      let currentTheme = localStorage.getItem('dream_drive_theme') || 'dark';
+      let currentLang = localStorage.getItem('dream_drive_lang') || 'vi';
+
+      function applyTheme(t) {
+        currentTheme = t;
+        localStorage.setItem('dream_drive_theme', t);
+        if (t === 'dark') {
+          document.body.classList.add('dark');
+          document.documentElement.classList.add('dark');
+        } else {
+          document.body.classList.remove('dark');
+          document.documentElement.classList.remove('dark');
+        }
+      }
+
+      applyTheme(currentTheme);
+
+      const themeBtn = document.getElementById('themeSwitchBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      const btnEn = document.getElementById('btnLangEn');
+      const btnVi = document.getElementById('btnLangVi');
+      if (btnEn && btnVi) {
+        btnEn.addEventListener('click', () => {
+          localStorage.setItem('dream_drive_lang', 'en');
+          btnEn.classList.add('active');
+          btnVi.classList.remove('active');
+        });
+        btnVi.addEventListener('click', () => {
+          localStorage.setItem('dream_drive_lang', 'vi');
+          btnVi.classList.add('active');
+          btnEn.classList.remove('active');
+        });
+      }
+
+      // Initialize Mega Dropdown for Thương Hiệu (Porsche & BMW)
+      function initMegaDropdown() {
+        const trigger = document.getElementById('brandsDropdownTrigger');
+        const megaMenu = document.getElementById('brandsMegaMenu');
+        const chevron = document.getElementById('brandsChevronIcon');
+        if (!trigger || !megaMenu) return;
+
+        let closeTimer = null;
+
+        function openMenu() {
+          clearTimeout(closeTimer);
+          megaMenu.classList.add('is-active');
+          trigger.classList.add('active-trigger');
+          const header = trigger.closest('header');
+          if (header) header.classList.add('mega-menu-open');
+          if (chevron) chevron.classList.add('rotate-180');
+        }
+
+        function closeMenu() {
+          closeTimer = setTimeout(() => {
+            megaMenu.classList.remove('is-active');
+            trigger.classList.remove('active-trigger');
+            const header = trigger.closest('header');
+            if (header) header.classList.remove('mega-menu-open');
+            if (chevron) chevron.classList.remove('rotate-180');
+          }, 180);
+        }
+
+        trigger.addEventListener('mouseenter', openMenu);
+        trigger.addEventListener('mouseleave', closeMenu);
+        megaMenu.addEventListener('mouseenter', openMenu);
+        megaMenu.addEventListener('mouseleave', closeMenu);
+
+        trigger.addEventListener('click', (e) => {
+          if (window.innerWidth < 1024 || e.target.closest('#brandsChevronIcon')) {
+            e.preventDefault();
+            if (megaMenu.classList.contains('is-active')) {
+              closeMenu();
+            } else {
+              openMenu();
+            }
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && megaMenu.classList.contains('is-active')) {
+            megaMenu.classList.remove('is-active');
+            trigger.classList.remove('active-trigger');
+            const header = trigger.closest('header');
+            if (header) header.classList.remove('mega-menu-open');
+            if (chevron) chevron.classList.remove('rotate-180');
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!trigger.contains(e.target) && !megaMenu.contains(e.target)) {
+            megaMenu.classList.remove('is-active');
+            trigger.classList.remove('active-trigger');
+            const header = trigger.closest('header');
+            if (header) header.classList.remove('mega-menu-open');
+            if (chevron) chevron.classList.remove('rotate-180');
+          }
+        });
+      }
+
+      initMegaDropdown();
+    })();
+  </script>
+  <!-- CAR:IF VIP Auth & User Session State -->
+  <script src="./assets/js/auth.js"></script>
+
+  <div id="consultationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl bg-white dark:bg-[#111318] rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-white/15 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button type="button" onclick="closeConsultationModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white flex items-center justify-center font-bold text-sm transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2 border border-blue-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+          CAR:IF CONCIERGE SERVICE
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-black dark:text-white tracking-tight"><span data-i18n="modal_consult_title">Đăng Ký Tư Vấn VIP & Lái Thử Tận Nơi</span></h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1"><span data-i18n="modal_consult_desc">Chuyên viên cố vấn cao cấp của CAR:IF sẽ liên hệ lại trong vòng 15 phút để sắp xếp lịch trình riêng tư.</span></p>
+      </div>
+
+      <form onsubmit="handleConsultationSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Dịch Vụ Quan Tâm</label>
+          <select id="consultTopicSelect" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+            <option value="testdrive">🏎️ Lái Thử Siêu Xe Tận Nơi (VIP Test Drive)</option>
+            <option value="finance">💳 Tư Vấn Tài Chính / Vay Trả Góp 85%</option>
+            <option value="rarecar">⭐ Săn Suất Đặt Xe Hiếm & Bản Giới Hạn</option>
+            <option value="concierge">👔 Dịch Vụ Quản Gia Siêu Xe 1:1</option>
+            <option value="maintenance">🔧 Đặt Lịch Bảo Dưỡng / Kỹ Thuật Chuẩn Hãng</option>
+            <option value="tradein">🔄 Định Giá & Ký Gửi Siêu Xe</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Mẫu Xe Trải Nghiệm</label>
+          <select id="consultCarSelect" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+            <optgroup label="Porsche Motorsport">
+              <option value="Porsche 911 GT3 (992)">Porsche 911 GT3 (992)</option>
+              <option value="Porsche 911 Dakar">Porsche 911 Dakar</option>
+              <option value="Porsche Taycan Turbo S">Porsche Taycan Turbo S</option>
+              <option value="Porsche 718 Cayman GT4">Porsche 718 Cayman GT4</option>
+              <option value="Porsche Panamera GTS">Porsche Panamera GTS</option>
+              <option value="Porsche Macan GTS">Porsche Macan GTS</option>
+              <option value="Porsche Cayenne Turbo GT">Porsche Cayenne Turbo GT</option>
+            </optgroup>
+            <optgroup label="BMW M & Luxury">
+              <option value="BMW XM (2026)">BMW XM (2026) M Hybrid</option>
+              <option value="BMW M4 Competition">BMW M4 Competition Coupe</option>
+              <option value="BMW 3 Series (330i)">BMW 3 Series Sedan (330i M Sport)</option>
+              <option value="BMW X7 M60i">BMW X7 M60i xDrive</option>
+              <option value="BMW M5 Competition">BMW M5 Competition</option>
+              <option value="BMW M2 Coupe">BMW M2 Coupe</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Họ và Tên</label>
+            <input type="text" id="consultName" required placeholder="VD: Nguyễn Thành Đạt" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Số Điện Thoại</label>
+            <input type="tel" id="consultPhone" required placeholder="090x xxx xxx" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Ghi Chú Hoặc Địa Điểm Nhận Xe</label>
+          <textarea id="consultNotes" rows="2" placeholder="VD: Giao xe lái thử tại Thảo Điền Quận 2 vào thứ Bảy..." class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="button" onclick="closeConsultationModal()" class="px-5 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 font-bold hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer">
+            Hủy Bỏ
+          </button>
+          <button type="submit" class="flex-1 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black transition shadow-lg shadow-blue-500/25 flex items-center justify-center gap-1.5 cursor-pointer">
+            <span data-i18n="modal_btn_submit">Xác Nhận Đăng Ký Cố Vấn VIP</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOAN & FINANCIAL CALCULATOR MODAL
+       ===================================================================== -->
+  <div id="loanCalcModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl bg-white dark:bg-[#111318] rounded-3xl p-6 sm:p-8 border border-neutral-200 dark:border-white/15 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button type="button" onclick="closeLoanCalculatorModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white flex items-center justify-center font-bold text-sm transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest mb-2 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          CAR:IF FINANCIAL PLANNING
+        </div>
+        <h3 class="text-xl sm:text-2xl font-black text-black dark:text-white tracking-tight"><span data-i18n="modal_loan_title">Bảng Dự Toán Trả Góp & Sở Hữu Siêu Xe</span></h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1"><span data-i18n="modal_loan_desc">Ước tính hạn mức vay đến 85%, tỷ lệ trả trước và chi phí gốc lãi hàng tháng theo tiêu chuẩn ngân hàng đối tác.</span></p>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Giá Trị Xe (VNĐ)</label>
+          <input type="number" id="calcCarPrice" value="17990000000" oninput="calculateLoan()" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-mono font-bold text-sm focus:outline-none focus:border-emerald-500">
+          <div class="flex gap-2 mt-2">
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=2199000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">2.2 Tỷ (BMW 3)</button>
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=10990000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">11 Tỷ (BMW XM)</button>
+            <button type="button" onclick="document.getElementById('calcCarPrice').value=17990000000;calculateLoan()" class="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 font-mono text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white">18 Tỷ (911 GT3)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Tỷ Lệ Trả Trước (%)</label>
+            <select id="calcDownPercent" onchange="calculateLoan()" class="w-full px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none">
+              <option value="20">20% (Tối thiểu)</option>
+              <option value="30" selected>30% (Khuyên dùng)</option>
+              <option value="50">50% (Cân bằng)</option>
+              <option value="70">70% (An toàn)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Thời Hạn Vay (Tháng)</label>
+            <select id="calcTermMonths" onchange="calculateLoan()" class="w-full px-3 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-medium focus:outline-none">
+              <option value="12">12 tháng (1 năm)</option>
+              <option value="24">24 tháng (2 năm)</option>
+              <option value="36">36 tháng (3 năm)</option>
+              <option value="48">48 tháng (4 năm)</option>
+              <option value="60" selected>60 tháng (5 năm)</option>
+              <option value="84">84 tháng (7 năm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-neutral-700 dark:text-neutral-300 mb-1">Lãi Suất Ưu Đãi (%/năm)</label>
+          <input type="number" id="calcInterestRate" step="0.1" value="7.5" oninput="calculateLoan()" class="w-full px-4 py-2 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white font-mono focus:outline-none">
+        </div>
+
+        <!-- Result Box -->
+        <div class="p-4 rounded-2xl bg-neutral-100 dark:bg-neutral-900/80 border border-neutral-200 dark:border-white/10 space-y-2 font-mono">
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Số Tiền Trả Trước (Xe):</span>
+            <span class="font-bold text-black dark:text-white" id="calcResDownPayment">5.397.000.000 đ</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Số Tiền Vay Ngân Hàng:</span>
+            <span class="font-bold text-blue-600 dark:text-blue-400" id="calcResLoanAmount">12.593.000.000 đ</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Ước Tính Trả Góp / Tháng:</span>
+            <span class="font-extrabold text-emerald-600 dark:text-emerald-400 text-sm" id="calcResMonthlyPayment">252.337.887 đ</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-neutral-200 dark:border-white/10">
+            <span class="text-neutral-700 dark:text-neutral-300 font-bold">Tổng Vốn Ban Đầu (Kèm Thuế Trước Bạ):</span>
+            <span class="font-black text-black dark:text-white text-sm" id="calcResTotalUpfront">7.216.000.000 đ</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="button" onclick="closeLoanCalculatorModal();openConsultationModal('finance')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black transition shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-1.5 cursor-pointer">
+            <span data-i18n="modal_loan_btn_apply">Đăng Ký Hồ Sơ Vay Ưu Đãi Này</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/app.js?v=8.0"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,15 @@
+# Security Audit Suite (local authorized testing only — do not commit)
+security-audit-suite/
+
+# Build / Dependencies / IDE / OS
+backend/target/
+automation-test/target/
+automation-test/test-output/
+frontend.zip
+node_modules/
+__pycache__/
+*.pyc
+.env
+.idea/
+.vscode/
+*.log
