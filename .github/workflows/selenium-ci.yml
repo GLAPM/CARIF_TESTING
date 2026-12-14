@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 25
     env:
       TEST_GROUP: ${{ inputs.test_group || 'full' }}
+      CARIF_SMTP_USERNAME: ${{ secrets.CARIF_SMTP_USERNAME }}
+      CARIF_SMTP_PASSWORD: ${{ secrets.CARIF_SMTP_PASSWORD }}
 
     steps:
       - name: Checkout source

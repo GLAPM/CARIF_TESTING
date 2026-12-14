@@ -24,6 +24,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/car_showroom?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=UTF-8
       SPRING_DATASOURCE_USERNAME: carif
       SPRING_DATASOURCE_PASSWORD: carif_showroom
+      SPRING_MAIL_USERNAME: ${CARIF_SMTP_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${CARIF_SMTP_PASSWORD:-}
       SERVER_FORWARD_HEADERS_STRATEGY: framework
       CARIF_SECURITY_TRUST_FORWARDED_HEADERS: "true"
       CARIF_SECURITY_TRUST_PRIVATE_PROXIES: "true"
